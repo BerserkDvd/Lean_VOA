@@ -1,0 +1,171 @@
+/-
+Copyright (c) 2026 Davide Gaiotto. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Astra 6.3, Fable 5.2, Davide Gaiotto
+-/
+import VOA.Core.GradedVARestriction
+import VOA.Core.VOASubalgebraGenerated
+import VOA.Core.MomentQuotient
+
+/-!
+# Simple quotients of generated subalgebras from vacuum moments
+
+Only require the conformal vector to belong to the span of words
+in the marked fields. The marks need not be homogeneous and need
+not generate the ambient algebra.
+-/
+
+namespace VOA.VacuumMoments
+open VOASubalgebra QuotVOA
+noncomputable section
+
+variable {ι V U : Type*} [AddCommGroup V] [Module ℂ V] [AddCommGroup U] [Module ℂ U]
+  (Z : VertexOperatorAlgebra V) (g : ι → V)
+
+/-- All integer modes are allowed in this span. -/
+def wordSpace : Submodule ℂ V :=
+  Submodule.span ℂ (Set.range fun w => act Z g w Z.vacuum)
+
+theorem word_mem (w : Word ι) : act Z g w Z.vacuum ∈ wordSpace Z g :=
+  Submodule.subset_span (Set.mem_range_self w)
+
+theorem mark_mem (i : ι) : g i ∈ wordSpace Z g := by
+  simpa only [act_cons, act_nil, PreVertexAlgebra.smul_vacuum_neg_one] using
+    word_mem Z g [(i,-1)]
+
+theorem wordSpace_step (i : ι) (m : ℤ) (x : V) (hx : x ∈ wordSpace Z g) :
+    Z.smul (g i) m x ∈ wordSpace Z g := by
+  change x ∈ Submodule.span ℂ _ at hx
+  induction hx using Submodule.span_induction with
+  | mem u hu =>
+    obtain ⟨w,rfl⟩ := hu
+    exact word_mem Z g ((i,m)::w)
+  | zero => rw [PreVertexAlgebra.smul_zero_right]; exact Submodule.zero_mem _
+  | add u v _ _ hu hv =>
+    rw [PreVertexAlgebra.smul_add_right]
+    exact Submodule.add_mem _ hu hv
+  | smul c v _ hv =>
+    rw [PreVertexAlgebra.smul_smul_right]
+    exact Submodule.smul_mem _ c hv
+
+/-- The iterate identity gives closure under all products of words. -/
+theorem wordSpace_closed (u : V) (hu : u ∈ wordSpace Z g) (m : ℤ)
+    (v : V) (hv : v ∈ wordSpace Z g) : Z.smul u m v ∈ wordSpace Z g := by
+  unfold wordSpace at hu
+  induction hu using Submodule.span_induction generalizing m v with
+  | zero => rw [PreVertexAlgebra.smul_zero_left]; exact Submodule.zero_mem _
+  | add x y _ _ hx hy =>
+    rw [PreVertexAlgebra.smul_add_left]
+    exact Submodule.add_mem _ (hx m v hv) (hy m v hv)
+  | smul c x _ hx =>
+    rw [PreVertexAlgebra.smul_smul_left]
+    exact Submodule.smul_mem _ c (hx m v hv)
+  | mem x h =>
+    obtain ⟨w,rfl⟩ := h
+    change Z.smul (act Z g w Z.vacuum) m v ∈ _
+    induction w generalizing m v with
+    | nil =>
+      rw [act_nil, PreVertexAlgebra.smul_vacuum_left]
+      split_ifs
+      · exact hv
+      · exact Submodule.zero_mem _
+    | cons a w ih =>
+      obtain ⟨i,r⟩ := a
+      rw [act_cons, Z.mode_iterate]
+      let S := wordSpace Z g
+      exact finsum_mem_submodule S _ fun j =>
+        S.smul_mem _ (S.sub_mem (wordSpace_step Z g _ _ _ (ih _ _ hv))
+          (S.smul_mem _ (ih _ _ (wordSpace_step Z g _ _ v hv))))
+
+theorem generated_eq_words (h : Z.conformalVector ∈ wordSpace Z g) :
+    (generated Z (Set.range g)).carrier = wordSpace Z g := by
+  let A : VOASubalgebra Z :=
+    { carrier := wordSpace Z g
+      vacuum_mem := word_mem Z g []
+      conformal_mem := h
+      smul_mem := wordSpace_closed Z g
+      graded := fun j _ hx => piHom_mem_of_L0_stable (W := Z)
+        (fun y hy => wordSpace_closed Z g _ h 1 y hy) j hx }
+  refine le_antisymm (generated_le A ?_) (Submodule.span_le.mpr ?_)
+  · rintro _ ⟨i,rfl⟩
+    exact mark_mem Z g i
+  rintro _ ⟨w,rfl⟩
+  induction w with
+  | nil => exact vacuum_mem_generated Z _
+  | cons a w ih =>
+    exact (generated Z (Set.range g)).smul_mem _ (subset_generated Z _
+      (Set.mem_range_self a.1)) a.2 _ ih
+
+def generatedMark (i : ι) : (generated Z (Set.range g)).carrier :=
+  ⟨g i, subset_generated Z _ (Set.mem_range_self i)⟩
+
+local notation "A" => generatedVOA Z (Set.range g)
+local notation "S" => VOASubalgebra.carrier (generated Z (Set.range g))
+
+theorem generated_inclusion : IsVOAHom A Z (S).subtype := ⟨rfl, fun _ _ _ => rfl⟩
+
+theorem generated_cyclic (h : Z.conformalVector ∈ wordSpace Z g) :
+    Cyclic A (generatedMark Z g) := by
+  let p := (S).subtype
+  have e : p ∘ (fun w => act A (generatedMark Z g) w (A).vacuum) =
+      (fun w => act Z g w Z.vacuum) :=
+    funext fun w => map_act (generated_inclusion Z g) (fun _ => rfl) w _
+  unfold Cyclic
+  apply Submodule.map_injective_of_injective (f := p) (Submodule.subtype_injective _)
+  rw [Submodule.map_top, Submodule.map_span, ← Set.range_comp, e, Submodule.range_subtype]
+  exact (generated_eq_words Z g h).symm
+
+theorem generated_nonzero (hz : Z.vacuum ≠ 0) : (A).vacuum ≠ 0 :=
+  fun h => hz (congrArg Subtype.val h)
+
+theorem generated_moment (hz : Z.vacuum ≠ 0) (w : Word ι) :
+    moment A (generatedMark Z g) (generated_nonzero Z g hz) w = moment Z g hz w :=
+  (moment_map _ _ (generated_inclusion Z g) (fun _ _ hx => hx) (fun _ => rfl) w).symm
+
+/-- Simple quotient of the subalgebra generated by the marked states. -/
+abbrev simpleGenerated := maxQuotientVOA A
+
+abbrev simpleMark := quotientGen A (generatedMark Z g)
+
+theorem generated_stress {c : ℂ} (hc : c ≠ 0) (i : ι) (hi : g i = c • Z.conformalVector) :
+    Z.conformalVector ∈ wordSpace Z g := by
+  have h := Submodule.smul_mem (wordSpace Z g) c⁻¹ (mark_mem Z g i)
+  rwa [hi, inv_smul_smul₀ hc] at h
+
+theorem simpleMark_stress {c : ℂ} (i : ι) (hi : g i = c • Z.conformalVector) :
+    simpleMark Z g i = c • (simpleGenerated Z g).conformalVector := by
+  have he : generatedMark Z g i = c • (A).conformalVector := Subtype.ext hi
+  change (maxGradedIdeal A).mkQ (generatedMark Z g i) = _
+  rw [he, map_smul]
+  rfl
+
+variable (T : VertexOperatorAlgebra U) (f : ι → U)
+
+/-- A unique conformal equivalence preserving all marks in the simple quotients. -/
+def SameGeneratedSimple : Prop :=
+  ∃! e : ((S) ⧸ maxGradedIdeal A) ≃ₗ[ℂ]
+      ((generated T (Set.range f)).carrier ⧸ maxGradedIdeal (generatedVOA T (Set.range f))),
+    IsVOAHom (simpleGenerated Z g) (simpleGenerated T f) e.toLinearMap ∧
+    (∀ i, e (simpleMark Z g i) = simpleMark T f i) ∧
+    e (simpleGenerated Z g).conformalVector = (simpleGenerated T f).conformalVector
+
+/-- Equality of ambient moments suffices, even if there are null relations.
+A single mark equal to the same nonzero multiple of the stress tensor
+ensures cyclicity and identifies the conformal structure. -/
+theorem reconstruct_generated (hz : Z.vacuum ≠ 0) (ht : T.vacuum ≠ 0)
+    (he : ∀ w, moment Z g hz w = moment T f ht w)
+    (i : ι) {c : ℂ} (hc : c ≠ 0) (hi : g i = c • Z.conformalVector)
+    (hj : f i = c • T.conformalVector) : SameGeneratedSimple Z g T f := by
+  have a := generated_cyclic Z g (generated_stress Z g hc i hi)
+  have b := generated_cyclic T f (generated_stress T f hc i hj)
+  obtain ⟨e,⟨hom,marks⟩,uniq⟩ := reconstruct_quotients (generated_nonzero Z g hz)
+    (generated_nonzero T f ht) a.quotient b.quotient (fun w =>
+      (generated_moment Z g hz w).trans ((he w).trans (generated_moment T f ht w).symm))
+  refine ⟨e, ⟨hom, marks, ?_⟩, fun p hp => uniq p ⟨hp.1,hp.2.1⟩⟩
+  have h : e (simpleMark Z g i) = simpleMark T f i := marks i
+  rw [simpleMark_stress Z g i hi, simpleMark_stress T f i hj, map_smul] at h
+  exact smul_right_injective _ hc h
+
+
+end
+end VOA.VacuumMoments

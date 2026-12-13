@@ -192,3 +192,28 @@ leading-symbol bound meet in
 [FreeSingletBasis](../VOA/Examples/FreeSingletBasis.lean).
 The resulting basis uses the specified trace words with any fixed
 choice of order for each multiset.
+
+## 7. Type A generators and the quotient
+
+**Reference.** In [ACL](https://arxiv.org/abs/1801.03822), the
+principal reduction level $\ell$ and the first affine level $k$ obey
+$\ell+N=(k+N)/(k+N+1)$. Main Theorem 2 identifies the universal
+coset for $k+N\notin\mathbb Q_{\le0}$. Main Theorem 1 identifies
+the simple coset for admissible $k$. The first-vacuum coefficient
+test is related to the highest-weight coefficient argument for
+intertwiners in [Etingof and Schiffmann, §2.1](https://arxiv.org/abs/math/9908064).
+
+**Proof in Lean.** For $N=n+2$, the type `TraceLevel n` requires
+$k+1+N\ne0$ and $m(k+N)\notin\{0,N\}$ for all positive integers $m$.
+[TracePositiveDescent](../VOA/Examples/TracePositiveDescent.lean)
+proves a free ordered basis in $C^k$, strong generation of $C_k$ and
+a surjection preserving the spins $2,\ldots,N$. The proof compares
+leading terms of actual trace words with the singlet count. The
+kernel is detected by taking the first vacuum coefficient.
+[TraceSimplicity](../VOA/Examples/TraceSimplicity.lean) also proves
+simplicity of $C_k$ and the scalar word test for the maximal ideal
+when $\operatorname{Re}(k+1+N)>0$.
+
+The level conditions apply to this choice of currents. The two cosets
+are defined intrinsically. These statements leave comparison with a
+separately constructed Drinfeld–Sokolov reduction open in Lean.

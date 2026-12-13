@@ -576,6 +576,11 @@ import VOA.Examples.FermionDressing
 import VOA.Examples.FermionFreeLimit
 import VOA.Examples.FreeCreationWords
 import VOA.Examples.FreeSingletBasis
+import VOA.Examples.TraceComparison
+import VOA.Examples.TraceDescent
+import VOA.Examples.TraceNonresonance
+import VOA.Examples.TracePositiveDescent
+import VOA.Examples.TraceSimplicity
 import VOA.Examples.ConcreteHodgeAssembly
 import VOA.Examples.LeeYangShortcutConcrete
 import VOA.Examples.LeeYangShortcutMetric
