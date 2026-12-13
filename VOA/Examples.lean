@@ -581,6 +581,11 @@ import VOA.Examples.TraceDescent
 import VOA.Examples.TraceNonresonance
 import VOA.Examples.TracePositiveDescent
 import VOA.Examples.TraceSimplicity
+import VOA.Examples.TraceNullBound
+import VOA.Examples.TraceFirstNull
+import VOA.Examples.TraceRootNormalization
+import VOA.Examples.TraceNullFormula
+import VOA.Examples.TraceIdeal
 import VOA.Examples.ConcreteHodgeAssembly
 import VOA.Examples.LeeYangShortcutConcrete
 import VOA.Examples.LeeYangShortcutMetric

@@ -41,6 +41,11 @@ import VOA.Examples.TraceDescent
 import VOA.Examples.TraceNonresonance
 import VOA.Examples.TracePositiveDescent
 import VOA.Examples.TraceSimplicity
+import VOA.Examples.TraceNullBound
+import VOA.Examples.TraceFirstNull
+import VOA.Examples.TraceRootNormalization
+import VOA.Examples.TraceNullFormula
+import VOA.Examples.TraceIdeal
 import VOA.Classification.COne.HeisenbergCoset
 
 #print axioms VOA.QuotVOA.homogeneous_mem_of_L0_stable
@@ -589,9 +594,129 @@ import VOA.Classification.COne.HeisenbergCoset
 #print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.null_tests
 #print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.universal_null_tests
 #print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.positive_model
+#print axioms VOA.TypeAWeyl.WeightBound.degree
+#print axioms VOA.TypeAWeyl.Action.Integral.max_weight
+#print axioms VOA.TypeAWeyl.opposite_action
+#print axioms VOA.TypeAWeyl.stable_coefficients
+#print axioms VOA.TypeAWeyl.paired_weight
+#print axioms VOA.AffineGeneral.MatrixCurrent.total_boundedSpan
+#print axioms VOA.AffineGeneral.MatrixCurrent.grade_bounded
+#print axioms VOA.AffineGeneral.MatrixCurrent.primary_degree
+#print axioms VOA.AffineGeneral.MatrixCurrent.projection_obstruction
+#print axioms VOA.AffineGeneral.MatrixCurrent.boundary_slice
 #print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.complete_of_injective
 #print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.transfer_of_injective
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.injective_below
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.basis_below
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.both_below
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.integral_basis
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.null_degree
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.null_boundary
+#print axioms VOA.AffineGeneral.MatrixCurrent.root_twice
+#print axioms VOA.AffineGeneral.MatrixCurrent.rootPower_one
+#print axioms VOA.AffineGeneral.MatrixCurrent.primary_vanishes
+#print axioms VOA.AffineGeneral.MatrixCurrent.power_vanishes
+#print axioms VOA.AffineGeneral.MatrixCurrent.simple_power
+#print axioms VOA.AffineGeneral.MatrixCurrent.ground_mem
+#print axioms VOA.AffineGeneral.MatrixCurrent.ground_lower
+#print axioms VOA.AffineGeneral.MatrixCurrent.simple_zero_L
+#print axioms VOA.AffineGeneral.MatrixCurrent.probe_zero
+#print axioms VOA.AffineGeneral.MatrixCurrent.string_L
+#print axioms VOA.AffineGeneral.MatrixCurrent.probe_string
+#print axioms VOA.AffineGeneral.MatrixCurrent.ground_string_grade
+#print axioms VOA.AffineGeneral.MatrixCurrent.transfer_power
+#print axioms VOA.AffineGeneral.MatrixCurrent.strict_piece_bound
+#print axioms VOA.AffineGeneral.MatrixCurrent.strict_of_root_power
+#print axioms VOA.AffineGeneral.MatrixCurrent.vacuum_class
+#print axioms VOA.AffineGeneral.MatrixCurrent.class_null
+#print axioms VOA.AffineGeneral.MatrixCurrent.nonzero_string
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.simple_root_relation
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.drop_of_power
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.representative_unique
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.root_representative
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.first_drop
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.power_class
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.killed_class
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.root_null
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.first_null
+#print axioms VOA.AffineGeneral.MatrixCurrent.lowest_modes
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.first_null_modes
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.integral_first_null
+#print axioms VOA.IsVOAHom.map_piHom
+#print axioms VOA.IsVOAHom.range_grade
+#print axioms VOA.IsVOAHom.grade_dimension
+#print axioms VOA.IsVOAHom.simple_grade_dimension
+#print axioms VOA.TypeAWeyl.Action.Stable.string_mem
+#print axioms VOA.TypeAWeyl.Action.Stable.string_raise
+#print axioms VOA.TypeAWeyl.Action.Stable.string_nonzero
+#print axioms VOA.TypeAWeyl.Action.Stable.extreme_swap
+#print axioms VOA.TypeAWeyl.WeightBound.saturation
+#print axioms VOA.TypeAWeyl.WeightBound.root_of_pair
+#print axioms VOA.TypeAWeyl.Action.Integral.root_of_casimir
+#print axioms VOA.TypeAWeyl.Action.Stable.project_weight
+#print axioms VOA.TypeAWeyl.Action.Integral.dual_weight
+#print axioms VOA.TypeAWeyl.contractRight_tmul
+#print axioms VOA.TypeAWeyl.contractRight_ne
+#print axioms VOA.TypeAWeyl.contractRight_space
+#print axioms VOA.AffineGeneral.MatrixCurrent.total_refinedSpan
+#print axioms VOA.AffineGeneral.MatrixCurrent.grade_refined
+#print axioms VOA.AffineGeneral.MatrixCurrent.primary_coefficients
+#print axioms VOA.AffineGeneral.MatrixCurrent.initial_primary
+#print axioms VOA.AffineGeneral.MatrixCurrent.grade_stable
+#print axioms VOA.AffineGeneral.MatrixCurrent.extreme_line
+#print axioms VOA.AffineGeneral.MatrixCurrent.weight_sum
+#print axioms VOA.AffineGeneral.MatrixCurrent.primary_root
+#print axioms VOA.AffineGeneral.MatrixCurrent.ground_coordinate
+#print axioms VOA.AffineGeneral.MatrixCurrent.boundary_rank
+#print axioms VOA.AffineGeneral.MatrixCurrent.boundary_submodule
+#print axioms VOA.AffineGeneral.MatrixCurrent.probe_class
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.natural_shift
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.piece_ge
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.null_bound
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.character_of_descent
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.simple_character
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.first_multiplicity
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.integral_multiplicity
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.root_scalar
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.common_of_line
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.common_null
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.integral_common_null
+#print axioms VOA.SeparatingRows.select
+#print axioms VOA.SeparatingRows.solve
+#print axioms VOA.SeparatingRows.reconstruct
+#print axioms VOA.SeparatingRows.through_class
+#print axioms VOA.SeparatingRows.recover_line
+#print axioms VOA.SeparatingRows.recovers_of_basis
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.ker_momentRows
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.read_even
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.read_root
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.formula_of_common
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.first_formula
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.integral_formula
+#print axioms VOA.FieldImage.isIdeal
+#print axioms VOA.FieldImage.le_iff
+#print axioms VOA.FieldImage.span_eq_words
+#print axioms VOA.DiagonalProjection.vacuumFiber_ideal
+#print axioms VOA.DiagonalProjection.vacuumFiber_project
+#print axioms VOA.DiagonalProjection.tensor_ker_le
+#print axioms VOA.AffineGeneral.VacuumCurrents.descend
+#print axioms VOA.AffineGeneral.MatrixCurrent.root_nilpotent
+#print axioms VOA.AffineGeneral.MatrixCurrent.primary_difference
+#print axioms VOA.AffineGeneral.MatrixCurrent.occurring_bound
+#print axioms VOA.AffineGeneral.MatrixCurrent.vacuum_energy
+#print axioms VOA.AffineGeneral.MatrixCurrent.no_primary
+#print axioms VOA.AffineGeneral.MatrixCurrent.simple_of_root_relations
+#print axioms VOA.AffineGeneral.MatrixCurrent.root_ideal
+#print axioms VOA.AffineGeneral.MatrixCurrent.boundary_coefficient
+#print axioms VOA.AffineGeneral.MatrixCurrent.boundary_image
 #print axioms VOA.AffineGeneral.MatrixCurrent.invariant_from_image
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.tensor_kills_null
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.principal_of_tensor
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.principal_null
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.integral_generation
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.presentation_of_principal
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.one_relation
+#print axioms VOA.AffineGeneral.MatrixCurrent.TraceFactor.integral_presentation
 #print axioms VOA.AffineGeneral.MatrixCurrent.CartanModel.primary
 #print axioms VOA.AffineGeneral.MatrixCurrent.CartanModel.below
 #print axioms VOA.AffineGeneral.MatrixCurrent.CartanModel.ground_step
@@ -852,6 +977,35 @@ open Lean Elab Command in
     `VOA.Examples.MatrixEnergyQuotient,
     `VOA.Examples.TracePositiveDescent,
     `VOA.Examples.TraceSimplicity,
+    `VOA.Representation.MatrixWeightBounds,
+    `VOA.Examples.MatrixGradeWeights,
+    `VOA.Examples.MatrixPairedWeights,
+    `VOA.Examples.MatrixResonanceBound,
+    `VOA.Examples.TraceNullBound,
+    `VOA.Examples.MatrixRootPowers,
+    `VOA.Examples.MatrixRootGround,
+    `VOA.Examples.MatrixGroundProbe,
+    `VOA.Examples.MatrixNullCoinvariants,
+    `VOA.Examples.TraceFirstNull,
+    `VOA.Core.GradedQuotientDimension,
+    `VOA.Representation.MatrixStrings,
+    `VOA.Representation.MatrixExtreme,
+    `VOA.Representation.MatrixWeightProjection,
+    `VOA.Examples.MatrixRootLine,
+    `VOA.Examples.MatrixBoundary,
+    `VOA.Examples.MatrixNullLine,
+    `VOA.Examples.TraceMultiplicity,
+    `VOA.Examples.TraceRootNormalization,
+    `VOA.Core.SeparatingRows,
+    `VOA.Examples.TraceNullFormula,
+    `VOA.Core.PrincipalIdeal,
+    `VOA.Core.TensorIdeal,
+    `VOA.Examples.MatrixIntegrable,
+    `VOA.Examples.MatrixPrimaryBound,
+    `VOA.Examples.CurrentQuotient,
+    `VOA.Examples.MatrixAffineIdeal,
+    `VOA.Examples.MatrixNullImage,
+    `VOA.Examples.TraceIdeal,
     `VOA.Core.MomentQuotient,
     `VOA.Core.MomentFamily,
     `VOA.Modularity.SubalgebraRestriction,
