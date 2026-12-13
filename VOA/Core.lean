@@ -99,6 +99,9 @@ import VOA.Core.RigidityBridge
 import VOA.Core.SimpleImage
 import VOA.Core.HeisenbergVector
 import VOA.Core.CosetVOA
+import VOA.Core.CurrentMoments
+import VOA.Core.MomentFamily
+import VOA.Core.RationalFamily
 import VOA.Core.NonlinearConformal
 import VOA.Core.NonlinearVirasoro
 import VOA.Core.NonlinearZeta

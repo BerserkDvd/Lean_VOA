@@ -56,3 +56,32 @@ removes one boson and calculates the products of the surviving currents.
 The [classification comparison](../VOA/Classification/COne/HeisenbergCoset.lean)
 and [subalgebra comparison](../VOA/Modularity/SubalgebraRestriction.lean)
 connect this construction to the existing definitions.
+
+## 2. Reconstruction from vacuum moments
+
+**Reference.** Gaberdiel and Goddard,
+[Axiomatic conformal field theory](https://arxiv.org/abs/hep-th/9810019),
+sections 2 and 4, construct state spaces from amplitudes, quotient
+out vectors invisible to all amplitudes and discuss equivalence of
+theories. The approach here uses algebraic mode coefficients, with
+no analytic completion. For reconstruction of fields from mutually
+local generators see Kac, *Vertex Algebras for Beginners*, 2nd ed.,
+§4. The word pairing below has a separate
+linear-algebra precedent in the Hankel matrix of a noncommutative
+series, as in Berstel and Reutenauer, *Noncommutative Rational Series
+with Applications*. No finite Hankel rank is assumed here.
+
+**Proof in Lean.** For an existing VOA with marked states, record the
+vacuum coefficient of each word of integer modes. The column indexed
+by a word $v$ has entries $m(uv)$ for all prefixes $u$. Equality of
+the scalar data identifies the column spaces. The VOA step in
+[MomentQuotient](../VOA/Core/MomentQuotient.lean) shows that the
+kernel of all probes is the maximal graded ideal when the marks are
+cyclic in the simple quotient. `reconstruct_quotients` gives the unique
+marked isomorphism. Preserving the conformal vector requires the
+corresponding mark or a separate argument.
+
+[MomentFamily](../VOA/Core/MomentFamily.lean) allows different carriers
+and a different determining set for each word. The [charge-zero example](../VOA/Examples/VirasoroMoments.lean)
+shows why the quotient matters. All probes miss the nonzero stress
+tensor of the universal charge-zero Virasoro VOA.

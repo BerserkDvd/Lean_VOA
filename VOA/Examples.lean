@@ -175,12 +175,14 @@ import VOA.Examples.HeisenbergGrading
 import VOA.Examples.HeisenbergConformal
 import VOA.Examples.HeisenbergStructure
 import VOA.Examples.HeisenbergVOA
+import VOA.Examples.HeisenbergMoments
 import VOA.Examples.VirasoroSugawara
 import VOA.Examples.HeisenbergNFock
 import VOA.Examples.HeisenbergNVertex
 import VOA.Examples.HeisenbergNCentral
 import VOA.Examples.HeisenbergNVOA
 import VOA.Examples.HeisenbergCoset
+import VOA.Examples.HeisenbergReconstruction
 import VOA.Examples.AffineSl2
 import VOA.Examples.AffineSl2VOA
 import VOA.Examples.AffineSl2Reconstruction
@@ -302,6 +304,7 @@ import VOA.Examples.FreeBosonGeneralC
 import VOA.Examples.LatticeSuperAmbientA
 import VOA.Examples.LatticeSuperAmbientB
 import VOA.Examples.VirasoroSimple
+import VOA.Examples.VirasoroMoments
 import VOA.Examples.AffineSl2Singular
 import VOA.Examples.GhostSystem
 import VOA.Examples.DSReductionSl2
