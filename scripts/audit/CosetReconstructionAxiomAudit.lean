@@ -7,6 +7,22 @@ import VOA.Modularity.SubalgebraRestriction
 import VOA.Examples.HeisenbergReconstruction
 import VOA.Examples.HeisenbergMoments
 import VOA.Examples.VirasoroMoments
+import VOA.Examples.LeeYangCosetIdentification
+import VOA.Examples.Sl2CosetCharacter
+import VOA.Examples.Sl2CosetDescent
+import VOA.Examples.Sl2CosetCoinvariants
+import VOA.Examples.Sl2SugawaraSymbols
+import VOA.Examples.Sl2LevelOneCartan
+import VOA.Filtered.LiSymbol
+import VOA.Examples.Sl2SugawaraCreation
+import VOA.Examples.Sl2CosetPBW
+import VOA.Examples.Sl2HorizontalCount
+import VOA.Examples.Sl2CartanPairs
+import VOA.Examples.Sl2CosetBasis
+import VOA.Examples.Sl2LevelOneCount
+import VOA.Examples.VirasoroVacuumHom
+import VOA.Examples.Sl2DiagonalVOA
+import VOA.Examples.Sl2VirasoroCoset
 import VOA.Classification.COne.HeisenbergCoset
 
 #print axioms VOA.QuotVOA.homogeneous_mem_of_L0_stable
@@ -46,6 +62,85 @@ import VOA.Classification.COne.HeisenbergCoset
 #print axioms VOA.HeisenbergCoset.denominator
 #print axioms VOA.HeisenbergCoset.other_product
 #print axioms VOA.HeisenbergCoset.reconstruct_coset
+#print axioms VOA.DiagonalProjection.injOn
+#print axioms VOA.DiagonalProjection.separates_bra
+#print axioms VOA.DiagonalProjection.vacuumProjection_injective
+#print axioms VOA.DiagonalProjection.current_finrank_le
+#print axioms VOA.Sl2DiagonalProjection.coset_finrank_le
+#print axioms VOA.Sl2DiagonalProjection.projection_injective
+#print axioms VOA.Sl2DiagonalProjection.eq_zero_of_one
+#print axioms VOA.Sl2DiagonalProjection.project_sugawara
+#print axioms VOA.Sl2DiagonalProjection.level_one_quadratic
+#print axioms VOA.Sl2CosetConcrete.project_quasiprimary
+#print axioms VOA.Sl2CosetConcrete.coset_level_four_null
+#print axioms VOA.LeeYangRecognition.identify
+#print axioms VOA.LeeYangTransferAssembly.existsUnique_cosetEquiv
+#print axioms VOA.LeeYangTransferAssembly.cosetIdentification
+#print axioms VOA.LeeYangTransferAssembly.coset_injective
+#print axioms VOA.ZeroEigenspace.nilpotent_of_commutator
+#print axioms VOA.ZeroEigenspace.lift
+#print axioms VOA.FieldImage.stable
+#print axioms VOA.DiagonalProjection.vacuum_tmul_project_mem
+#print axioms VOA.Sl2Casimir.trivial_of_casimir
+#print axioms VOA.Sl2Sugawara.eigen_nonpos_all
+#print axioms VOA.Sl2Sugawara.generalized_zero_iff
+#print axioms VOA.Sl2Sugawara.map_coset
+#print axioms VOA.Sl2DiagonalQuotient.projection_surjective
+#print axioms VOA.Sl2DiagonalQuotient.projection_mode
+#print axioms VOA.Sl2DiagonalQuotient.projection_conformal
+#print axioms VOA.Sl2DiagonalQuotient.levelOneProjection_surjective_of_fraction
+#print axioms VOA.QuotientCharacter.ker_eq
+#print axioms VOA.Sl2DiagonalQuotient.identify
+#print axioms VOA.Sl2CosetSimplicity.generates_vacuum
+#print axioms VOA.Sl2CosetSimplicity.ideal_dichotomy
+#print axioms VOA.Sl2CosetDescent.identify
+#print axioms VOA.Sl2CosetDescent.minimalModel
+#print axioms VOA.Sl2Sugawara.shifted_energy_surjective
+#print axioms VOA.Sl2Sugawara.current_mem_energy_range
+#print axioms VOA.Sl2Sugawara.energy_quotient_injOn
+#print axioms VOA.Sl2Sugawara.transfer
+#print axioms VOA.Sl2Sugawara.graded_representative
+#print axioms VOA.Sl2Sugawara.coset_finrank_le_coinvariants
+#print axioms VOA.Sl2Sugawara.universal_generated
+#print axioms VOA.Sl2Sugawara.diagonal_coeff_independent
+#print axioms VOA.Sl2LevelOneCartan.conformalVector
+#print axioms VOA.Sl2LevelOneCartan.cartan_primary
+#print axioms VOA.Sl2LevelOneCartan.neutral_span
+#print axioms VOA.Sl2LevelOneCartan.neutral_primary
+#print axioms VOA.HasLiSymbol.linearIndependent
+#print axioms VOA.Sl2Sugawara.quadratic_mode_creation
+#print axioms VOA.Sl2Sugawara.rightBra_coset
+#print axioms VOA.Sl2Sugawara.cosetWord_symbol
+#print axioms VOA.Sl2Sugawara.cosetWord_independent
+#print axioms VOA.Sl2Sugawara.neutral_surjects
+#print axioms VOA.Sl2Sugawara.lowering_injective
+#print axioms VOA.Sl2Sugawara.coinvariants_add_two_le_zero
+#print axioms VOA.Sl2Sugawara.partitionBound_of_charges
+#print axioms VOA.Sl2Sugawara.virasoro_finrank_le_coset
+#print axioms VOA.Sl2Sugawara.cosetWord_span
+#print axioms VOA.Sl2Sugawara.descendantMap_injective
+#print axioms VOA.Sl2Sugawara.descendantMap_surjective
+#print axioms VOA.Sl2Sugawara.eq_descendantMap
+#print axioms VOA.Sl2Sugawara.descendantMap_vacuum
+#print axioms VOA.Sl2Sugawara.descendantMap_conformal
+#print axioms VOA.Sl2LevelOneCartan.Paired.left_zero
+#print axioms VOA.Sl2LevelOneCartan.withOne_bound
+#print axioms VOA.Sl2LevelOneCartan.charge_comparison
+#print axioms VOA.Sl2LevelOneCartan.partitionBound
+#print axioms VOA.Sl2CosetDescent.levelOne_basis
+#print axioms VOA.Sl2CosetDescent.levelOne_character
+#print axioms VOA.Sl2CosetDescent.levelOne_bijective
+#print axioms VOA.Sl2CosetDescent.levelOne_bijective_of_modes
+#print axioms VOA.VacuumMoments.Cyclic.hom_of_intertwining
+#print axioms VOA.VirModule.vacuumMap_hom
+#print axioms VOA.VirModule.existsUnique_vacuumMap
+#print axioms VOA.Sl2DiagonalQuotient.difference_virasoro
+#print axioms VOA.Sl2DiagonalQuotient.diagonalCosetVOA
+#print axioms VOA.Sl2CosetDescent.descendantMap_hom
+#print axioms VOA.Sl2CosetDescent.universalCoset_charge
+#print axioms VOA.Sl2CosetDescent.universal_realization
+#print axioms VOA.Sl2CosetDescent.simple_realization
+#print axioms VOA.Sl2CosetDescent.minimalModel_realization
 #print axioms VOA.VirasoroMoments.kernel
 #print axioms VOA.VirasoroMoments.identify_quotient
 #print axioms VOA.VirasoroMoments.simple_zero
@@ -118,6 +213,39 @@ open Lean Elab Command in
     `VOA.Core.CosetVOA,
     `VOA.Core.VacuumMoments,
     `VOA.Core.CurrentMoments,
+    `VOA.Core.DiagonalProjection,
+    `VOA.Core.CurrentProjection,
+    `VOA.Examples.Sl2DiagonalProjection,
+    `VOA.Examples.Sl2CurrentDetection,
+    `VOA.Examples.Sl2ProjectedSugawara,
+    `VOA.Examples.Sl2LevelOneQuadratic,
+    `VOA.Examples.LeeYangRecognition,
+    `VOA.Examples.LeeYangCosetNull,
+    `VOA.Examples.LeeYangCosetIdentification,
+    `VOA.Core.ZeroEigenspace,
+    `VOA.Core.QuotientCharacter,
+    `VOA.Core.FieldImage,
+    `VOA.Core.TensorVacuumProjection,
+    `VOA.Examples.Sl2CasimirKernel,
+    `VOA.Examples.Sl2SugawaraKernel,
+    `VOA.Examples.Sl2CosetExact,
+    `VOA.Examples.Sl2DiagonalQuotient,
+    `VOA.Examples.Sl2CosetCharacter,
+    `VOA.Examples.Sl2CosetSimplicity,
+    `VOA.Examples.Sl2CosetDescent,
+    `VOA.Examples.Sl2CosetCoinvariants,
+    `VOA.Examples.Sl2SugawaraSymbols,
+    `VOA.Examples.Sl2LevelOneCartan,
+    `VOA.Filtered.LiSymbol,
+    `VOA.Examples.Sl2SugawaraCreation,
+    `VOA.Examples.Sl2CosetPBW,
+    `VOA.Examples.Sl2HorizontalCount,
+    `VOA.Examples.Sl2CartanPairs,
+    `VOA.Examples.Sl2CosetBasis,
+    `VOA.Examples.Sl2LevelOneCount,
+    `VOA.Examples.VirasoroVacuumHom,
+    `VOA.Examples.Sl2DiagonalVOA,
+    `VOA.Examples.Sl2VirasoroCoset,
     `VOA.Core.MomentQuotient,
     `VOA.Core.MomentFamily,
     `VOA.Modularity.SubalgebraRestriction,

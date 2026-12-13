@@ -100,6 +100,11 @@ import VOA.Core.SimpleImage
 import VOA.Core.HeisenbergVector
 import VOA.Core.CosetVOA
 import VOA.Core.CurrentMoments
+import VOA.Core.CurrentProjection
+import VOA.Core.ZeroEigenspace
+import VOA.Core.QuotientCharacter
+import VOA.Core.FieldImage
+import VOA.Core.TensorVacuumProjection
 import VOA.Core.MomentFamily
 import VOA.Core.RationalFamily
 import VOA.Core.NonlinearConformal

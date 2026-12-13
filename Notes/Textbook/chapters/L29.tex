@@ -1,3 +1,5 @@
+% Modified to document the Lee–Yang coset identification.
+% Modifications copyright (c) 2026 Davide Gaiotto. Licensed under Apache 2.0 (see LICENSE).
 \chapter[The (2,2n+3) series: coset transfer at every boundary level]{The \texorpdfstring{$(2,2n+3)$}{(2,2n+3)} series: coset transfer of graded unitarity at every boundary level}\label{ch:L29}
 \begingroup\setlength{\emergencystretch}{3em}\sloppy
 
@@ -239,7 +241,8 @@ the diagonal flavour symmetry with a compensating auxiliary sector.
 The GKO construction says that the commutant of the diagonal $\ltwentyninesl$ in $L_k\otimes L_1$ contains the
 difference of Sugawara stress tensors $T_{\mathrm{coset}}=T_{(k)}+T_{(1)}-T_{(k+1)}$, a Virasoro field of central
 charge $c(k)+1-c(k+1)$. At admissible $k=-2+p/p'$ this coset is the minimal model $M(p,p+p')$; at $p=2$,
-$p'=2n+1$ it is $M(2,2n+3)$. The Lean development never identifies the coset VOA with the minimal model. It works
+$p'=2n+1$ it is $M(2,2n+3)$. The Lean development of this chapter does not use an identification of the coset VOA
+with the minimal model (one is proved separately, \lean{VOA.Sl2CosetDescent.minimalModel_realization}). It works
 with the \emph{relative semi-infinite BRST complex}
 \begin{equation}\label{l29:eq:brst}
 C\;=\;\bigl(A\otimes B\otimes U\bigr)\otimes\mathcal G,\qquad \text{total level }(k+1)+k_U=-4,

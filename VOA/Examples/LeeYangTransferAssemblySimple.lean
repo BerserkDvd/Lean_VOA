@@ -3,6 +3,10 @@ Copyright (c) 2026 Fedor K. Popov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fedor K. Popov
 -/
+/-
+Modified to document the Lee–Yang coset identification.
+Modifications copyright (c) 2026 Davide Gaiotto. Licensed under Apache 2.0 (see LICENSE).
+-/
 import VOA.Examples.Sl2CosetConcreteVOA
 import VOA.Examples.VirasoroSimple
 import VOA.Examples.LeeYangSingular
@@ -11,11 +15,10 @@ import VOA.Core.SimpleImage
 /-!
 # Simplicity from the Lee--Yang coset identification
 
-OPEN: `CosetIdentification` is the conformal vertex-algebra identification of
-the actual diagonal-current commutant with the simple Lee--Yang Virasoro VOA.
-Its existence is not proved here. Once supplied, simplicity of the coset and
-injectivity of its concrete BRST cohomology map are consequences, not extra
-open inputs.
+`CosetIdentification` identifies the diagonal-current commutant with
+the simple Lee–Yang Virasoro VOA. This file deduces simplicity of the
+coset and injectivity of its concrete BRST cohomology map. The module
+`VOA.Examples.LeeYangCosetIdentification` constructs the identification.
 -/
 
 namespace VOA.LeeYangTransferAssembly
@@ -27,7 +30,7 @@ noncomputable section
 /-- The concrete carrier of the simple Lee--Yang Virasoro VOA. -/
 abbrev LeeYangSpace := VirUniv leeYangC ⧸ maxIdealVir leeYangC
 
-/-- OPEN: a conformal VOA isomorphism identifying the diagonal coset with
+/-- A conformal VOA isomorphism identifying the diagonal coset with
 the simple Lee--Yang Virasoro algebra. -/
 structure CosetIdentification where
   /-- The isomorphism of complex state spaces. -/

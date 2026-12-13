@@ -85,3 +85,38 @@ corresponding mark or a separate argument.
 and a different determining set for each word. The [charge-zero example](../VOA/Examples/VirasoroMoments.lean)
 shows why the quotient matters. All probes miss the nonzero stress
 tensor of the universal charge-zero Virasoro VOA.
+
+## 3. The diagonal Virasoro theorem
+
+Write $C^k$ and $C_k$ for the diagonal nonnegative-current kernels in
+$V^k(\mathfrak g)\otimes L_1(\mathfrak g)$ and
+$L_k(\mathfrak g)\otimes L_1(\mathfrak g)$ respectively.
+
+**Reference.** For $\mathfrak g=\mathfrak{sl}_2$, see Goddard, Kent and
+Olive, [Unitary representations of the Virasoro and super-Virasoro
+algebras](https://doi.org/10.1007/BF01464283) (1986), and Kac and
+Wakimoto, *Branching functions for winding subalgebras and tensor
+products*, Acta Appl. Math. 21 (1990), 3–39, for admissible branching.
+Arakawa, Creutzig and Linshaw (ACL),
+[W-algebras as coset vertex algebras](https://arxiv.org/abs/1801.03822),
+Main Theorems 1 and 2, give the simple admissible and universal
+simply laced identifications. See ACL, sections 2 and 12, and
+[Creutzig and Linshaw, §8](https://arxiv.org/abs/1407.8512) for the
+energy and quotient arguments.
+
+**Proof in Lean.** For $k+2\ne0$ and $k+3\notin\mathbb Q_{\le0}$,
+[Sl2VirasoroCoset](../VOA/Examples/Sl2VirasoroCoset.lean) identifies
+$C^k$ with the universal Virasoro VOA and $C_k$ with its simple
+quotient at $c=1-6/((k+2)(k+3))$. The universal condition here differs
+from ACL's $k+2\notin\mathbb Q_{\le0}$. For example, at $k=-5/2$
+the first shift is $-1/2$ and the diagonal shift is $1/2$. The Lean
+theorem applies at this level and gives $c=25$. This comparison is
+specific to the stated hypotheses of ACL Main Theorem 2. The Lean
+statements concern vacuum VOAs. They do not classify modules.
+
+The upper bound uses diagonal coinvariants and cancellation between
+two Cartan charges. The lower bound detects leading symbols of
+Sugawara words using [Li's filtration](https://arxiv.org/abs/math/0409140).
+[Sl2CosetSimplicity](../VOA/Examples/Sl2CosetSimplicity.lean) gets
+the vacuum into a nonzero ideal by projecting the span of field
+coefficients, then splitting inputs by diagonal energy.

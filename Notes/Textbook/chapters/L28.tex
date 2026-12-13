@@ -1,3 +1,5 @@
+% Modified to document the Lee–Yang coset identification.
+% Modifications copyright (c) 2026 Davide Gaiotto. Licensed under Apache 2.0 (see LICENSE).
 \chapter[Graded unitarity through the BRST coset]{Graded unitarity through the BRST coset: from affine $\mathfrak{sl}_2$ at level $-4/3$ to Lee--Yang}\label{ch:L28}
 \begingroup\setlength{\emergencystretch}{3em}\sloppy
 
@@ -173,7 +175,8 @@ headline & \lean{AdamovicSymbol.leeYang_gradedUnitary_of_affine} & proved, \text
   (Theorem~\ref{l28:thm:jetfermionic}).
 \item \textbf{A name clash.} Two different theorems are called \lean{leeYang_gradedUnitary_of_affine}. The one in
   namespace \lean{VOA.LeeYangTransferAssembly} is a superseded conditional assembly with eight further named inputs,
-  among them the open coset identification; it is not the headline (Warning~\ref{l28:warn:clash}).
+  among them the coset identification, which has since been constructed; it is not the headline
+  (Warning~\ref{l28:warn:clash}).
 \item \textbf{A reduction ladder.} About fifty theorems named \lean{leeYang_gradedUnitary_of_affine_*} record the
   successive stages of the proof, each discharging inputs of the previous one. They are described collectively in
   Section~\ref{l28:sec:ladder}; a few rest on hypotheses that are probably unsatisfiable, and are dead ends
@@ -664,8 +667,10 @@ structure CosetIdentification where
     (virasoroSimple leeYangC).conformalVector
 \end{leancode}
 It takes, besides \lean{hA}, a structure \lean{inputs : OpenInputs} with eight fields, the first of which is a VOA isomorphism
-between the coset VOA and Lee--Yang (\lean{CosetIdentification}); that identification is \emph{not} constructed anywhere in the
-library. The superseded theorem is a correct conditional statement, but it must not be cited as the result. Always use full names.
+between the coset VOA and Lee--Yang (\lean{CosetIdentification}); that identification is now constructed, as
+\lean{VOA.LeeYangTransferAssembly.cosetIdentification} in
+\leanpath{VOA/\allowbreak Examples/\allowbreak LeeYangCosetIdentification.lean}, while the other seven fields remain inputs.
+The superseded theorem is a correct conditional statement, but it must not be cited as the result. Always use full names.
 (A documentation defect, severity S4 on the scale of Section~\ref{l28:sec:defects}.)
 \end{warning}
 
@@ -1156,7 +1161,9 @@ squeeze then shows, as a \emph{consequence}, that the image of $V(c,0)$ is all o
 $H^0\cong L$. This is a consequence on paper of the proof (inside it, \lean{maps_eq_of_finrank_squeeze} gives the equality of each filtration step);
 no Lean declaration states ``$\operatorname{im}\phi=H^0$'' or ``$\ker\phi=\mathcal M_c$'', and without $\ltwentyeightGU(A)$ nothing beyond
 Theorems~\ref{l28:thm:cosetmap} and \ref{l28:thm:virimage} is claimed. The superseded assembly of
-Warning~\ref{l28:warn:clash} assumed \lean{CosetIdentification} instead.
+Warning~\ref{l28:warn:clash} assumed \lean{CosetIdentification} instead. That identification is now proved separately
+(\lean{VOA.LeeYangTransferAssembly.cosetIdentification}), directly from current modes and the weight-four relation; the
+shortcut route does not use it.
 \end{remark}
 
 %======================================================================
