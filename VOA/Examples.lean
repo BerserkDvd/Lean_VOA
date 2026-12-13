@@ -574,6 +574,8 @@ import VOA.Examples.Sl3ModelComparison
 import VOA.Examples.PrimaryBilinear
 import VOA.Examples.FermionDressing
 import VOA.Examples.FermionFreeLimit
+import VOA.Examples.FreeCreationWords
+import VOA.Examples.FreeSingletBasis
 import VOA.Examples.ConcreteHodgeAssembly
 import VOA.Examples.LeeYangShortcutConcrete
 import VOA.Examples.LeeYangShortcutMetric

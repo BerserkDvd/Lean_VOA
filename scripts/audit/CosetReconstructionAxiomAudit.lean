@@ -34,6 +34,8 @@ import VOA.Examples.Sl3ModelComparison
 import VOA.Examples.PrimaryBilinear
 import VOA.Examples.FermionDressing
 import VOA.Examples.FermionFreeLimit
+import VOA.Examples.FreeCreationWords
+import VOA.Examples.FreeSingletBasis
 import VOA.Classification.COne.HeisenbergCoset
 
 #print axioms VOA.QuotVOA.homogeneous_mem_of_L0_stable
@@ -410,6 +412,80 @@ import VOA.Classification.COne.HeisenbergCoset
 #print axioms VOA.AffineGeneral.Sl3Comparison.affineVOA_eq
 #print axioms VOA.AffineGeneral.Sl3Comparison.maxIdeal_eq
 #print axioms VOA.AffineGeneral.Sl3Comparison.simpleVOA_equiv
+#print axioms VOA.PolynomialDifferentials.constant_of_partials
+#print axioms VOA.PolynomialDifferentials.chain
+#print axioms VOA.PolynomialDifferentials.degree_partial
+#print axioms VOA.PolynomialDifferentials.IndependentGradients.independent
+#print axioms VOA.PolynomialDifferentials.triangular
+#print axioms VOA.PowerSumJets.entry
+#print axioms VOA.PowerSumJets.of_block
+#print axioms VOA.PowerSumJets.full
+#print axioms VOA.PowerSumJets.centered
+#print axioms VOA.Oscillator.System.lower_create
+#print axioms VOA.Oscillator.System.Has.create
+#print axioms VOA.Oscillator.System.Has.vanish
+#print axioms VOA.Oscillator.System.Has.raise
+#print axioms VOA.Oscillator.System.represents
+#print axioms VOA.LeadingSymbol.represents_vacuum
+#print axioms VOA.LeadingSymbol.represents_translate
+#print axioms VOA.LeadingSymbol.represents_negative
+#print axioms VOA.LeadingSymbol.represents_sum_on
+#print axioms VOA.LeadingSymbol.represents_exponential
+#print axioms VOA.ComplexFermion.Family.stripped_axis
+#print axioms VOA.ComplexFermion.Family.companion_axis
+#print axioms VOA.ComplexFermion.Family.diagonal_of_model
+#print axioms VOA.AffineGeneral.MatrixCurrent.axis_pair
+#print axioms VOA.AffineGeneral.MatrixCurrent.axis_comm
+#print axioms VOA.AffineGeneral.MatrixCurrent.axis_symbol
+#print axioms VOA.AffineGeneral.MatrixCurrent.diagonal_symbol
+#print axioms VOA.AffineGeneral.MatrixCurrent.free_symbol
+#print axioms VOA.AffineGeneral.MatrixCurrent.independent_of_diagonal
+#print axioms VOA.AffineGeneral.MatrixCurrent.free_horizontal
+#print axioms VOA.AffineGeneral.MatrixCurrent.singlet_bound
+#print axioms VOA.AffineGeneral.MatrixCurrent.simple_diagonal
+#print axioms VOA.AffineGeneral.MatrixCurrent.free_independent
+#print axioms VOA.AffineGeneral.MatrixCurrent.projected_independent
+#print axioms VOA.AffineGeneral.MatrixCurrent.free_character_bound
+#print axioms VOA.TypeAWeyl.pair_step
+#print axioms VOA.TypeAWeyl.radial_prod
+#print axioms VOA.TypeAWeyl.radial_identity
+#print axioms VOA.TypeAWeyl.trace_zero
+#print axioms VOA.TypeAWeyl.alt_origin
+#print axioms VOA.TypeAWeyl.normSq_step
+#print axioms VOA.TypeAWeyl.Action.cas_comm
+#print axioms VOA.TypeAWeyl.Action.Stable.finite_weights
+#print axioms VOA.TypeAWeyl.Action.Stable.cas_kernel
+#print axioms VOA.TypeAWeyl.Action.Stable.inf_ker
+#print axioms VOA.TypeAWeyl.Action.Stable.image_kernel
+#print axioms VOA.TypeAWeyl.Action.Stable.trace_step
+#print axioms VOA.TypeAWeyl.Action.Stable.trace_sum
+#print axioms VOA.TypeAWeyl.Action.Stable.multiplicity_complex
+#print axioms VOA.TypeAWeyl.Action.Stable.multiplicity
+#print axioms VOA.AffineGeneral.MatrixCurrent.matrixRoot_lie
+#print axioms VOA.AffineGeneral.MatrixCurrent.matrixAction_fixed
+#print axioms VOA.AffineGeneral.MatrixCurrent.singlet_weyl
+#print axioms VOA.AffineGeneral.MatrixCurrent.diagonal_second
+#print axioms VOA.AffineGeneral.MatrixCurrent.cartan_stress
+#print axioms VOA.AffineGeneral.MatrixCurrent.groundEnergy_step
+#print axioms VOA.AffineGeneral.MatrixCurrent.doubled_energy
+#print axioms VOA.AffineGeneral.MatrixCurrent.charged_product
+#print axioms VOA.AffineGeneral.MatrixCurrent.simple_cartan_model
+#print axioms VOA.AffineGeneral.MatrixCurrent.simple_singlet_count
+#print axioms VOA.AffineGeneral.MatrixCurrent.free_character
+#print axioms VOA.AffineGeneral.MatrixCurrent.basis_of_model
+#print axioms VOA.AffineGeneral.MatrixCurrent.singlet_basis
+#print axioms VOA.AffineGeneral.MatrixCurrent.CartanModel.primary
+#print axioms VOA.AffineGeneral.MatrixCurrent.CartanModel.below
+#print axioms VOA.AffineGeneral.MatrixCurrent.CartanModel.ground_step
+#print axioms VOA.AffineGeneral.MatrixCurrent.CartanModel.ground
+#print axioms VOA.AffineGeneral.MatrixCurrent.CartanModel.recurrence
+#print axioms VOA.AffineGeneral.MatrixCurrent.CartanModel.sector_dimension
+#print axioms VOA.AffineGeneral.MatrixCurrent.CartanModel.sector_character
+#print axioms VOA.AffineGeneral.MatrixCurrent.CartanModel.singlet_molien
+#print axioms VOA.AffineGeneral.MatrixCurrent.CartanModel.singlet_count
+#print axioms VOA.CreationWord.state_zero_mode
+#print axioms VOA.CreationWord.parts_weight
+#print axioms VOA.CreationWord.parts_bound
 #print axioms VOA.Sl3CubicCoset.universal_sixth
 #print axioms VOA.Sl3CubicCoset.universal_products
 #print axioms VOA.Sl3CubicCoset.simple_products
@@ -608,6 +684,26 @@ open Lean Elab Command in
     `VOA.Examples.AffineCyclicComparison,
     `VOA.Examples.FermionSimpleQuotient,
     `VOA.Examples.FermionFreeLimit,
+    `VOA.Commutative.PolynomialDifferentials,
+    `VOA.Commutative.PowerSumJets,
+    `VOA.Filtered.OscillatorSymbol,
+    `VOA.Filtered.TranslatedSymbols,
+    `VOA.Filtered.GradedCreationWords,
+    `VOA.Examples.CartanOscillators,
+    `VOA.Examples.CartanExponential,
+    `VOA.Examples.FreeCreationWords,
+    `VOA.Commutative.WeylRadial,
+    `VOA.Commutative.WeylTrace,
+    `VOA.Representation.MatrixAction,
+    `VOA.Representation.MatrixCasimir,
+    `VOA.Representation.MatrixWeightTrace,
+    `VOA.Representation.MatrixMultiplicity,
+    `VOA.Examples.MatrixRootCurrents,
+    `VOA.Examples.CartanStress,
+    `VOA.Examples.CartanGround,
+    `VOA.Examples.CartanSectors,
+    `VOA.Examples.TypeASinglets,
+    `VOA.Examples.FreeSingletBasis,
     `VOA.Core.MomentQuotient,
     `VOA.Core.MomentFamily,
     `VOA.Modularity.SubalgebraRestriction,

@@ -172,3 +172,23 @@ the two universal affine vertex operator algebras for $N=3$ are equal and
 that their simple quotients are identified by a conformal isomorphism.
 The two diagonal cosets and their generators of spin three are not
 compared.
+
+## 6. Level-one singlets
+
+**Reference.** Frenkel, Kac, Radul and Wang,
+[$W_{1+\infty}$ and $W(\mathfrak{gl}_N)$ with central charge $N$](https://arxiv.org/abs/hep-th/9405121),
+sections 4–5, already identify the horizontal invariants of the basic
+module and compute the free character in the traceless case.
+The trace direction accounts for the difference between the
+$\mathfrak{gl}_N$ and $\mathfrak{sl}_N$ counts.
+
+**Proof in Lean.** The [multiplicity formula](../VOA/Representation/MatrixMultiplicity.lean)
+is the trivial-representation case of Weyl character extraction.
+The implementation pairs a trace recurrence with the Vandermonde
+polynomial and inverts the Casimir on its image.
+[CartanSectors](../VOA/Examples/CartanSectors.lean) counts actual
+oscillators above each momentum ground. The count and the independent
+leading-symbol bound meet in
+[FreeSingletBasis](../VOA/Examples/FreeSingletBasis.lean).
+The resulting basis uses the specified trace words with any fixed
+choice of order for each multiset.
