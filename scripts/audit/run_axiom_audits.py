@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Modified to register the coset axiom audit.
+# Modifications copyright (c) 2026 Davide Gaiotto. Licensed under Apache 2.0 (see LICENSE).
 """Execute the maintained Lean axiom probes and enforce their trust boundary."""
 
 from __future__ import annotations
@@ -2291,6 +2293,33 @@ PROBES = (
             "VOA.Classification.COne.LatMod.latticeModule_iso_iff",
             "VOA.Huang.LatFus.fusionRule_latticeModule",
             "VOA.Classification.COne.exists_A5_subgroup",
+        ),
+        lean_options=("-DmaxSynthPendingDepth=3",),
+    ),
+    Probe(
+        "CosetReconstruction",
+        "CosetReconstructionAxiomAudit.lean",
+        (
+            "VOA.QuotVOA.homogeneous_mem_of_L0_stable",
+            "VOA.piHom_mem_of_L0_stable",
+            "VOA.IsVirasoroVector.self_product",
+            "VOA.IsVirasoroVector.of_products",
+            "VOA.heisenbergTensor_virasoro",
+            "VOA.VOASubalgebra.toVOA_eq_restriction",
+            "VOA.ModeCommutant.regular_iff_commute",
+            "VOA.ModeCommutant.triple_commutant",
+            "VOA.ModeCommutant.commutant_iterProdSpan",
+            "VOA.ModeCommutant.simple_of_lowering_modes",
+            "VOA.ModeCommutant.simple_of_currents",
+            "VOA.ModeCommutant.Denominator.of_generators",
+            "VOA.ModeCommutant.Denominator.coset",
+            "VOA.ModeCommutant.Denominator.isVOAHom_subtype",
+            "VOA.ModeCommutant.Denominator.grading_eq",
+            "VOA.HeisenbergCoset.denominator",
+            "VOA.HeisenbergCoset.other_product",
+            "VOA.ModeCommutant.commutant_singleton_eq",
+            "VOA.Classification.COne.DMCOne.IsHeisVector.virasoro",
+            "VOA.Classification.COne.DMCOne.IsHeisVector.denominator",
         ),
         lean_options=("-DmaxSynthPendingDepth=3",),
     ),

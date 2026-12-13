@@ -1,3 +1,7 @@
+/-
+Modified to import the commutant and coset modules.
+Modifications copyright (c) 2026 Davide Gaiotto. Licensed under Apache 2.0 (see LICENSE).
+-/
 import VOA.Core.HorizontalSaturation
 import VOA.Core.PolynomialNonzeroMinimum
 import VOA.Core.FilteredTensorSymbols
@@ -176,6 +180,7 @@ import VOA.Examples.HeisenbergNFock
 import VOA.Examples.HeisenbergNVertex
 import VOA.Examples.HeisenbergNCentral
 import VOA.Examples.HeisenbergNVOA
+import VOA.Examples.HeisenbergCoset
 import VOA.Examples.AffineSl2
 import VOA.Examples.AffineSl2VOA
 import VOA.Examples.AffineSl2Reconstruction

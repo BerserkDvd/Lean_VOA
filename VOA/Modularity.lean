@@ -3,6 +3,10 @@ Copyright (c) 2026 Fedor K. Popov. All rights reserved.
 Released under the Apache 2.0 license; see the LICENSE file.
 Authors: Fedor K. Popov
 -/
+/-
+Modified to import the commutant and coset modules.
+Modifications copyright (c) 2026 Davide Gaiotto. Licensed under Apache 2.0 (see LICENSE).
+-/
 import VOA.Modularity.OnePointFunctions
 import VOA.Modularity.SquareBracketWitt
 import VOA.Modularity.SquareBracketVirasoro
@@ -32,6 +36,7 @@ import VOA.Modularity.MoonshineCorollary
 import VOA.Modularity.JFunction
 import VOA.Modularity.JacobiCharacter
 import VOA.Modularity.Twisted
+import VOA.Modularity.SubalgebraRestriction
 import VOA.Modularity.LiFiltration
 import VOA.Modularity.OrderedSpan
 import VOA.Modularity.BuhlSpanningProof

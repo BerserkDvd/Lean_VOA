@@ -3,6 +3,10 @@ Copyright (c) 2026 Fedor K. Popov. All rights reserved.
 Released under the Apache 2.0 license; see the LICENSE file.
 Authors: Fedor K. Popov
 -/
+/-
+Modified to generalize the homogeneous-component lemma to invariant subspaces.
+Modifications copyright (c) 2026 Davide Gaiotto. Licensed under Apache 2.0 (see LICENSE).
+-/
 import VOA.Core.BilinearForm
 import VOA.Core.SkewSymmetry
 import Mathlib.Algebra.DirectSum.Decomposition
@@ -652,11 +656,12 @@ theorem L0_mem_of_isIdeal (hI : W.IsIdeal I) {x : 𝒱} (hx : x ∈ I) : W.L 0 x
   rw [h]
   exact hI _ _ _ hx
 
-/-- **Homogeneous components of a member of an ideal stay in the ideal.**  Induction on the
+/-- Homogeneous components stay in any subspace invariant under `L₀`. Induction on the
 finite weight support: `L₀ - k` annihilates the weight-`k` term and rescales the weight-`j`
 term by `j - k ≠ 0`, so the shorter sum is again in `I`; the weight-`k` term is then the
 difference of two members of `I`. -/
-theorem homogeneous_mem_of_sum_mem (hI : W.IsIdeal I) (s : Finset ℤ) :
+theorem homogeneous_mem_of_L0_stable
+    (hI : ∀ x ∈ I, W.L 0 x ∈ I) (s : Finset ℤ) :
     ∀ f : ℤ → 𝒱, (∀ k ∈ s, f k ∈ W.grading k) → (∑ k ∈ s, f k) ∈ I → ∀ k ∈ s, f k ∈ I := by
   induction s using Finset.strongInduction with
   | _ s ih =>
@@ -678,7 +683,7 @@ theorem homogeneous_mem_of_sum_mem (hI : W.IsIdeal I) (s : Finset ℤ) :
           refine Finset.sum_congr rfl fun j hj => ?_
           rw [hL0 j hj, sub_smul]
         rw [e1, e2]
-        exact Submodule.sub_mem _ (L0_mem_of_isIdeal hI hsum) (Submodule.smul_mem _ _ hsum)
+        exact Submodule.sub_mem _ (hI _ hsum) (Submodule.smul_mem _ _ hsum)
     have hfI : ∀ j ∈ s.erase k, f j ∈ I := by
       intro j hj
       have hjk : j ≠ k := Finset.ne_of_mem_erase hj
@@ -689,6 +694,12 @@ theorem homogeneous_mem_of_sum_mem (hI : W.IsIdeal I) (s : Finset ℤ) :
       rw [← Finset.add_sum_erase s f hk]; abel
     rw [hfk]
     exact Submodule.sub_mem _ hsum (Submodule.sum_mem _ hfI)
+
+/-- Every ideal is invariant under `L₀`, hence contains all homogeneous components
+of its elements. -/
+theorem homogeneous_mem_of_sum_mem (hI : W.IsIdeal I) (s : Finset ℤ) :
+    ∀ f : ℤ → 𝒱, (∀ k ∈ s, f k ∈ W.grading k) → (∑ k ∈ s, f k) ∈ I → ∀ k ∈ s, f k ∈ I :=
+  homogeneous_mem_of_L0_stable (fun _ => L0_mem_of_isIdeal hI) s
 
 /-- **Every ideal of a vertex operator algebra is graded.**  So `IsGradedIdeal` is a
 theorem, not a hypothesis, and `quotientVOA` applies to every ideal. -/

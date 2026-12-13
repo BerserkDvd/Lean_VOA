@@ -3,6 +3,10 @@ Copyright (c) 2026 Fedor K. Popov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fedor K. Popov
 -/
+/-
+Modified to import the commutant and coset modules.
+Modifications copyright (c) 2026 Davide Gaiotto. Licensed under Apache 2.0 (see LICENSE).
+-/
 import VOA.Classification.COne.McRaeM2TensorFourfoldGeneration
 import VOA.Classification.COne.McRaeM2SurjectiveCycle
 import VOA.Classification.COne.McRaeM2TensorNestedGeneration
@@ -61,6 +65,7 @@ import VOA.Classification.COne.AutV2Bridge
 import VOA.Classification.COne.VirasoroCOne
 import VOA.Classification.COne.VirComposition
 import VOA.Classification.COne.DongMasonCOne
+import VOA.Classification.COne.HeisenbergCoset
 import VOA.Classification.COne.LatticeReconstruction
 import VOA.Classification.COne.CommutantTrivial
 import VOA.Classification.COne.FeiginFuchsCOne
