@@ -266,3 +266,47 @@ the image of diagonal energy. The full kernel is the span of integer
 trace-mode words on this vector. The normalization, the coefficient
 extraction and the return from the tensor ideal to diagonal invariants
 are the specific steps to compare with earlier constructions.
+
+## 9. Admissible parameters and exceptional cases
+
+**Reference.** Write $k+N=p/r$ in lowest terms with $p\ge N$ and
+$r>0$. Then $(u,v)=(p,p+r)$ in the principal formula above.
+For the affine input see [Kac and Wakimoto, Corollary 1](https://doi.org/10.1073/pnas.85.14.4956)
+and [Arakawa, Proposition 6.14](https://arxiv.org/abs/1207.4276).
+For the orbit restriction behind the weight test see
+[Kac and Kazhdan](https://doi.org/10.1016/0001-8708(79)90066-5).
+For the Lee–Yang coincidence, [Linshaw, Theorem 9.2](https://arxiv.org/abs/1710.02275)
+gives the isomorphism between simple principal algebras of different
+ranks. Taking matrix sizes $3$ and $2$ gives shifted reduction levels
+$3/5$ and $2/5$. By ACL the corresponding diagonal affine levels
+are $-3/2$ and $-4/3$.
+
+**Proof in Lean.** For $p>N$,
+[TraceAdmissible](../VOA/Examples/TraceAdmissible.lean) proves
+regularity, the conformal quotient, simplicity and the central charge.
+Put $a=p-N+1$, $d=a(a+r)$. Given a generator of the affine ideal of
+grade $ar$ and weight $a$ times a root, the
+[sector bound](../VOA/Examples/TraceIdealBounds.lean) gives
+$$
+ J_m=0\quad(m<d),\qquad
+ \dim J_{d+t}\le [x^t]\prod_{j\ge1}(1-x^j)^{-(N-1)} .
+$$
+Here $J$ denotes the maximal graded ideal of $C^k$.
+[AdmissibleIdeal](../VOA/Examples/AdmissibleIdeal.lean) proves
+`admissible_presentation` **assuming** `RootGenerator` and `GroundTest`.
+The latter asks for recovery of the nonzero affine generator as a right
+coefficient of a projected tensor at degree $d$. Neither input is
+instantiated in Lean, at any level, and the second is not a statement
+from the literature. For $r=1$ the conclusion is proved without them
+in `admissible_presentation_one`, from the integral theorem of the
+previous section. The arithmetic lemma `LinkedTranslation.energy` alone
+does not establish linkage.
+
+At $p=N$ the normalized recursion has a pole in its defining scalar
+inverse. [Sl3LeeYang](../VOA/Examples/Sl3LeeYang.lean) handles the
+specific level $k=-3/2$ by computing the projected weight-four relation
+$(5L_{-2}^2-3L_{-4})\mathbf1=0$. It identifies the simple coset
+with the Lee–Yang VOA and the corresponding $\mathfrak{sl}_2$ coset
+at $-4/3$. The calculation also proves directly that the cubic vanishes
+in the simple coset. This agrees with the principal first-null weight
+three at $(u,v)=(3,5)$.

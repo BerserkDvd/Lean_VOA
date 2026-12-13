@@ -586,6 +586,9 @@ import VOA.Examples.TraceFirstNull
 import VOA.Examples.TraceRootNormalization
 import VOA.Examples.TraceNullFormula
 import VOA.Examples.TraceIdeal
+import VOA.Examples.Sl3LeeYang
+import VOA.Examples.Sl3AdmissibleBound
+import VOA.Examples.AdmissibleIdeal
 import VOA.Examples.ConcreteHodgeAssembly
 import VOA.Examples.LeeYangShortcutConcrete
 import VOA.Examples.LeeYangShortcutMetric
