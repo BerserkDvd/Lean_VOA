@@ -23,6 +23,12 @@ import VOA.Examples.Sl2LevelOneCount
 import VOA.Examples.VirasoroVacuumHom
 import VOA.Examples.Sl2DiagonalVOA
 import VOA.Examples.Sl2VirasoroCoset
+import VOA.Examples.Sl3CubicCoset
+import VOA.Examples.TypeAAlternant
+import VOA.Examples.Sl3CosetPBW
+import VOA.Examples.Sl3SingletThree
+import VOA.Examples.Sl3CosetCharacter
+import VOA.Examples.Sl3CosetVOA
 import VOA.Classification.COne.HeisenbergCoset
 
 #print axioms VOA.QuotVOA.homogeneous_mem_of_L0_stable
@@ -141,6 +147,148 @@ import VOA.Classification.COne.HeisenbergCoset
 #print axioms VOA.Sl2CosetDescent.universal_realization
 #print axioms VOA.Sl2CosetDescent.simple_realization
 #print axioms VOA.Sl2CosetDescent.minimalModel_realization
+#print axioms VOA.AffineGeneral.InvariantCubic.eval_double
+#print axioms VOA.AffineGeneral.traceCubic_cycle
+#print axioms VOA.AffineGeneral.VacuumCurrents.cubic_mem
+#print axioms VOA.AffineGeneral.VacuumCurrents.cubic_detect
+#print axioms VOA.AffineGeneral.VacuumCurrents.tensorCubic_primary
+#print axioms VOA.AffineGeneral.VacuumCurrents.cosetOmega_mem
+#print axioms VOA.AffineGeneral.VacuumCurrents.coset_second
+#print axioms VOA.AffineGeneral.VacuumCurrents.coset_virasoro
+#print axioms VOA.Sl3CubicCoset.universal_pair
+#print axioms VOA.Sl3CubicCoset.simple_pair
+#print axioms VOA.TypeAAlternant.det_shifted
+#print axioms VOA.TypeAAlternant.tower_product
+#print axioms VOA.LeadingSymbol.represents_normal
+#print axioms VOA.CreationWord.independent
+#print axioms VOA.AffineGeneral.CurrentLength.read_word
+#print axioms VOA.AffineGeneral.VacuumCurrents.cubic_symbol
+#print axioms VOA.Sl3CubicCoset.independent_section
+#print axioms VOA.Sl3CubicCoset.words_independent
+#print axioms VOA.Sl3CubicCoset.word_mem
+#print axioms VOA.Sl3CubicCoset.graded_independent
+#print axioms VOA.Sl3CubicCoset.character_lower_bound
+#print axioms VOA.Sl3CubicCoset.universal_pair_noncritical
+#print axioms VOA.DiagonalProjection.sum_slice
+#print axioms VOA.AffineGeneral.VacuumCurrents.positive_of_one
+#print axioms VOA.AffineGeneral.VacuumCurrents.sugawara_primary
+#print axioms VOA.AffineGeneral.VacuumCurrents.primary_project_casimir
+#print axioms VOA.AffineGeneral.VacuumCurrents.resonances_finite
+#print axioms VOA.AffineGeneral.VacuumCurrents.project_kernel_of_test
+#print axioms VOA.AffineGeneral.VacuumCurrents.horizontalMap_injective
+#print axioms VOA.AffineGeneral.VacuumCurrents.horizontal_upper_bound
+#print axioms VOA.AffineGeneral.VacuumCurrents.injective_through_three
+#print axioms VOA.AffineGeneral.VacuumCurrents.horizontal_two_le
+#print axioms VOA.AffineGeneral.VacuumCurrents.one_eq_zero_of_primary
+#print axioms VOA.AffineGeneral.VacuumCurrents.sl3_horizontal_three
+#print axioms VOA.Sl3CubicCoset.exceptional_countable
+#print axioms VOA.Sl3CubicCoset.beyond_resonances
+#print axioms VOA.Sl3CubicCoset.character_upper_bound
+#print axioms VOA.Sl3CubicCoset.simple_character_upper_bound
+#print axioms VOA.Sl3CubicCoset.singlet_lower_bound
+#print axioms VOA.Sl3CubicCoset.complete_of_singlet_bound
+#print axioms VOA.Sl3CubicCoset.low_character
+#print axioms VOA.Sl3CubicCoset.low_ordered_span
+#print axioms VOA.Sl3CubicCoset.singlet_three
+#print axioms VOA.Sl3CubicCoset.character_three
+#print axioms VOA.Sl3CubicCoset.complete_three
+#print axioms VOA.Sl3CubicCoset.complete_through_three
+#print axioms VOA.ChargedFermion.exterior_eq
+#print axioms VOA.ChargedFermion.sector_eq
+#print axioms VOA.ChargedFermion.sector_stable
+#print axioms VOA.ChargedFermion.character_eq
+#print axioms VOA.ChargedFermion.det_squares
+#print axioms VOA.ChargedFermion.molien_density
+#print axioms VOA.ChargedFermion.molien_stable
+#print axioms VOA.ChargedFermion.molien_eq
+#print axioms VOA.ChargedFermion.remove_charge
+#print axioms VOA.ChargedFermion.coeff_molien
+#print axioms VOA.ChargedFermion.coeff_remove_charge
+#print axioms VOA.TypeAMolienWeyl.extract_density
+#print axioms VOA.OscillatorTowers.coeff_product
+#print axioms VOA.OscillatorTowers.of_recurrence
+#print axioms VOA.AffineSl3.Weyl.cas_kernel_pos
+#print axioms VOA.AffineSl3.Weyl.cas_kernel_zero
+#print axioms VOA.AffineSl3.Weyl.odd_square
+#print axioms VOA.AffineSl3.Weyl.even_square
+#print axioms VOA.AffineSl3.Weyl.toOdd_surjective
+#print axioms VOA.AffineSl3.Weyl.ker_toOdd
+#print axioms VOA.AffineSl3.Weyl.multiplicity
+#print axioms VOA.AffineGeneral.VacuumCurrents.horizontal_weyl
+#print axioms VOA.AffineGeneral.VacuumCurrents.quadratic_primary_pair
+#print axioms VOA.Sl3CubicCoset.fermionic_count
+#print axioms VOA.Sl3CubicCoset.finite_exterior_count
+#print axioms VOA.Sl3CubicCoset.six_terms
+#print axioms VOA.Sl3CubicCoset.chargeTerm_eq
+#print axioms VOA.Sl3CubicCoset.momentum_count
+#print axioms VOA.Sl3CubicCoset.singlet_weyl
+#print axioms VOA.Sl3CubicCoset.complete_of_momenta
+#print axioms VOA.Sl3CubicCoset.cartan_relation
+#print axioms VOA.Sl3CubicCoset.level_one_cartan
+#print axioms VOA.Sl3CubicCoset.energy_of_primary
+#print axioms VOA.Sl3CubicCoset.CartanModel.below
+#print axioms VOA.Sl3CubicCoset.CartanModel.ground_step
+#print axioms VOA.Sl3CubicCoset.CartanModel.ground
+#print axioms VOA.Sl3CubicCoset.CartanModel.positive_product
+#print axioms VOA.Sl3CubicCoset.CartanModel.recurrence
+#print axioms VOA.Sl3CubicCoset.CartanModel.sector_dimension
+#print axioms VOA.Sl3CubicCoset.level_one_model
+#print axioms VOA.Sl3CubicCoset.momentum_character
+#print axioms VOA.Sl3CubicCoset.singlet_count
+#print axioms VOA.Sl3CubicCoset.character
+#print axioms VOA.Sl3CubicCoset.complete
+#print axioms VOA.Sl3CubicCoset.generic_basis
+#print axioms VOA.Sl3CubicCoset.large_level
+#print axioms VOA.SpinThree.Pair.ward
+#print axioms VOA.SpinThree.even_products
+#print axioms VOA.SpinThree.Pair.quasi_one
+#print axioms VOA.SpinThree.Pair.quasi_two
+#print axioms VOA.SpinThree.Pair.separate_four
+#print axioms VOA.SpinThree.Pair.recognize
+#print axioms VOA.SpinThree.Inclusion.restrict
+#print axioms VOA.SpinThree.Inclusion.word_basis
+#print axioms VOA.AffineGeneral.VacuumCurrents.CurrentFields.triple_same
+#print axioms VOA.AffineGeneral.VacuumCurrents.eval_diagonal_zero
+#print axioms VOA.AffineGeneral.VacuumCurrents.top_cube
+#print axioms VOA.AffineGeneral.VacuumCurrents.cubic_fifth
+#print axioms VOA.AffineGeneral.VacuumCurrents.tensor_central
+#print axioms VOA.AffineGeneral.VacuumCurrents.diagonal_pair
+#print axioms VOA.AffineGeneral.VacuumCurrents.diagonal_products
+#print axioms VOA.AffineGeneral.VacuumCurrents.diagonalVOA
+#print axioms VOA.AffineGeneral.VacuumCurrents.diagonal_inclusion
+#print axioms VOA.AffineGeneral.VacuumCurrents.diagonal_grade_equiv
+#print axioms VOA.AffineGeneral.VacuumCurrents.internal_relations
+#print axioms VOA.AffineSl3.jordan_contract
+#print axioms VOA.AffineSl3.trace_contraction
+#print axioms VOA.VertexOperatorAlgebra.tensor
+#print axioms VOA.Sl3CubicCoset.singlet_four_upper
+#print axioms VOA.Sl3CubicCoset.central_formula
+#print axioms VOA.Sl3CubicCoset.scale_exists
+#print axioms VOA.Sl3CubicCoset.regular_charge
+#print axioms VOA.Sl3CubicCoset.scale_central
+#print axioms VOA.Sl3CubicCoset.trace_central
+#print axioms VOA.Sl3CubicCoset.products_of_bounds
+#print axioms VOA.AffineGeneral.VacuumCurrents.universal_cyclic
+#print axioms VOA.AffineGeneral.VacuumCurrents.simple_separates
+#print axioms VOA.AffineGeneral.VacuumCurrents.simple_horizontal_injective
+#print axioms VOA.AffineGeneral.VacuumCurrents.simple_horizontal_bound
+#print axioms VOA.Sl3CubicCoset.singularCharges_finite
+#print axioms VOA.Sl3CubicCoset.simple_bound
+#print axioms VOA.Sl3CubicCoset.simpleCoset
+#print axioms VOA.Sl3CubicCoset.simpleCoset_charge
+#print axioms VOA.Sl3CubicCoset.simple_relations
+#print axioms VOA.Sl3CubicCoset.exists_simple_relations
+#print axioms VOA.Sl3CubicCoset.level_one_relations
+#print axioms VOA.Sl3CubicCoset.universal_sixth
+#print axioms VOA.Sl3CubicCoset.universal_products
+#print axioms VOA.Sl3CubicCoset.simple_products
+#print axioms VOA.Sl3CubicCoset.wThree
+#print axioms VOA.Sl3CubicCoset.wThree_charge
+#print axioms VOA.Sl3CubicCoset.relations
+#print axioms VOA.Sl3CubicCoset.ordered_basis
+#print axioms VOA.Sl3CubicCoset.presentationExceptions_countable
+#print axioms VOA.Sl3CubicCoset.presentation
+#print axioms VOA.Sl3CubicCoset.exists_presentation
 #print axioms VOA.VirasoroMoments.kernel
 #print axioms VOA.VirasoroMoments.identify_quotient
 #print axioms VOA.VirasoroMoments.simple_zero
@@ -246,6 +394,65 @@ open Lean Elab Command in
     `VOA.Examples.VirasoroVacuumHom,
     `VOA.Examples.Sl2DiagonalVOA,
     `VOA.Examples.Sl2VirasoroCoset,
+    `VOA.Examples.InvariantCubic,
+    `VOA.Examples.AffineCubicModes,
+    `VOA.Examples.AffineVacuumCurrents,
+    `VOA.Examples.DiagonalCubic,
+    `VOA.Examples.CubicDetection,
+    `VOA.Examples.TraceCubic,
+    `VOA.Examples.CubicPrimary,
+    `VOA.Examples.AffineTensorConformal,
+    `VOA.Examples.DiagonalSugawara,
+    `VOA.Examples.CosetStressTensor,
+    `VOA.Examples.CosetStressModes,
+    `VOA.Examples.CubicCoset,
+    `VOA.Examples.DiagonalVirasoro,
+    `VOA.Examples.Sl3CubicCoset,
+    `VOA.Examples.TypeAAlternant,
+    `VOA.Filtered.LeadingSymbol,
+    `VOA.Filtered.CurrentLength,
+    `VOA.Filtered.TensorCurrentLength,
+    `VOA.Examples.CurrentInvariants,
+    `VOA.Examples.Sl3Companion,
+    `VOA.Filtered.IndependentCreationWords,
+    `VOA.Examples.CurrentSymbolFields,
+    `VOA.Examples.TensorCurrentSymbols,
+    `VOA.Examples.CurrentWordGrading,
+    `VOA.Examples.CubicCreationWords,
+    `VOA.Examples.Sl3CosetPBW,
+    `VOA.Examples.TensorGradeProjection,
+    `VOA.Examples.PrimaryCasimir,
+    `VOA.Examples.HorizontalProjection,
+    `VOA.Examples.HorizontalLowWeights,
+    `VOA.Examples.Sl3CosetBounds,
+    `VOA.Examples.HorizontalCurrentTest,
+    `VOA.Examples.Sl3RootPair,
+    `VOA.Examples.Sl3SingletThree,
+    `VOA.Commutative.ChargedFermion,
+    `VOA.Commutative.TypeAMolienWeyl,
+    `VOA.Commutative.OscillatorTowers,
+    `VOA.Examples.FermionMolienWeyl,
+    `VOA.Examples.Sl3RootWeights,
+    `VOA.Examples.Sl3WeightCasimir,
+    `VOA.Examples.Sl3WeylExtraction,
+    `VOA.Examples.Sl3HorizontalWeyl,
+    `VOA.Examples.Sl3FermionCount,
+    `VOA.Examples.Sl3LevelOneCartan,
+    `VOA.Examples.Sl3Momentum,
+    `VOA.Examples.Sl3Oscillators,
+    `VOA.Examples.Sl3CosetCharacter,
+    `VOA.Examples.SpinThreeWard,
+    `VOA.Examples.SpinThreeProducts,
+    `VOA.Examples.CubicTopProduct,
+    `VOA.Examples.CubicCentralTerm,
+    `VOA.Examples.Sl3TraceContraction,
+    `VOA.Examples.DiagonalSpinThree,
+    `VOA.Examples.Sl3WeightFour,
+    `VOA.Examples.DiagonalCurrentVOA,
+    `VOA.Examples.SpinThreeRestriction,
+    `VOA.Examples.SimpleCurrentProjection,
+    `VOA.Examples.Sl3WThree,
+    `VOA.Examples.Sl3CosetVOA,
     `VOA.Core.MomentQuotient,
     `VOA.Core.MomentFamily,
     `VOA.Modularity.SubalgebraRestriction,

@@ -120,3 +120,22 @@ Sugawara words using [Li's filtration](https://arxiv.org/abs/math/0409140).
 [Sl2CosetSimplicity](../VOA/Examples/Sl2CosetSimplicity.lean) gets
 the vacuum into a nonzero ideal by projecting the span of field
 coefficients, then splitting inputs by diagonal energy.
+
+## 4. The normalized cubic in the diagonal sl₃ coset
+
+**Reference.** Zamolodchikov,
+[Infinite additional symmetries in two-dimensional conformal quantum
+field theory](https://doi.org/10.1007/BF01036128) (1985), gives the
+$W_3$ products. See Bais, Bouwknegt, Surridge and Schoutens,
+[Coset construction for extended Virasoro algebras](https://doi.org/10.1016/0550-3213(88)90632-3)
+(1988), and [Bouwknegt and Schoutens, Chapter 7](https://arxiv.org/abs/hep-th/9210010)
+for the Casimir construction. [Arakawa and Jiang](https://doi.org/10.1007/s11425-017-9161-7)
+treat the simple $\mathfrak{sl}_3$ coset at positive integral levels.
+
+**Proof in Lean.** The invariant cubic is constructed inside the tensor
+product. [SpinThreeProducts](../VOA/Examples/SpinThreeProducts.lean)
+recognizes the normalized singular products from Ward identities and
+a low-weight dimension bound. [Sl3CosetVOA](../VOA/Examples/Sl3CosetVOA.lean)
+distinguishes the products from the all-grade ordered basis.
+`exists_presentation` has a countable exceptional set. In particular
+the normalized formula cannot be specialized through $22+5c=0$.

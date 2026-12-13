@@ -563,6 +563,12 @@ import VOA.Examples.Sl2LevelOneCount
 import VOA.Examples.VirasoroVacuumHom
 import VOA.Examples.Sl2DiagonalVOA
 import VOA.Examples.Sl2VirasoroCoset
+import VOA.Examples.Sl3CubicCoset
+import VOA.Examples.TypeAAlternant
+import VOA.Examples.Sl3CosetPBW
+import VOA.Examples.Sl3SingletThree
+import VOA.Examples.Sl3CosetCharacter
+import VOA.Examples.Sl3CosetVOA
 import VOA.Examples.ConcreteHodgeAssembly
 import VOA.Examples.LeeYangShortcutConcrete
 import VOA.Examples.LeeYangShortcutMetric
