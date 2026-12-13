@@ -29,6 +29,11 @@ import VOA.Examples.Sl3CosetPBW
 import VOA.Examples.Sl3SingletThree
 import VOA.Examples.Sl3CosetCharacter
 import VOA.Examples.Sl3CosetVOA
+import VOA.Examples.TypeACosetCurrents
+import VOA.Examples.Sl3ModelComparison
+import VOA.Examples.PrimaryBilinear
+import VOA.Examples.FermionDressing
+import VOA.Examples.FermionFreeLimit
 import VOA.Classification.COne.HeisenbergCoset
 
 #print axioms VOA.QuotVOA.homogeneous_mem_of_L0_stable
@@ -279,6 +284,132 @@ import VOA.Classification.COne.HeisenbergCoset
 #print axioms VOA.Sl3CubicCoset.simple_relations
 #print axioms VOA.Sl3CubicCoset.exists_simple_relations
 #print axioms VOA.Sl3CubicCoset.level_one_relations
+#print axioms VOA.AffineGeneral.MatrixCurrent.slide
+#print axioms VOA.AffineGeneral.MatrixCurrent.sandwich
+#print axioms VOA.AffineGeneral.MatrixCurrent.channel
+#print axioms VOA.AffineGeneral.MatrixCurrent.shift_unshift
+#print axioms VOA.AffineGeneral.MatrixCurrent.unshift_shift
+#print axioms VOA.AffineGeneral.MatrixCurrent.regular_of_re_pos
+#print axioms VOA.AffineGeneral.MatrixCurrent.nondegenerate
+#print axioms VOA.AffineGeneral.MatrixCurrent.adjoint
+#print axioms VOA.AffineGeneral.MatrixCurrent.change_basis
+#print axioms VOA.AffineGeneral.MatrixCurrent.casimir
+#print axioms VOA.AffineGeneral.MatrixCurrent.data
+#print axioms VOA.AffineGeneral.MatrixCurrent.equation
+#print axioms VOA.AffineGeneral.MatrixCurrent.lift_equivariant
+#print axioms VOA.AffineGeneral.MatrixCurrent.lift_one
+#print axioms VOA.AffineGeneral.MatrixCurrent.lift_positive
+#print axioms VOA.AffineGeneral.MatrixCurrent.companion_moving
+#print axioms VOA.AffineGeneral.MatrixCurrent.coefficient_mem
+#print axioms VOA.AffineGeneral.MatrixCurrent.coefficient_project
+#print axioms VOA.AffineGeneral.MatrixCurrent.paired_piece
+#print axioms VOA.AffineGeneral.MatrixCurrent.regular_exceptions
+#print axioms VOA.AffineGeneral.MatrixCurrent.moving_unique
+#print axioms VOA.AffineGeneral.MatrixCurrent.simple_companion_unique
+#print axioms VOA.AffineGeneral.MatrixCurrent.coefficient_initial
+#print axioms VOA.AffineGeneral.MatrixCurrent.coefficient_first
+#print axioms VOA.AffineGeneral.MatrixCurrent.coefficient_second
+#print axioms VOA.AffineGeneral.MatrixCurrent.coefficient_stress
+#print axioms VOA.AffineGeneral.MatrixCurrent.expansion_first
+#print axioms VOA.AffineGeneral.MatrixCurrent.expansion_evaluate
+#print axioms VOA.AffineGeneral.MatrixCurrent.tested_evaluate
+#print axioms VOA.AffineGeneral.MatrixCurrent.tested_origin
+#print axioms VOA.AffineGeneral.MatrixCurrent.tested_first
+#print axioms VOA.AffineGeneral.MatrixCurrent.dimension
+#print axioms VOA.AffineGeneral.MatrixCurrent.coset
+#print axioms VOA.AffineGeneral.MatrixCurrent.coset_charge
+#print axioms VOA.AffineGeneral.MatrixCurrent.current_grade
+#print axioms VOA.AffineGeneral.MatrixCurrent.current_zero
+#print axioms VOA.AffineGeneral.MatrixCurrent.current_one
+#print axioms VOA.AffineGeneral.MatrixCurrent.current_two
+#print axioms VOA.AffineGeneral.MatrixCurrent.current_projection
+#print axioms VOA.AffineGeneral.MatrixCurrent.bilinear_grade
+#print axioms VOA.AffineGeneral.MatrixCurrent.bilinear_moving
+#print axioms VOA.AffineGeneral.MatrixCurrent.dressed_mem
+#print axioms VOA.AffineGeneral.MatrixCurrent.dressed_projection
+#print axioms VOA.AffineGeneral.MatrixCurrent.positive_bilinear
+#print axioms VOA.AffineGeneral.MatrixCurrent.bare_limit
+#print axioms VOA.AffineGeneral.MatrixCurrent.dressed_first
+#print axioms VOA.ComplexFermion.single
+#print axioms VOA.ComplexFermion.Model.cons
+#print axioms VOA.ComplexFermion.fock
+#print axioms VOA.ComplexFermion.Family.car
+#print axioms VOA.ComplexFermion.Family.act_ψ
+#print axioms VOA.ComplexFermion.Family.act_χ
+#print axioms VOA.ComplexFermion.Family.ward_zero
+#print axioms VOA.ComplexFermion.Family.ward_pos
+#print axioms VOA.ComplexFermion.Family.comm
+#print axioms VOA.ComplexFermion.Family.affine
+#print axioms VOA.ComplexFermion.Family.dualPrimaries
+#print axioms VOA.ComplexFermion.Family.moving
+#print axioms VOA.ComplexFermion.Family.charge_comm
+#print axioms VOA.ComplexFermion.Family.affine_charge
+#print axioms VOA.ComplexFermion.Family.charge_neutral
+#print axioms VOA.ComplexFermion.Family.charge_pos
+#print axioms VOA.ComplexFermion.Family.stripped_initial
+#print axioms VOA.ComplexFermion.Family.stripped_first
+#print axioms VOA.ComplexFermion.Family.stripped_highest
+#print axioms VOA.ComplexFermion.Family.stripped_zero
+#print axioms VOA.ComplexFermion.Family.stripped_pos
+#print axioms VOA.ComplexFermion.Family.stripped_moving
+#print axioms VOA.ComplexFermion.Family.stripped_grade
+#print axioms VOA.ComplexFermion.Family.charged_invariant
+#print axioms VOA.ComplexFermion.Family.neutral_invariant
+#print axioms VOA.ComplexFermion.Family.neutral_highest
+#print axioms VOA.ComplexFermion.Family.charged_first
+#print axioms VOA.ComplexFermion.Family.neutral_first
+#print axioms VOA.ComplexFermion.Family.neutral_projection
+#print axioms VOA.ComplexFermion.Family.neutral_limit
+#print axioms VOA.ComplexFermion.Family.fock_invariants
+#print axioms VOA.SeriesExponential.power_vanish
+#print axioms VOA.SeriesExponential.stable
+#print axioms VOA.SeriesExponential.exponential_delay
+#print axioms VOA.SeriesExponential.exponential_mem
+#print axioms VOA.SeriesExponential.Relation.pass
+#print axioms VOA.Sl2SemiInfinite.TranslationCovariant.T_divided
+#print axioms VOA.Sl2SemiInfinite.TranslationCovariant.divided_one
+#print axioms VOA.Sl2SemiInfinite.TranslationCovariant.divided_product
+#print axioms VOA.ComplexFermion.Family.cubic_cancel
+#print axioms VOA.ComplexFermion.Family.translated_cubic
+#print axioms VOA.ComplexFermion.Family.endpoint
+#print axioms VOA.ComplexFermion.Family.two_colors
+#print axioms VOA.ComplexFermion.Family.unit_recursion
+#print axioms VOA.ComplexFermion.Family.bare_recursion
+#print axioms VOA.ComplexFermion.Family.single_recursion
+#print axioms VOA.ComplexFermion.Family.single_exponential
+#print axioms VOA.ComplexFermion.Family.series_equation
+#print axioms VOA.ComplexFermion.Family.stripped_recursion
+#print axioms VOA.ComplexFermion.Family.stripped_eq_companion
+#print axioms VOA.ComplexFermion.Family.neutral_eq_affine
+#print axioms VOA.ComplexFermion.Family.stripped_cyclic
+#print axioms VOA.ComplexFermion.Family.simple_comparison
+#print axioms VOA.ComplexFermion.Family.sends_neutral
+#print axioms VOA.ComplexFermion.Family.models_coset
+#print axioms VOA.ComplexFermion.Family.fock_to_coset
+#print axioms VOA.SeriesExponential.Compatible.commute
+#print axioms VOA.SeriesExponential.Compatible.apply_exp
+#print axioms VOA.SeriesExponential.Compatible.euler_exp
+#print axioms VOA.SeriesExponential.Compatible.solution
+#print axioms VOA.AffineGeneral.MatrixCurrent.companion_equation
+#print axioms VOA.AffineGeneral.MatrixCurrent.companion_unique
+#print axioms VOA.AffineGeneral.MatrixCurrent.paired_companion
+#print axioms VOA.AffineGeneral.MatrixCurrent.map_coefficient
+#print axioms VOA.AffineGeneral.VacuumCurrents.Paired.act
+#print axioms VOA.AffineGeneral.VacuumCurrents.Compares.intertwines
+#print axioms VOA.AffineGeneral.VacuumCurrents.exists_comparison
+#print axioms VOA.AffineGeneral.VacuumCurrents.Compares.cyclic_surjective
+#print axioms VOA.AffineGeneral.VacuumCurrents.to_simple
+#print axioms VOA.SuperVertexAlgebra.ground_creation
+#print axioms VOA.ComplexFermion.Family.diagonal_euler
+#print axioms VOA.ComplexFermion.Family.diagonal_exponential
+#print axioms VOA.ComplexFermion.Family.diagonal_stripped
+#print axioms VOA.ComplexFermion.Family.charged_exponential_limit
+#print axioms VOA.ComplexFermion.Family.neutral_exponential_limit
+#print axioms VOA.VertexOperatorAlgebra.ext_data
+#print axioms VOA.QuotVOA.maxQuotient_congr
+#print axioms VOA.AffineGeneral.Sl3Comparison.affineVOA_eq
+#print axioms VOA.AffineGeneral.Sl3Comparison.maxIdeal_eq
+#print axioms VOA.AffineGeneral.Sl3Comparison.simpleVOA_equiv
 #print axioms VOA.Sl3CubicCoset.universal_sixth
 #print axioms VOA.Sl3CubicCoset.universal_products
 #print axioms VOA.Sl3CubicCoset.simple_products
@@ -453,6 +584,30 @@ open Lean Elab Command in
     `VOA.Examples.SimpleCurrentProjection,
     `VOA.Examples.Sl3WThree,
     `VOA.Examples.Sl3CosetVOA,
+    `VOA.Examples.MatrixTraceTensor,
+    `VOA.Examples.SpecialLinearTrace,
+    `VOA.Examples.AffineMatrixLift,
+    `VOA.Examples.MatrixEndpointPair,
+    `VOA.Examples.MatrixEndpointGrading,
+    `VOA.Examples.MatrixEndpointStress,
+    `VOA.Examples.MatrixCurrentScaling,
+    `VOA.Examples.TypeACosetCurrents,
+    `VOA.Examples.Sl3ModelComparison,
+    `VOA.Examples.PrimaryBilinear,
+    `VOA.Examples.ComplexFermions,
+    `VOA.Examples.FermionCurrents,
+    `VOA.Examples.SeriesExponential,
+    `VOA.Examples.FermionCharge,
+    `VOA.Examples.FermionDressing,
+    `VOA.Examples.DividedTranslation,
+    `VOA.Examples.FermionTranslation,
+    `VOA.Examples.FermionRecursion,
+    `VOA.Examples.SeriesEuler,
+    `VOA.Examples.FermionChargeRecursion,
+    `VOA.Examples.FermionComparison,
+    `VOA.Examples.AffineCyclicComparison,
+    `VOA.Examples.FermionSimpleQuotient,
+    `VOA.Examples.FermionFreeLimit,
     `VOA.Core.MomentQuotient,
     `VOA.Core.MomentFamily,
     `VOA.Modularity.SubalgebraRestriction,

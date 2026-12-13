@@ -139,3 +139,36 @@ a low-weight dimension bound. [Sl3CosetVOA](../VOA/Examples/Sl3CosetVOA.lean)
 distinguishes the products from the all-grade ordered basis.
 `exists_presentation` has a countable exceptional set. In particular
 the normalized formula cannot be specialized through $22+5c=0$.
+
+## 5. Corrected currents and fermions
+
+**Reference.** The Casimir approach predates the uniform coset
+theorem. For explicit higher-spin calculations see, for example,
+[Ahn's spin-four coset calculation](https://arxiv.org/abs/1111.0091).
+For explicit highest-weight vectors in rank-one GKO branching see
+[Bershtein, Feigin and Trufanov](https://arxiv.org/abs/2404.14350).
+[Creutzig and Linshaw](https://arxiv.org/abs/1407.8512), sections 6–7, explain
+the passage from deformable affine cosets to invariant algebras at
+large level.
+
+**Proof in Lean.** [AffineMatrixLift](../VOA/Examples/AffineMatrixLift.lean)
+solves a recursion for the nonnegative modes.
+[MatrixEndpointPair](../VOA/Examples/MatrixEndpointPair.lean) contracts
+two dual matrix families. The unwanted diagonal-current terms cancel.
+The output is a specified field in each weight, including a multiple of
+the coset stress tensor in weight two. This is a choice of generators,
+with its own denominators.
+
+[FermionSimpleQuotient](../VOA/Examples/FermionSimpleQuotient.lean)
+relates the corrected fermion bilinears to those fields. Mode
+intertwining holds on the current-generated subspace. The extension to
+the rest of Fock space is a linear extension. The comparison at infinite
+level is coefficientwise.
+
+These constructions use the matrix model `MatrixCurrent.data` of
+$\mathfrak{sl}_N$, while the cubic of the previous section uses `sl3Data`.
+[Sl3ModelComparison](../VOA/Examples/Sl3ModelComparison.lean) proves that
+the two universal affine vertex operator algebras for $N=3$ are equal and
+that their simple quotients are identified by a conformal isomorphism.
+The two diagonal cosets and their generators of spin three are not
+compared.

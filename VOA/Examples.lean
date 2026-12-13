@@ -569,6 +569,11 @@ import VOA.Examples.Sl3CosetPBW
 import VOA.Examples.Sl3SingletThree
 import VOA.Examples.Sl3CosetCharacter
 import VOA.Examples.Sl3CosetVOA
+import VOA.Examples.TypeACosetCurrents
+import VOA.Examples.Sl3ModelComparison
+import VOA.Examples.PrimaryBilinear
+import VOA.Examples.FermionDressing
+import VOA.Examples.FermionFreeLimit
 import VOA.Examples.ConcreteHodgeAssembly
 import VOA.Examples.LeeYangShortcutConcrete
 import VOA.Examples.LeeYangShortcutMetric
