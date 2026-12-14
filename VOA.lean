@@ -198,6 +198,11 @@ import VOA.Modules.LogTensorOrdinary
 import VOA.Modules.LogTensorTargets
 import VOA.Modules.LogTensorFinMain
 import VOA.Modules.LogTensorFinLength
+import VOA.Examples.Sl2RelativeProducts
+import VOA.Examples.Sl2VacuumReduction
+import VOA.Examples.GaugeProducts
+import VOA.Examples.GaugeVacuum
+import VOA.AffineGeneral.SimpleComparison
 
 /-!
 # VOA — vertex operator algebras in Lean
