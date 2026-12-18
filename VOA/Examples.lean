@@ -1,5 +1,5 @@
 /-
-Modified to import the commutant and coset modules.
+Modified to import the commutant, coset and Drinfeld–Sokolov modules.
 Modifications copyright (c) 2026 Davide Gaiotto. Licensed under Apache 2.0 (see LICENSE).
 -/
 import VOA.Core.HorizontalSaturation
@@ -589,6 +589,8 @@ import VOA.Examples.TraceIdeal
 import VOA.Examples.Sl3LeeYang
 import VOA.Examples.Sl3AdmissibleBound
 import VOA.Examples.AdmissibleIdeal
+import VOA.Examples.MiuraWAlgebra
+import VOA.Examples.DSSlnWAlgebra
 import VOA.Examples.ConcreteHodgeAssembly
 import VOA.Examples.LeeYangShortcutConcrete
 import VOA.Examples.LeeYangShortcutMetric
