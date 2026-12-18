@@ -224,5 +224,8 @@ the products (`DSSln.dsCohEquivW`, `DSSln.exists_dsCohEquivW`).
 * That the $W^{(r)}$ strongly generate $W_N\times$Heisenberg, and the
   splitting of the Miura algebra as $W_N$ tensored with a Heisenberg
   algebra.
-* Screening operators, and the critical level $\ell=-N$.
+* The critical level $\ell=-N$. The characterization of $W_N$ by
+  screening operators is in
+  [TypeACosetReduction](TypeACosetReduction.md), section 2, outside a
+  countable set of parameters.
 * Other nilpotents, other Lie algebras, and modules.

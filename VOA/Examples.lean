@@ -591,6 +591,7 @@ import VOA.Examples.Sl3AdmissibleBound
 import VOA.Examples.AdmissibleIdeal
 import VOA.Examples.MiuraWAlgebra
 import VOA.Examples.DSSlnWAlgebra
+import VOA.Examples.TypeACosetWAlgebra
 import VOA.Examples.ConcreteHodgeAssembly
 import VOA.Examples.LeeYangShortcutConcrete
 import VOA.Examples.LeeYangShortcutMetric

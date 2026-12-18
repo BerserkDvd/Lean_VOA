@@ -762,7 +762,8 @@ statement is unconditional in the level besides $\ell+N\ne0$. Since $H$
 carries only a vacuum and products, the statement is an isomorphism of
 these structures; the grading, the conformal vector and the central
 charge of $W_N$ are those of section 1. The isomorphism is not claimed
-to be unique. Nothing is claimed about the critical level, about
-screening operators, or about other nilpotents and other Lie algebras.
+to be unique. Nothing is claimed about the critical level or about other
+nilpotents and other Lie algebras. The screening operators are in the
+[statements on the coset](TypeACosetStatements.md), section 2.
 Witness: `reduction_level_zero`, which is `exists_dsCohEquivW` at
 $\ell=0$, $\alpha=N-1$, for every $N\ge2$.
