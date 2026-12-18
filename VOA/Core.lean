@@ -113,6 +113,7 @@ import VOA.Core.HeisenbergDenominator
 import VOA.Core.MiuraStep
 import VOA.Core.ModeStabilizer
 import VOA.Core.TriangularBasis
+import VOA.Core.KoszulSlotsTensor
 import VOA.Core.NonlinearConformal
 import VOA.Core.NonlinearVirasoro
 import VOA.Core.NonlinearZeta
