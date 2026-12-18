@@ -4,7 +4,7 @@ Released under the Apache 2.0 license; see the LICENSE file.
 Authors: Fedor K. Popov
 -/
 /-
-Modified to import the commutant and coset modules.
+Modified to import the commutant, coset and Drinfeld–Sokolov modules.
 Modifications copyright (c) 2026 Davide Gaiotto. Licensed under Apache 2.0 (see LICENSE).
 -/
 import VOA.Core.DeformationCentralModes
@@ -107,6 +107,12 @@ import VOA.Core.FieldImage
 import VOA.Core.TensorVacuumProjection
 import VOA.Core.MomentFamily
 import VOA.Core.RationalFamily
+import VOA.Core.BRSTDifferential
+import VOA.Core.FermionMonomials
+import VOA.Core.HeisenbergDenominator
+import VOA.Core.MiuraStep
+import VOA.Core.ModeStabilizer
+import VOA.Core.TriangularBasis
 import VOA.Core.NonlinearConformal
 import VOA.Core.NonlinearVirasoro
 import VOA.Core.NonlinearZeta
