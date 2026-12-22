@@ -18,20 +18,20 @@ open Module (End)
 noncomputable section
 
 variable {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra ℂ 𝔤]
-  {κ : LinearMap.BilinForm ℂ 𝔤} {ι : Type*} [Fintype ι] [DecidableEq ι]
+  {ι : Type*} [Fintype ι] [DecidableEq ι]
   {V : Type*} [AddCommGroup V] [Module ℂ V] {W : SuperVertexAlgebra V}
-  {D : LieData κ ι} {F : Family ι W}
+  {e : Module.Basis ι ℂ 𝔤} {F : Family ι W}
 namespace Gauge
-variable (A : Gauge D F)
+variable (A : Gauge e F)
 local notation "b" => F.ψ
 local notation "c" => F.χ
-local notation "J" => D.adjointGhost F
-local notation "f" => D.structureConstant
+local notation "J" => adjointGhost e F
+local notation "f" => structureConstant e
 local notation "Y" => W.Y
 
 
 /-- A normalized dual matter current. -/
-structure Dual (A : Gauge D F) where
+structure Dual (A : Gauge e F) where
   state : ι → V
   wt : ∀ i, state i ∈ W.grading 1
   even : ∀ i, state i ∈ W.parity 0
@@ -42,7 +42,7 @@ structure Dual (A : Gauge D F) where
 def stress (F : Family ι W) := ∑ i, mode (W.Y (F.χ i)) (-2) (F.ψ i)
 
 namespace Dual
-variable {A : Gauge D F} (P : Dual A)
+variable {A : Gauge e F} (P : Dual A)
 
 def primitive := ∑ i, mode (Y (b i)) (-1) (P.state i)
 def quad := ∑ i, mode (Y (A.K i)) (-1) (P.state i)
@@ -78,13 +78,13 @@ theorem Q_state (i : ι) :
 private theorem cancel :
     ∑ i, mode (Y (J i)) (-1) (P.state i) =
       -(∑ i, ∑ a, ∑ j, f a j i • mode (Y (b i)) (-1) (mode (Y (c a)) (-1) (P.state j))) := by
-  have e (i : ι) := (P.bare i).adjoint D i (-1) le_rfl
-  simp only [e, ite_true, ← Finset.sum_neg_distrib]
+  have h (i : ι) := (P.bare i).adjoint e i (-1) le_rfl
+  simp only [h, ite_true, ← Finset.sum_neg_distrib]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun j _ => ?_
-  rw [D.structureConstant_antisymm j a i, neg_smul]
+  rw [structureConstant_antisymm _ j a i, neg_smul]
 
 theorem transgression : A.Q P.primitive = P.quad + stress F := by
   have step (i : ι) :

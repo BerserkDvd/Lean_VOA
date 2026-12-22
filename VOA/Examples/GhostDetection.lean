@@ -11,7 +11,8 @@ import VOA.Examples.Sl2SemiInfiniteNormalOrder
 
 For a charged family in a larger superalgebra, nonnegative b modes separate
 states of positive ghost number. The argument uses the actual trace current,
-normal ordering and a lower bound on weights. No Fock generation is needed.
+normal ordering and the absence of negative integral weights. No Fock
+generation is needed.
 -/
 
 namespace VOA.ComplexFermion.Family
@@ -80,7 +81,7 @@ theorem number_zero (x : V)
     rw [mode_apply, show -(-m-1)-1 = m by omega] at t
     rw [t, map_zero, smul_zero]
 
-theorem detect (hW : DSMor.NatSupported W.grading)
+theorem detect (hW : ∀ n : ℤ, n < 0 → W.grading n = ⊥)
     (n d : ℕ) (x : V) (hx : x ∈ W.grading n)
     (hd : F.number x = ((d : ℂ) + 1) • x)
     (hb : ∀ i m, 0 ≤ m → mode (W.Y (F.ψ i)) m x = 0) : x = 0 := by
@@ -89,12 +90,10 @@ theorem detect (hW : DSMor.NatSupported W.grading)
     have hc (i : ι) (m : ℤ) (hm : 0 ≤ m) : mode (W.Y (F.χ i)) m x = 0 := by
       have hw : F.χ i ∈ W.grading 0 := F.weight i 1
       have he := W.grading_mode _ hw _ hx m
-      by_cases h : ∃ r : ℕ, 0 + (n : ℂ) - m - 1 = r
-      · obtain ⟨r,hr⟩ := h
-        have hr' : (n : ℤ) - m - 1 = r := by
-          rw [zero_add] at hr
-          exact_mod_cast hr
-        rw [hr] at he
+      rw [show 0 + (n : ℂ) - m - 1 = ((n - m - 1 : ℤ) : ℂ) by push_cast; ring] at he
+      by_cases h : 0 ≤ (n : ℤ) - m - 1
+      · obtain ⟨r,hr⟩ := Int.eq_ofNat_of_zero_le h
+        rw [hr, Int.cast_natCast] at he
         apply ih r (by omega) (d+1) _ he
         · rw [F.number_derivation (F.odd i 1), F.number_χ, hd, map_smul]
           push_cast
@@ -104,7 +103,7 @@ theorem detect (hW : DSMor.NatSupported W.grading)
           rw [ite_eq_right (by omega), LinearMap.add_apply, Module.End.mul_apply,
             Module.End.mul_apply, hb j k hk, map_zero, add_zero] at e
           exact e
-      · rw [hW _ (fun ⟨r,hr⟩ => h ⟨r,hr.symm⟩)] at he
+      · rw [hW _ (by omega)] at he
         exact he
     rw [F.number_zero x hb hc] at hd
     exact (smul_eq_zero.mp hd.symm).resolve_left (by

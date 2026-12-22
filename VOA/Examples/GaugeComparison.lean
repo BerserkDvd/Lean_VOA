@@ -13,21 +13,21 @@ open Module (End)
 noncomputable section
 
 variable {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra ℂ 𝔤]
-  {κ : LinearMap.BilinForm ℂ 𝔤} {ι : Type*} [Fintype ι] [DecidableEq ι]
+  {ι : Type*} [Fintype ι] [DecidableEq ι]
   {V : Type*} [AddCommGroup V] [Module ℂ V] {W : SuperVertexAlgebra V}
-  {D : LieData κ ι} {F : Family ι W}
+  {e : Module.Basis ι ℂ 𝔤} {F : Family ι W}
 namespace Gauge
-variable (A : Gauge D F)
+variable (A : Gauge e F)
 local notation "b" => F.ψ
 local notation "c" => F.χ
-local notation "J" => D.adjointGhost F
-local notation "f" => D.structureConstant
+local notation "J" => adjointGhost e F
+local notation "f" => structureConstant e
 local notation "Y" => W.Y
 
 open VOA.RelativeCochain VOA.RelativeCochain.Spectral
 
 namespace Dual
-variable {A : Gauge D F} (P : Dual A)
+variable {A : Gauge e F} (P : Dual A)
 
 /-- Conformal zero mode of the weight-two primitive. -/
 def G : End ℂ A.rel.carrier :=
@@ -69,14 +69,14 @@ end Dual
 
 /-- A candidate space of vacuum representatives, with the actual embedding.
 In tensor applications this is the joint kernel of the first current action. -/
-structure Insertion (A : Gauge D F) (S : Type*) [AddCommGroup S] [Module ℂ S] where
+structure Insertion (A : Gauge e F) (S : Type*) [AddCommGroup S] [Module ℂ S] where
   embed : S →ₗ[ℂ] V
   inj : Function.Injective embed
   bare : ∀ x, Bare F (embed x)
   singlet : ∀ x a m, 0 ≤ m → mode (Y (A.K a)) m (embed x) = 0
 
 namespace Insertion
-variable {S : Type*} [AddCommGroup S] [Module ℂ S] {A : Gauge D F} (I : Insertion A S)
+variable {S : Type*} [AddCommGroup S] [Module ℂ S] {A : Gauge e F} (I : Insertion A S)
 
 def i : S →ₗ[ℂ] A.rel.carrier :=
   I.embed.codRestrict A.relative fun x => A.relative_bare (I.bare x) fun a =>

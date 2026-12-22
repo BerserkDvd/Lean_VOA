@@ -129,37 +129,36 @@ theorem comm (m : ℤ) (a : 𝔤) (x : M) :
     (E) (X.C.op m a x) = X.C.op m a ((E) x) - (m : ℂ) • X.C.op m a x :=
   X.energy_comm D (h_ne D) h.ne m a x
 
-/-- A homogeneous eigenvector with nonpositive integral eigenvalue is invariant. -/
+/-- A homogeneous eigenvector with nonpositive integral eigenvalue is invariant. The induction is
+on the integer part of the real part of the weight, which bounds the length of any chain of
+lowering operators. -/
 theorem eigen_nonpos {x : M} {d : ℂ} (hx : x ∈ U.va.grading d) {m : ℕ}
     (he : (E) x = -(m : ℂ) • x) : x ∈ X.C.invariants ∧ (m : ℂ) • x = 0 := by
-  by_cases hd : ∃ j : ℕ, (j : ℂ) = d
-  · obtain ⟨j,rfl⟩ := hd
-    induction j using Nat.strong_induction_on generalizing x m with
-    | h j ih =>
-      have hp (r : ℤ) (hr : 0 < r) (a : 𝔤) : X.C.op r a x = 0 := by
-        obtain ⟨i,rfl⟩ := Int.eq_ofNat_of_zero_le hr.le
-        have hy := weight_shift X i a j x hx
-        rw [Int.cast_natCast] at hy
-        by_cases hij : i ≤ j
-        · rw [← Nat.cast_sub hij] at hy
-          have e := comm D X h i a x
-          rw [he, map_smul, Int.cast_natCast, ← sub_smul, show -(m:ℂ) - i = -((m:ℂ) + i) by ring,
-            ← Nat.cast_add] at e
-          have hz := (ih (j-i) (by omega) e hy).2
-          exact (smul_eq_zero.mp hz).resolve_left (by exact_mod_cast (by omega : m+i ≠ 0))
-        · have hno : ¬ ∃ r : ℕ, (r : ℂ) = (j : ℂ) - i := by
-            rintro ⟨r, hr'⟩
-            have : r + i = j := by exact_mod_cast (eq_sub_iff_add_eq.mp hr')
-            omega
-          rwa [U.nat _ hno, Submodule.mem_bot] at hy
-      by_cases hm : m = 0
-      · subst m
-        rw [Nat.cast_zero, neg_zero, zero_smul] at he
-        exact ⟨primary_zero D X h hx hp (he.symm ▸ X.C.invariants.zero_mem), by simp⟩
-      have hz := primary_negative D X h hx hp (Nat.pos_of_ne_zero hm) he
-      exact ⟨hz.symm ▸ X.C.invariants.zero_mem, by rw [hz, smul_zero]⟩
-  rw [U.nat _ hd, Submodule.mem_bot] at hx
-  exact ⟨hx.symm ▸ X.C.invariants.zero_mem, by rw [hx, smul_zero]⟩
+  obtain ⟨j, hj⟩ := exists_nat_gt d.re
+  induction j using Nat.strong_induction_on generalizing x m d with
+  | h j ih =>
+    have hp (r : ℤ) (hr : 0 < r) (a : 𝔤) : X.C.op r a x = 0 := by
+      obtain ⟨i,rfl⟩ := Int.eq_ofNat_of_zero_le hr.le
+      have hy := weight_shift X i a d x hx
+      rw [Int.cast_natCast] at hy
+      by_cases hij : i ≤ j
+      · have e := comm D X h i a x
+        rw [he, map_smul, Int.cast_natCast, ← sub_smul, show -(m:ℂ) - i = -((m:ℂ) + i) by ring,
+          ← Nat.cast_add] at e
+        have hz := (ih (j-i) (by omega) hy e (by
+          rw [Complex.sub_re, Complex.natCast_re, Nat.cast_sub hij]
+          linarith)).2
+        exact (smul_eq_zero.mp hz).resolve_left (by exact_mod_cast (by omega : m+i ≠ 0))
+      · have hij' : (j : ℝ) < i := by exact_mod_cast not_le.mp hij
+        rwa [U.pos.eq_bot (by
+          rw [Complex.sub_re, Complex.natCast_re]
+          linarith), Submodule.mem_bot] at hy
+    by_cases hm : m = 0
+    · subst m
+      rw [Nat.cast_zero, neg_zero, zero_smul] at he
+      exact ⟨primary_zero D X h hx hp (he.symm ▸ X.C.invariants.zero_mem), by simp⟩
+    have hz := primary_negative D X h hx hp (Nat.pos_of_ne_zero hm) he
+    exact ⟨hz.symm ▸ X.C.invariants.zero_mem, by rw [hz, smul_zero]⟩
 
 theorem ker_iff {x : M} {d : ℂ} (hx : x ∈ U.va.grading d) :
     (E) x = 0 ↔ x ∈ X.C.invariants :=

@@ -19,15 +19,15 @@ open Module (End)
 noncomputable section
 
 variable {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra ℂ 𝔤]
-  {κ : LinearMap.BilinForm ℂ 𝔤} {ι : Type*} [Fintype ι] [DecidableEq ι]
+  {ι : Type*} [Fintype ι] [DecidableEq ι]
   {V : Type*} [AddCommGroup V] [Module ℂ V] {W : SuperVertexAlgebra V}
-  {D : LieData κ ι} {F : Family ι W}
+  {e : Module.Basis ι ℂ 𝔤} {F : Family ι W}
 namespace Gauge
-variable (A : Gauge D F)
+variable (A : Gauge e F)
 local notation "b" => F.ψ
 local notation "c" => F.χ
-local notation "J" => D.adjointGhost F
-local notation "f" => D.structureConstant
+local notation "J" => adjointGhost e F
+local notation "f" => structureConstant e
 local notation "Y" => W.Y
 
 private theorem b_total_q (a i : ι) (n m : ℤ) (hn : 0 ≤ n) (hm : 0 ≤ m) :
@@ -54,13 +54,14 @@ private theorem b_total_q (a i : ι) (n m : ℤ) (hn : 0 ≤ n) (hm : 0 ≤ m) :
 theorem total_q (a : ι) (n : ℤ) (hn : 0 ≤ n) :
     mode (Y (A.total a)) n A.q = 0 := by
   have hw := W.grading_mode _ (A.total_wt a) _ A.weight n
-  by_cases hh : ∃ r : ℕ, (r : ℂ) = 1 + 1 - (n : ℂ) - 1
-  · obtain ⟨r,hr⟩ := hh
-    rw [← hr] at hw
-    apply F.detect A.nat r 0 _ hw _ (fun i m hm => A.b_total_q a i n m hn hm)
+  rw [show 1 + 1 - (n : ℂ) - 1 = ((1 - n : ℤ) : ℂ) by push_cast; ring] at hw
+  by_cases hh : 0 ≤ 1 - n
+  · obtain ⟨r,hr⟩ := Int.eq_ofNat_of_zero_le hh
+    rw [hr, Int.cast_natCast] at hw
+    apply F.detect A.nonneg r 0 _ hw _ (fun i m hm => A.b_total_q a i n m hn hm)
     rw [F.number_derivation (A.total_even a), A.total_neutral, A.degree, map_zero,
       mode_zero, LinearMap.zero_apply, zero_add, Nat.cast_zero, zero_add, one_smul]
-  · rw [A.nat _ hh] at hw
+  · rw [A.nonneg _ (by omega)] at hw
     exact hw
 
 theorem total_comm (a : ι) (n : ℤ) :
@@ -87,7 +88,7 @@ theorem number_Q (x : V) : F.number (A.Q x) = A.Q x + A.Q (F.number x) := by
 
 /-- The actual residue on its own BRST state vanishes. -/
 theorem Q_q : A.Q A.q = 0 := by
-  apply F.detect A.nat 1 1 _ (by rw [Nat.cast_one]; exact A.Q_wt 1 _ A.weight)
+  apply F.detect A.nonneg 1 1 _ (by rw [Nat.cast_one]; exact A.Q_wt 1 _ A.weight)
   · rw [A.number_Q, A.degree, Nat.cast_one, add_smul, one_smul]
   · intro i m hm
     have e := LinearMap.congr_fun (A.cartan i m) A.q
