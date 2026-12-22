@@ -33,7 +33,7 @@ variable {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra ℂ 𝔤] {κ : LinearMap.Bil
 Translation is expressed as the mode of index -2 applied to the vacuum. -/
 structure ComputesWithProducts {N : Type*} [AddCommGroup N] [Module ℂ N]
     {V : SuperVertexAlgebra N} {F : Family (Fin n) V} {D : LieData κ (Fin n)}
-    {A : Gauge D F} (I : Gauge.Insertion A X.C.invariants) : Prop where
+    {A : Gauge D.basis F} (I : Gauge.Insertion A X.C.invariants) : Prop where
   computes : Computes I
   map_mode : ∀ x y m, I.mapH (X.product m x y) = A.stable.prod m (I.mapH x) (I.mapH y)
   map_vacuum : I.mapH X.vacuum = Gauge.Insertion.vacuumClass («A» := A)

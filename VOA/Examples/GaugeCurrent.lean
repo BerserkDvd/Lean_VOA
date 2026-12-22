@@ -20,27 +20,27 @@ open Module (End)
 noncomputable section
 
 variable {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra ℂ 𝔤]
-  {κ : LinearMap.BilinForm ℂ 𝔤} {ι : Type*} [Fintype ι] [DecidableEq ι]
+  {ι : Type*} [Fintype ι] [DecidableEq ι]
   {V : Type*} [AddCommGroup V] [Module ℂ V] {W : SuperVertexAlgebra V}
-  {D : LieData κ ι} {F : Family ι W}
+  {e : Module.Basis ι ℂ 𝔤} {F : Family ι W}
 
-/-- A level `-2h` matter current commuting with the charged family. -/
-structure Gauge (D : LieData κ ι) (F : Family ι W) where
-  nat : DSMor.NatSupported W.grading
+/-- A matter current commuting with the charged family, whose level is minus the Killing form.
+Integral weights are nonnegative; other weights are not restricted. -/
+structure Gauge (e : Module.Basis ι ℂ 𝔤) (F : Family ι W) where
+  nonneg : ∀ n : ℤ, n < 0 → W.grading n = ⊥
   K : ι → V
   even : ∀ a, K a ∈ W.parity 0
   wt : ∀ a, K a ∈ W.grading 1
   free : ∀ i t a m, 0 ≤ m → mode (W.Y (F.gen i t)) m (K a) = 0
-  simple : ∀ a j, mode (W.Y (K a)) 0 (K j) = ∑ i, D.structureConstant a j i • K i
-  double : ∀ a j, mode (W.Y (K a)) 1 (K j) =
-    -(2 * D.h * D.formTable a j) • W.vacuum
+  simple : ∀ a j, mode (W.Y (K a)) 0 (K j) = ∑ i, structureConstant e a j i • K i
+  double : ∀ a j, mode (W.Y (K a)) 1 (K j) = -killingForm ℂ 𝔤 (e a) (e j) • W.vacuum
 
 namespace Gauge
-variable (A : Gauge D F)
+variable (A : Gauge e F)
 local notation "b" => F.ψ
 local notation "c" => F.χ
-local notation "J" => D.adjointGhost F
-local notation "f" => D.structureConstant
+local notation "J" => adjointGhost e F
+local notation "f" => structureConstant e
 local notation "Y" => W.Y
 
 
@@ -60,7 +60,7 @@ theorem total_even (a : ι) : A.total a ∈ W.parity 0 :=
   Submodule.add_mem _ (A.even a) (F.even _)
 
 theorem ghost_neutral (a : ι) : F.number (J a) = 0 := by
-  change -(mode (Y (F.state 1)) 0 (F.bare 1 (D.adMatrix a))) = 0
+  change -(mode (Y (F.state 1)) 0 (F.bare 1 (adMatrix e a))) = 0
   rw [F.ward_zero, one_mul, mul_one, sub_self, map_zero, neg_zero]
 
 theorem neutral (a : ι) : F.number (A.K a) = 0 :=
@@ -101,30 +101,28 @@ theorem reverse_mixed (a j : ι) (m : ℤ) (hm : 0 ≤ m) :
 theorem total_simple (a j : ι) :
     mode (Y (A.total a)) 0 (A.total j) = ∑ i, f a j i • A.total i := by
   simp only [total, map_add, mode_add, LinearMap.add_apply, A.mixed _ _ 0 le_rfl,
-    A.reverse_mixed _ _ 0 le_rfl, A.simple, D.ghost_simple, zero_add, add_zero,
+    A.reverse_mixed _ _ 0 le_rfl, A.simple, ghost_simple, zero_add, add_zero,
     smul_add, Finset.sum_add_distrib]
 
 theorem total_double (a j : ι) :
     mode (Y (A.total a)) 1 (A.total j) = 0 := by
   simp only [total, map_add, mode_add, LinearMap.add_apply, A.mixed _ _ 1 (by decide),
-    A.reverse_mixed _ _ 1 (by decide), A.double, D.ghost_double, zero_add, add_zero,
+    A.reverse_mixed _ _ 1 (by decide), A.double, ghost_double, zero_add, add_zero,
     neg_smul, neg_add_cancel]
 
-theorem high (nat : DSMor.NatSupported W.grading) {x y : V}
+theorem high (nonneg : ∀ n : ℤ, n < 0 → W.grading n = ⊥) {x y : V}
     (hx : x ∈ W.grading 1) (hy : y ∈ W.grading 1) (m : ℤ) (hm : 2 ≤ m) :
     mode (Y x) m y = 0 := by
   have h := W.grading_mode _ hx _ hy m
-  rw [nat _ (by
-    rintro ⟨r,hr⟩
-    have he : (r : ℤ) = 1 + 1 - m - 1 := by exact_mod_cast hr
-    omega)] at h
+  rw [show 1 + 1 - (m : ℂ) - 1 = ((1 - m : ℤ) : ℂ) by push_cast; ring,
+    nonneg _ (by omega)] at h
   exact h
 
 theorem total_positive (a j : ι) (m : ℤ) (hm : 1 ≤ m) :
     mode (Y (A.total a)) m (A.total j) = 0 := by
   rcases eq_or_lt_of_le hm with rfl | h
   · exact A.total_double _ _
-  · exact high A.nat (A.total_wt a) (A.total_wt j) m (by omega)
+  · exact high A.nonneg (A.total_wt a) (A.total_wt j) m (by omega)
 
 theorem b_total (i a : ι) (m : ℤ) (hm : 0 ≤ m) :
     mode (Y (b i)) m (A.total a) = if m = 0 then -(∑ j, f a i j • b j) else 0 := by

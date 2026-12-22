@@ -6,6 +6,7 @@ Authors: Astra 6.3, Davide Gaiotto
 import VOA.Examples.GaugeDiagonal
 import VOA.Examples.GhostPowerEnergy
 import VOA.Examples.Sl2RelativeComparison
+import VOA.Gauging.Ghosts
 
 /-!
 # The tensor-product comparison for a general current action
@@ -31,8 +32,6 @@ variable {n : ℕ} {U : Space M} {W : Space N}
     (D : LieData κ (Fin n)) (X : Action U κ k) (Z : Action W κ l)
     (P : GhostPower n) (hl : k + l = -(2 * D.h)) (hk : k + D.h ≠ 0)
 
-
-abbrev ghostSpace : Space P.space := ⟨P.sva,P.cov,P.par,P.nat⟩
 
 def Action.energy (D : LieData κ ι) (X : Action U κ k) : End ℂ M :=
   mode (U.va.Y (sugawara D X.C)) 1

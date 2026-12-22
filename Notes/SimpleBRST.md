@@ -7,7 +7,7 @@ Released under the Apache 2.0 license as described in the file LICENSE.
 
 Let $\mathfrak g$ be a finite-dimensional complex simple Lie algebra with a nondegenerate symmetric invariant form $\kappa$. Write $K=2h\kappa$ for the Killing form. The number $h$ depends on the form and is nonzero. For the standard long-root normalization it is $h^\vee$.
 
-Let $V$ be a translated super vertex algebra, graded by natural weights with finite-dimensional pieces and compatible parity. Suppose its even weight-one currents realize an affine action of $\mathfrak g$ at level $k$. Let $C(V)$ denote the common kernel of all current modes with index at least zero. Assume
+Let $V$ be a translated super vertex algebra with finite-dimensional weight spaces and compatible parity. Its weights have nonnegative real part, with finitely many below any bound. Suppose its even weight-one currents realize an affine action of $\mathfrak g$ at level $k$. Let $C(V)$ denote the common kernel of all current modes with index at least zero. Assume
 $$
   \frac{k+h}{h}\notin\mathbb Q_{\le 0}.
 $$
@@ -64,7 +64,7 @@ Verbatim excerpts from [`SimpleComparison.lean`](../VOA/AffineGeneral/SimpleComp
 ```lean
 structure ComputesWithProducts {N : Type*} [AddCommGroup N] [Module ℂ N]
     {V : SuperVertexAlgebra N} {F : Family (Fin n) V} {D : LieData κ (Fin n)}
-    {A : Gauge D F} (I : Gauge.Insertion A X.C.invariants) : Prop where
+    {A : Gauge D.basis F} (I : Gauge.Insertion A X.C.invariants) : Prop where
   computes : Computes I
   map_mode : ∀ x y m, I.mapH (X.product m x y) = A.stable.prod m (I.mapH x) (I.mapH y)
   map_vacuum : I.mapH X.vacuum = Gauge.Insertion.vacuumClass («A» := A)

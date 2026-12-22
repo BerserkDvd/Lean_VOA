@@ -171,6 +171,10 @@ Copyright (c) 2026 Fedor K. Popov. All rights reserved.
 Released under the Apache 2.0 license; see the LICENSE file.
 Authors: Fedor K. Popov
 -/
+/-
+Modified to import the relative BRST and gauging modules.
+Modifications copyright (c) 2026 Davide Gaiotto. Licensed under Apache 2.0 (see LICENSE).
+-/
 import VOA.Foundations
 import VOA.Core
 import VOA.Examples
@@ -203,6 +207,7 @@ import VOA.Examples.Sl2VacuumReduction
 import VOA.Examples.GaugeProducts
 import VOA.Examples.GaugeVacuum
 import VOA.AffineGeneral.SimpleComparison
+import VOA.Gauging
 
 /-!
 # VOA — vertex operator algebras in Lean
@@ -237,6 +242,8 @@ project axiom: the two-field PBW principle `VOA.pbw` is a theorem; see `README.m
   rationality, `C₂`-cofiniteness, Zhu's algebra, fusion, contragredients.
 * `VOA.Modularity` — one-point functions and chiral blocks, **Zhu's
   modularity theorem**, Jacobi characters, twisted modules and orbifolds.
+* `VOA.Gauging` — gauging of weight-one currents by relative BRST cohomology: the condition
+  on the level, conformal and flavour structure, and gauged beta-gamma systems.
 * `VOA.Geometric` — out-of-scope sketches of geometric VOAs
   (spheres-with-tubes) and the chiral de Rham complex.
 

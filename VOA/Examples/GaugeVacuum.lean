@@ -31,8 +31,8 @@ variable {n : ℕ} {U : Space M} {W : Space N}
 
 /-- Bijections onto the full quotient and degree zero, vanishing in other degrees,
 and uniqueness of the invariant representative. A boundary witness need not be unique. -/
-def Computes {V : SuperVertexAlgebra M} {F : Family (Fin n) V} {D : LieData κ (Fin n)}
-    {A : Gauge D F}
+def Computes {V : SuperVertexAlgebra M} {F : Family (Fin n) V} {e : Module.Basis (Fin n) ℂ 𝔤}
+    {A : Gauge e F}
     {S : Type*} [AddCommGroup S] [Module ℂ S] (I : Gauge.Insertion A S) : Prop :=
   Function.Bijective I.mapH ∧
   Function.Bijective (fun x =>
@@ -41,7 +41,8 @@ def Computes {V : SuperVertexAlgebra M} {F : Family (Fin n) V} {D : LieData κ (
   (∀ x, A.rel.d x = 0 → ∃! v, ∃ y, A.rel.d y = x - I.i v)
 
 def ordinary (V : VertexOperatorAlgebra M) : Space M :=
-  ⟨V.toPreVertexAlgebra.toSuper, voaTranslation V, voaParityCompatible V, voaNatSupported V⟩
+  ⟨V.toPreVertexAlgebra.toSuper, voaTranslation V, voaParityCompatible V,
+    .of_natSupported (voaNatSupported V)⟩
 
 def ordinaryAction (V : VertexOperatorAlgebra M) (C : VacuumCurrents κ k V.vacuum)
     (hr : Realized V.toPreVertexAlgebra.toSuper C) (hw : WeightOne V C) :

@@ -10,7 +10,7 @@ import VOA.Examples.GaugeVacuum
 
 #print axioms VOA.ComplexFermion.Family.detect
 #print axioms VOA.ComplexFermion.Family.grading_internal
-#print axioms VOA.AffineGeneral.LieData.ghost_double
+#print axioms VOA.AffineGeneral.ghost_double
 #print axioms VOA.AffineGeneral.Gauge.cartan
 #print axioms VOA.AffineGeneral.Gauge.Q_sq
 #print axioms VOA.AffineGeneral.Gauge.absolute
