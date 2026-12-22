@@ -60,6 +60,27 @@ import VOA.Gauging
 #print axioms VOA.AffineGeneral.Gauging.halfHypersFlavor
 #print axioms VOA.AffineGeneral.Gauging.abelian_weight_zero
 #print axioms VOA.AffineGeneral.Gauging.abelianNearVOA_centralCharge
+#print axioms VOA.ComplexFermion.Family.weight_zero_of_mem_grading
+#print axioms VOA.AffineGeneral.Gauge.Conformal.number_stress
+#print axioms VOA.AffineGeneral.Gauge.Conformal.isolatesVacuum
+#print axioms VOA.AffineGeneral.Gauge.Conformal.uniqueVacuum
+#print axioms VOA.AffineGeneral.Gauge.Conformal.sphereCorr_cls
+#print axioms VOA.AffineGeneral.Gauging.Currents.sphereCorr_two
+#print axioms VOA.AffineGeneral.Gauging.Currents.sphereCorr_three
+#print axioms VOA.AffineGeneral.Gauging.Currents.isolatesVacuum
+#print axioms VOA.AffineGeneral.Gauging.Currents.uniqueVacuum
+#print axioms VOA.AffineGeneral.Gauging.Currents.L_one_eq_zero
+#print axioms VOA.AffineGeneral.Gauging.Currents.mobius
+#print axioms VOA.AffineGeneral.Gauging.Currents.sphereCorr_toCohomology
+#print axioms VOA.AffineGeneral.Gauging.SymplecticBosonAlgebra.uniqueVacuum
+#print axioms VOA.AffineGeneral.Gauging.SymplecticBosonAlgebra.mobius
+#print axioms VOA.AffineGeneral.Gauging.GaugedBetaGamma.isolatesVacuum
+#print axioms VOA.AffineGeneral.Gauging.GaugedBetaGamma.uniqueVacuum
+#print axioms VOA.AffineGeneral.Gauging.GaugedBetaGamma.mobius
+#print axioms VOA.AffineGeneral.Gauging.GaugedBetaGamma.sphereCorr_cls
+#print axioms VOA.AffineGeneral.Gauging.GaugedBetaGamma.sphereCorr_flavor
+#print axioms VOA.AffineGeneral.Gauging.GaugedBetaGamma.sphereCorr_flavor_three
+#print axioms VOA.AffineGeneral.Gauging.GaugedBetaGamma.freeFields
 
 open Lean
 
@@ -72,6 +93,7 @@ run_cmd do
     `VOA.Gauging.AbelianExamples,
     `VOA.Gauging.Closure,
     `VOA.Gauging.ConformalRelative,
+    `VOA.Gauging.Correlators,
     `VOA.Gauging.Currents,
     `VOA.Gauging.DualPair,
     `VOA.Gauging.Flavor,

@@ -39,6 +39,21 @@ The construction is not special to symplectic bosons. The matter can be any vert
 * `GaugedBetaGamma.sum` treats matter in a direct sum, where the trace forms add.
 * `SymplecticBosonAlgebra.couple` adds further matter with currents of level $B$. The condition becomes $\operatorname{tr}_E(\rho_x\rho_y)=2\operatorname{tr}_{\mathfrak g}(\operatorname{ad}_x\operatorname{ad}_y)+2B(x,y)$.
 
+## Correlation functions
+
+For unimodular $\mathfrak g$ the cohomology has a conformal vector and a unique vacuum. Its correlation functions on the sphere are then defined, with the coefficient of the vacuum as the expectation value of a single state. The general theory is in [SphereCorrelators](SphereCorrelators.md).
+
+* **Free-field formula.** Let $v_0,\dots,v_{m-1}$ be cycles in the relative subspace. By `GaugedBetaGamma.sphereCorr_cls` the correlation function of their classes is the correlation function of the $v_i$ in the algebra of symplectic bosons and ghosts. `Gauge.Conformal.sphereCorr_cls` is the general statement. Its hypotheses hold for matter with a unique vacuum and real weights, by `Currents.isolatesVacuum` and `Currents.uniqueVacuum`.
+* **The expectation value on the free fields.** The weight does not single out the vacuum of this algebra, since the $c^a$ have weight zero. The expectation value is the coefficient of the vacuum among the states of weight zero and ghost number zero, by `GaugedBetaGamma.isolatesVacuum`. It vanishes on the image of $Q$. The reason is `Family.weight_zero_of_mem_grading`: the zero modes of the $b_a$ lower the ghost number, so they annihilate every state of weight zero and ghost number at most zero, and such a state is a multiple of the vacuum.
+* **Wick's theorem.** By `GaugedBetaGamma.freeFields` the $q_u$, $b_a$ and $c^a$ are free fields for this expectation value. Their two-point functions are $\omega(u,v)/(z_0-z_1)$ for $q_u,q_v$ and $\delta_{ab}/(z_0-z_1)$ for $b_a,c^b$ and for $c^a,b_b$, and all others vanish.
+* **Gauge-invariant matter.** If the matter has a unique vacuum and real weights, the matter states with no singular products with the currents have the same correlation functions in the cohomology as in the matter algebra, by `Currents.sphereCorr_toCohomology`.
+* **Möbius invariance.** By `GaugedBetaGamma.mobius` the expectation value on the cohomology is Möbius invariant, so the correlation functions of quasi-primary classes are Möbius covariant, by [`sphereCorr_mobius`](SphereCorrelators.md#properties-of-correlation-functions). The condition is that $L_1$ annihilates the states of weight one. The cohomology inherits this property from the matter, by `Currents.mobius`, and symplectic bosons have it, by `FreeFields.stress_weight_one`.
+* **Currents.** The two-point function of currents of level $B$ is $B(x,y)/(z_0-z_1)^2$, by `Currents.sphereCorr_two`. If the expectation value is Möbius invariant, their three-point function is
+$$
+\langle K_x(z_0)K_y(z_1)K_z(z_2)\rangle=\frac{B([x,y],z)}{(z_0-z_1)(z_0-z_2)(z_1-z_2)},
+$$
+by `Currents.sphereCorr_three`. For the flavour currents $B$ is $-\tfrac12\operatorname{tr}_E(\sigma_x\sigma_y)$.
+
 ## Examples
 
 | Lean name | Gauge algebra and matter | Central charge | Flavour currents |
@@ -101,6 +116,16 @@ theorem nearVOA_centralCharge :
 def flavor : Currents (H.cohomology A e P) (-(1 / 2 : ℂ) • traceForm σ)
 ```
 
+A statement from [`Correlators.lean`](../VOA/Gauging/Correlators.lean), in the same way. The elements `v i` are arbitrary cycles in the relative subspace.
+
+```lean
+theorem sphereCorr_cls (hu : Unimodular 𝔤) {m : ℕ} (v : Fin m → A.space ⊗[ℂ] P.space)
+    (hv : ∀ i, v i ∈ (H.gauge A e P).relative) (hQ : ∀ i, (H.gauge A e P).Q (v i) = 0) :
+    sphereCorr (H.uniqueVacuum A e P hu).vacuumFunctional m
+        (fun i => (H.gauge A e P).cls (v i) (hv i) (hQ i)) =
+      sphereCorr (H.isolatesVacuum A e P).vacuumFunctional m v
+```
+
 A statement from [`Currents.lean`](../VOA/Gauging/Currents.lean), in the same way. The Lie algebra, the vertex superalgebra and the level `B` are arbitrary.
 
 ```lean
@@ -111,4 +136,4 @@ theorem level_eq_of_complex {V : SuperVertexAlgebra M} {B : LinearMap.BilinForm 
     (hne : V.vacuum ≠ 0) : B = -killingForm ℂ 𝔤
 ```
 
-Build `VOA.Gauging`. [Check the declarations and the module audit](../scripts/audit/GaugedBetaGammaAxiomAudit.lean). The [non-vacuity file](../scripts/audit/GaugedBetaGammaNonVacuity.lean) instantiates the hypotheses for $\mathfrak{sl}_2$ and for a one-dimensional Lie algebra. In these examples the charge and the vacuum class are nonzero, and so is a flavour current where the example has any. The file also checks that the stress tensor is not closed for the nonabelian Lie algebra of dimension two.
+Build `VOA.Gauging`. [Check the declarations and the module audit](../scripts/audit/GaugedBetaGammaAxiomAudit.lean). The [non-vacuity file](../scripts/audit/GaugedBetaGammaNonVacuity.lean) instantiates the hypotheses for $\mathfrak{sl}_2$ and for a one-dimensional Lie algebra. In these examples the charge and the vacuum class are nonzero, and so is a flavour current where the example has any. For adjoint matter of $\mathfrak{sl}_2$ the file computes nonzero two-point functions. It also checks that the stress tensor is not closed for the nonabelian Lie algebra of dimension two.

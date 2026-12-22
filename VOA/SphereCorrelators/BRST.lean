@@ -3,7 +3,7 @@ Copyright (c) 2026 Davide Gaiotto. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Gemini (Neon), Claude
 -/
-import VOA.Core.BRSTCohomology
+import VOA.Core.BRSTRestriction
 import VOA.SphereCorrelators.ConformalWard
 import VOA.SphereCorrelators.Functoriality
 
@@ -34,6 +34,8 @@ positions of the insertions.
 * `sphereCorr_cohomology` — **the correlation functions of cohomology classes are the correlation
   functions of their representatives.**
 * `sphereCorr_cohomology_ghost` — conservation of the ghost number.
+* `VacuumFunctional.toRelative`, `sphereCorr_relative` — the same for relative cohomology, that is
+  for the cohomology of a vertex subalgebra that `Q` preserves.
 -/
 
 namespace VOA.SphereCorrelators
@@ -215,5 +217,39 @@ theorem sphereCorr_cohomology_ghost (ω : VacuumFunctional W)
     (fun a ha x hx => ?_) hv hg
   obtain ⟨y, hy, rfl⟩ := C.mem_ghostH.mp hx
   exact hω a ha _ hy
+
+/-! ## Relative cohomology -/
+
+section Relative
+
+variable (C : BRST.BRSTComplex W.toSuperVertexAlgebra)
+  (S : SuperVertexSubalgebra W.toSuperVertexAlgebra)
+  (hQ : ∀ x ∈ S.carrier, C.Q x ∈ S.carrier)
+  (hg : DirectSum.IsInternal fun j => (C.ghost j).comap S.carrier.subtype)
+  (hω : W.conformalVector ∈ S.carrier) (hc : C.Q W.conformalVector = 0)
+
+/-- The vacuum functional that a BRST-invariant one induces on the cohomology of a subcomplex. -/
+noncomputable def VacuumFunctional.toRelative (ω : VacuumFunctional W) (h : BRSTInvariant C ω) :
+    VacuumFunctional (C.relativeNearVOA S hQ hg hω hc) :=
+  (ω.pullback (V₁ := (S.toVOASubalgebra hω).toSuperNearVOA) S.carrier.subtype rfl
+    (fun _ _ hx => hx) fun _ _ _ => rfl).toCohomology (C.restrict S hQ hg) (Subtype.ext hc)
+      fun x => h x
+
+/-- Correlation functions of relative BRST classes are the correlation functions of their
+representatives. -/
+theorem sphereCorr_relative (ω : VacuumFunctional W) (h : BRSTInvariant C ω)
+    (v : Fin n → (C.restrict S hQ hg).kerQ) :
+    sphereCorr (ω.toRelative C S hQ hg hω hc h) n (fun i => (C.restrict S hQ hg).prj (v i)) =
+      sphereCorr ω n (fun i => ((v i : S.carrier) : 𝒲)) := by
+  refine sphereCorr_eq_of_rel _ ω (r := fun x y => ∃ a : (C.restrict S hQ hg).kerQ,
+    (C.restrict S hQ hg).prj a = x ∧ ((a : S.carrier) : 𝒲) = y)
+    ⟨(C.restrict S hQ hg).vacK, rfl, rfl⟩ ?_ ?_ fun i => ⟨v i, rfl, rfl⟩
+  · rintro _ _ _ _ ⟨a, rfl, rfl⟩ ⟨x, rfl, rfl⟩ k
+    exact ⟨(C.restrict S hQ hg).modeK a k x, ((C.restrict S hQ hg).mode_Ycohom a k x).symm,
+      congrArg Subtype.val ((C.restrict S hQ hg).modeK_coe a k x)⟩
+  · rintro _ _ ⟨a, rfl, rfl⟩
+    rfl
+
+end Relative
 
 end VOA.SphereCorrelators

@@ -28,6 +28,7 @@ import VOA.SphereCorrelators.ConformalWard
 import VOA.SphereCorrelators.MobiusCovariance
 import VOA.SphereCorrelators.TwoThreePoint
 import VOA.SphereCorrelators.BRST
+import VOA.SphereCorrelators.ChargeGrading
 import VOA.SphereCorrelators.Radical
 import VOA.SphereCorrelators.Generators
 import VOA.SphereCorrelators.CorrelatorSystem
@@ -75,6 +76,8 @@ vertex operator algebra this is the coefficient of the vacuum. See `Notes/Sphere
 * `MobiusCovariance`: Möbius transformations.
 * `TwoThreePoint`: two- and three-point functions of quasi-primary states.
 * `BRST`: correlation functions of BRST cohomology classes.
+* `ChargeGrading`: the vacuum functional when the states of weight zero are graded by a charge, for
+  instance by the ghost number.
 
 **From correlation functions to the algebra**
 

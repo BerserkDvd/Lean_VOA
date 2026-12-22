@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Claude
 -/
 import Mathlib.Algebra.Lie.Killing
+import VOA.Core.SuperBorcherdsIdentity
 import VOA.Gauging.Currents
 import VOA.Gauging.DualPair
 import VOA.Gauging.StressTensor
@@ -28,11 +29,14 @@ relative cohomology, with the central charge of the total algebra.
 * `Gauge.Conformal`: the hypotheses on `S`.
 * `Gauge.Conformal.stress_mem_relative`, `Gauge.Conformal.Q_stress`,
   `Gauge.Conformal.Q_stress_eq_zero_iff`: the statements above.
+* `Gauge.Conformal.number_stress`: the stress tensor has ghost number zero.
 * `Gauge.Conformal.nearVOA`: **relative cohomology as a super near-VOA**.
 * `Gauging.Currents.nearVOA`: the case of matter tensored with ghosts, where the central charge
   is that of the matter minus twice the dimension of the gauge algebra.
 * `Gauging.Currents.tensor_two`: if the stress tensors of two factors of the matter have vanishing
   second product with the currents, so does the sum.
+* `Gauging.Currents.L_one_eq_zero`: if `L₁` vanishes on the matter states of weight one, it vanishes
+  on relative cohomology in weight one.
 -/
 
 namespace VOA.AffineGeneral
@@ -108,6 +112,36 @@ end Fermions
 
 namespace Gauge
 
+/-- The second product of the ghost stress tensor with a state of weight one vanishes if all
+antighost zero modes annihilate the state. -/
+theorem stress_two {c : ℂ} (S : StressTensor U c) (F : Family ι U.va) {x : V}
+    (hx : x ∈ U.va.grading 1) (hb : ∀ a, mode (U.va.Y (F.ψ a)) 0 x = 0) :
+    mode (U.va.Y (stress F)) 2 x = 0 := by
+  -- A mode of a ghost field that lowers the weight by more than one annihilates `x`.
+  have high (a : ι) (k : Fin 2) (n : ℤ) (hn : 2 ≤ n + k) : mode (U.va.Y (F.gen a k)) n x = 0 := by
+    have h := U.va.grading_mode _ (F.weight a k) _ hx n
+    rcases (show k = 0 ∨ k = 1 by omega) with rfl | rfl
+    · rwa [ite_eq_left rfl, show (1 : ℂ) + 1 - n - 1 = ((1 - n : ℤ) : ℂ) by push_cast; ring,
+        U.pos.int _ (by simp at hn; omega), Submodule.mem_bot] at h
+    · rwa [ite_eq_right one_ne_zero, show (0 : ℂ) + 1 - n - 1 = ((-n : ℤ) : ℂ) by push_cast; ring,
+        U.pos.int _ (by simp at hn; omega), Submodule.mem_bot] at h
+  rw [stress, Family.mode_sum]
+  refine Finset.sum_eq_zero fun a _ => ?_
+  refine (S.nearVOA.mode_iterateε (F.odd a 1) (F.odd a 0) (-2) 2 x).trans
+    (finsum_eq_zero_of_forall_eq_zero fun i => ?_)
+  have h0 : mode (U.va.Y (F.ψ a)) (2 + i) x = 0 := high a 0 _ (by simp)
+  have h1 : mode (U.va.Y (F.ψ a)) (-2 + 2 - i) (mode (U.va.Y (F.χ a)) i x) = 0 := by
+    rcases i with _ | i
+    · have h := LinearMap.congr_fun (F.car a a 0 1 0 0) x
+      rw [ite_eq_right (by simp), LinearMap.add_apply, Module.End.mul_apply, Module.End.mul_apply,
+        hb, map_zero, add_zero] at h
+      exact h
+    · rw [show mode (U.va.Y (F.χ a)) ((i + 1 : ℕ) : ℤ) x = 0 from high a 1 _ (by simp; omega),
+        map_zero]
+  change _ • (mode (U.va.Y (F.χ a)) (-2 - i) (mode (U.va.Y (F.ψ a)) (2 + i) x) -
+    _ • mode (U.va.Y (F.ψ a)) (-2 + 2 - i) (mode (U.va.Y (F.χ a)) i x)) = 0
+  rw [h0, h1, map_zero, smul_zero, sub_zero, smul_zero]
+
 variable {e : Module.Basis ι ℂ 𝔤} {F : Family ι U.va} {A : Gauge e F} {c : ℂ}
   {S : StressTensor U c}
 
@@ -159,6 +193,18 @@ theorem stress_mem_relative : S.vector ∈ A.relative := by
       mode_smul, LinearMap.smul_apply, mode_apply, U.va.vacuum_Y, FormalDist.one_apply,
       ite_eq_right (by decide), LinearMap.zero_apply, smul_zero, neg_zero]
 
+/-- The stress tensor has ghost number zero. -/
+theorem number_stress : F.number S.vector = 0 := by
+  have hw : F.state 1 ∈ U.va.grading 1 := by
+    refine Submodule.sum_mem _ fun i _ => Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ ?_
+    have h := U.va.grading_mode _ (F.weight i 0) _ (F.weight j 1) (-1)
+    norm_num at h
+    exact h
+  change -mode (U.va.Y (F.state 1)) 0 S.vector = 0
+  rw [S.zeroMode_of_weight_one hw (F.even 1), two_state S.even H.antighost H.ghost, map_smul,
+    mode_smul, LinearMap.smul_apply, mode_apply, U.va.vacuum_Y, FormalDist.one_apply,
+    ite_eq_right (by decide), LinearMap.zero_apply, smul_zero, neg_zero, neg_zero]
+
 /-- The BRST charge on the stress tensor. -/
 theorem Q_stress : A.Q S.vector = -∑ a, LinearMap.trace ℂ 𝔤 (LieAlgebra.ad ℂ 𝔤 (e a)) •
     mode (U.va.Y (F.χ a)) (-3) U.va.vacuum := by
@@ -200,6 +246,16 @@ def nearVOA : SuperNearVOA A.relativeComplex.Coh :=
 
 theorem nearVOA_conformalVector : (H.nearVOA hu).conformalVector =
     A.cls S.vector H.stress_mem_relative (H.Q_stress_eq_zero hu) := rfl
+
+/-- `L₁` vanishes on the classes of weight one if it vanishes on the relative states of weight
+one. -/
+theorem L_one_eq_zero (h1 : ∀ x ∈ A.relative, x ∈ U.va.grading 1 →
+    mode (U.va.Y S.vector) 2 x = 0) {y : A.relativeComplex.Coh}
+    (hy : y ∈ (H.nearVOA hu).grading 1) : (H.nearVOA hu).L 1 y = 0 := by
+  obtain ⟨x, hx, rfl⟩ := A.relativeComplex.mem_gradingH.mp hy
+  refine (A.cls_mode (hx := H.stress_mem_relative) (hxQ := H.Q_stress_eq_zero hu) (hy := x.1.2)
+    (hyQ := congrArg Subtype.val (A.relativeComplex.mem_kerQ.mp x.2)) 2).trans ?_
+  exact A.cls_eq_zero.mpr ⟨0, A.relative.zero_mem, (map_zero _).trans (h1 _ x.1.2 hx).symm⟩
 
 end Conformal
 end Gauge
@@ -252,6 +308,38 @@ theorem nearVOA_centralCharge : (X.nearVOA e P S hX hu).centralCharge = c - 2 * 
 
 @[simp] theorem nearVOA_toSuperVertexAlgebra :
     (X.nearVOA e P S hX hu).toSuperVertexAlgebra = (X.standardGauge e P).cohomology := rfl
+
+/-- If `L₁` vanishes on the matter states of weight one, it vanishes on relative cohomology in
+weight one. -/
+theorem L_one_eq_zero (h1 : ∀ x ∈ T.va.grading 1, mode (T.va.Y S.vector) 2 x = 0)
+    {y : (X.standardGauge e P).relativeComplex.Coh} (hy : y ∈ (X.nearVOA e P S hX hu).grading 1) :
+    (X.nearVOA e P S hX hu).L 1 y = 0 := by
+  refine (X.conformal e P S hX).L_one_eq_zero hu (fun x hr hx => ?_) hy
+  have hb := (((X.standardGauge e P).mem_relative x).mp hr).1
+  change mode ((T.tensor (ghostSpace P)).va.Y (S.vector ⊗ₜ[ℂ] P.sva.vacuum +
+    T.va.vacuum ⊗ₜ[ℂ] Gauge.stress P.fields)) 2 x = 0
+  rw [map_add, mode_add, LinearMap.add_apply]
+  refine (congrArg₂ (· + ·) ?_ ((congrArg (fun s => mode ((T.tensor (ghostSpace P)).va.Y s) 2 x)
+    (stress_tensor T (ghostSpace P) P.fields)).symm.trans
+      (Gauge.stress_two (S.tensor P.stressTensor) _ hx hb))).trans (add_zero _)
+  -- The matter part: a state of weight one is a sum of products `x ⊗ y`, where `x` has weight one
+  -- or a smaller weight.
+  refine TensorVA.tenGrading_induction T.va P.sva (motive := fun x =>
+    mode ((T.tensor (ghostSpace P)).va.Y (S.vector ⊗ₜ[ℂ] P.sva.vacuum)) 2 x = 0) (map_zero _)
+    (fun x y hx hy => by rw [map_add, hx, hy, add_zero])
+    (fun a x hx => by rw [map_smul, hx, smul_zero]) (fun a x hx y hy => ?_) hx
+  refine (tenY_left_unit T.va P.sva S.vector x y (-2 - 1)).trans ?_
+  change mode (T.va.Y S.vector) 2 x ⊗ₜ[ℂ] y = 0
+  by_cases hk : ∃ k : ℕ, (k : ℂ) = 1 - a
+  · obtain ⟨_ | k, hk⟩ := hk
+    · obtain rfl : a = 1 := by rw [Nat.cast_zero] at hk; linear_combination hk
+      rw [h1 x hx, TensorProduct.zero_tmul]
+    · have h := T.va.grading_mode _ S.weight _ hx 2
+      rw [show (2 : ℂ) + a - ((2 : ℤ) : ℂ) - 1 = ((-1 - k : ℤ) : ℂ) by
+        push_cast at hk ⊢; linear_combination hk, T.pos.int _ (by omega), Submodule.mem_bot] at h
+      rw [h, TensorProduct.zero_tmul]
+  · rw [P.nat _ hk, Submodule.mem_bot] at hy
+    rw [hy, TensorProduct.tmul_zero]
 
 end Gauging.Currents
 

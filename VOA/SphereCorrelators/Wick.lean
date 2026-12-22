@@ -76,7 +76,8 @@ theorem sphereCorr_wick (ω : VacuumFunctional V) {q : Fin (n + 2) → ZMod 2} {
 /-! ## Free fields -/
 
 /-- **Free fields**: states of definite parity with vanishing vacuum expectation value and operator
-products `a_i(z) a_j(w) ∼ c_ij / (z - w) ^ (k_ij + 1)`. -/
+products `a_i(z) a_j(w) ∼ c_ij / (z - w) ^ (k_ij + 1)`.  Fields of weight one half labelled by a
+vector space with a bilinear form are `AffineGeneral.Gauging.FreeFields`. -/
 structure FreeFields {ι : Type*} (ω : VacuumFunctional V) (a : ι → 𝒱) (p : ι → ZMod 2)
     (k : ι → ι → ℕ) (c : ι → ι → ℂ) : Prop where
   mem_parity : ∀ i, a i ∈ V.parity (p i)
