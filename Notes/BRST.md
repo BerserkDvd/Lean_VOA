@@ -16,6 +16,7 @@ The main theorem identifies the current commutant in $V$ with relative cohomolog
 | Which hypotheses suffice for finite Lie data? | [AffineGauging](AffineGauging.md) | `Gauging.universal_comparison` and `Gauging.simple_comparison` take explicit spectral hypotheses. |
 | How does simplicity discharge them? | [SimpleBRST](SimpleBRST.md) | `Gauging.Simple.comparison` and `comparison_simple` package the cohomology and product laws. |
 | What if the matter has other currents? | [GaugedBetaGamma](GaugedBetaGamma.md) | `Gauging.Currents.gauge` takes any matter algebra with currents of level minus the Killing form. `Gauging.GaugedBetaGamma.cohomology` is the vertex superalgebra of a gauged beta-gamma system. |
+| What are the correlation functions of BRST classes? | [GaugedBetaGamma](GaugedBetaGamma.md#correlation-functions) | `VOA.AffineGeneral.Gauge.Conformal.sphereCorr_cls` computes them on representatives. |
 | How can I test an exceptional type? | [G₂ example](../scripts/audit/SimpleBRSTAxiomAudit.lean) | Both auxiliary choices give a nonzero vacuum class for $L_{-5/3}(\mathfrak g_2)$. |
 
 The namespaces that begin with `Gauging` are relative to `VOA.AffineGeneral`. The rank-one and finite-basis constructions have separate carriers. The comparison in rank one preserves the existing map.

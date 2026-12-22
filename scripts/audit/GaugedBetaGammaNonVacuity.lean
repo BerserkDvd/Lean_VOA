@@ -12,6 +12,9 @@ nontrivial hypotheses is instantiated here at concrete parameters, with every hy
 discharged. In each example the BRST charge and the vacuum class are nonzero. Where the example has
 flavour currents, one of them is shown to be nonzero, since its double pole does not vanish.
 
+For adjoint matter of `𝔰𝔩₂` the theorems on correlation functions are applied to nonzero ones: the
+two-point function of a flavour current, that of a cycle representing it, and that of the ghosts.
+
 Two statements about the limits of the construction are also checked. For the nonabelian Lie algebra
 of dimension two the stress tensor is not closed, and for an abelian gauge algebra the map from the
 commutant to relative cohomology is not injective.
@@ -116,6 +119,60 @@ theorem adjoint_pair_sl2 {n : ℕ} (e : Module.Basis (Fin n) ℂ sl2) (P : Ghost
       (!![(1 : ℂ), 0; 0, -1] * !![1, 0; 0, -1]) ≠ 0
     rw [Matrix.mul_fin_two, Matrix.trace_fin_two_of]
     norm_num
+
+/-! ### Correlation functions of this example -/
+
+section Correlators
+
+open SphereCorrelators
+
+/-- If a class has a nonzero two-point function, so has a cycle that represents it. -/
+theorem cycle_two_point {𝔤 E : Type*} [LieRing 𝔤] [LieAlgebra ℂ 𝔤] [FiniteDimensional ℂ 𝔤]
+    [AddCommGroup E] [Module ℂ E] [FiniteDimensional ℂ E] {ρ : 𝔤 →ₗ⁅ℂ⁆ End ℂ E}
+    {ω : LinearMap.BilinForm ℂ E} (H : GaugedBetaGamma ρ ω) (A : SymplecticBosonAlgebra ω) {n : ℕ}
+    (e : Module.Basis (Fin n) ℂ 𝔤) (P : GhostPower n) (hu : Unimodular 𝔤) (y : H.Coh A e P)
+    (hy : sphereCorr (H.uniqueVacuum A e P hu).vacuumFunctional 2 ![y, y] ≠ 0) :
+    ∃ v ∈ (H.gauge A e P).relative, (H.gauge A e P).Q v = 0 ∧
+      sphereCorr (H.isolatesVacuum A e P).vacuumFunctional 2 (fun _ => v) ≠ 0 := by
+  have h2 : ![y, y] = fun _ => y := by funext i; fin_cases i <;> rfl
+  rw [h2] at hy
+  obtain ⟨v, hv, hQ, rfl⟩ := (H.gauge A e P).exists_cls y
+  exact ⟨v, hv, hQ, fun h =>
+    hy ((H.sphereCorr_cls A e P hu (m := 2) (fun _ => v) (fun _ => hv) fun _ => hQ).trans h)⟩
+
+variable {n : ℕ} (e : Module.Basis (Fin n) ℂ sl2) (P : GhostPower n)
+  (A : SymplecticBosonAlgebra (LinearMap.BilinForm.tmul (killingForm ℂ sl2) areaForm))
+
+/-- The two-point function of the flavour current of `diag (1, -1)` is `-3 / (z₀ - z₁)²`. -/
+theorem flavor_two_point :
+    sphereCorr ((adjointPair sl2).uniqueVacuum A e P .of_isKilling).vacuumFunctional 2
+        ![(adjointPairFlavor A e P).K cartan, (adjointPairFlavor A e P).K cartan] =
+      (-3 : ℂ) • zDiff 2 0 1 ^ (-2 : ℤ) := by
+  refine ((adjointPairFlavor A e P).sphereCorr_two
+    (V := (adjointPair sl2).nearVOA A e P .of_isKilling) _ _ _).trans (congrArg (· • _) ?_)
+  rw [LinearMap.smul_apply, LinearMap.smul_apply, MatrixCurrent.dimension, Fintype.card_fin]
+  change (-((((2 : ℕ) : ℂ) ^ 2 - 1) / 2)) • Matrix.trace
+    (!![(1 : ℂ), 0; 0, -1] * !![1, 0; 0, -1]) = -3
+  rw [Matrix.mul_fin_two, Matrix.trace_fin_two_of]
+  norm_num
+
+/-- `GaugedBetaGamma.sphereCorr_cls` applies to a cycle with a nonzero two-point function. -/
+theorem flavor_cycle : ∃ v ∈ ((adjointPair sl2).gauge A e P).relative,
+    ((adjointPair sl2).gauge A e P).Q v = 0 ∧
+      sphereCorr ((adjointPair sl2).isolatesVacuum A e P).vacuumFunctional 2 (fun _ => v) ≠ 0 :=
+  cycle_two_point (adjointPair sl2) A e P .of_isKilling _ (by
+    rw [flavor_two_point]
+    exact smul_ne_zero (by norm_num) (zpow_ne_zero _ (zDiff_ne_zero (by decide))))
+
+/-- The ghosts have nonzero correlation functions: `⟨b_i(z₀) cⁱ(z₁)⟩ = 1 / (z₀ - z₁)`. -/
+theorem ghost_two_point (i : Fin n) :
+    sphereCorr ((adjointPair sl2).isolatesVacuum A e P).vacuumFunctional 2
+        ![A.algebra.va.vacuum ⊗ₜ[ℂ] P.fields.ψ i, A.algebra.va.vacuum ⊗ₜ[ℂ] P.fields.χ i] =
+      zPole 2 0 1 0 := by
+  refine (((adjointPair sl2).freeFields A e P).sphereCorr_two (.inr (i, 0)) (.inr (i, 1))).trans ?_
+  rw [GaugedBetaGamma.contraction, ite_eq_left ⟨rfl, rfl⟩, one_smul]
+
+end Correlators
 
 /-! ### Matter in the defining representation -/
 
@@ -326,6 +383,9 @@ end VOA.GaugedBetaGammaNonVacuity
 #print axioms VOA.GaugedBetaGammaNonVacuity.auxiliary
 #print axioms VOA.GaugedBetaGammaNonVacuity.adjoint_sl2
 #print axioms VOA.GaugedBetaGammaNonVacuity.adjoint_pair_sl2
+#print axioms VOA.GaugedBetaGammaNonVacuity.flavor_two_point
+#print axioms VOA.GaugedBetaGammaNonVacuity.flavor_cycle
+#print axioms VOA.GaugedBetaGammaNonVacuity.ghost_two_point
 #print axioms VOA.GaugedBetaGammaNonVacuity.fundamental_sl2
 #print axioms VOA.GaugedBetaGammaNonVacuity.fundamental_sum
 #print axioms VOA.GaugedBetaGammaNonVacuity.half_hypers

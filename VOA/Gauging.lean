@@ -22,6 +22,7 @@ import VOA.Gauging.SymplecticBosons
 import VOA.Gauging.GaugedBetaGamma
 import VOA.Gauging.GaugedExamples
 import VOA.Gauging.AbelianExamples
+import VOA.Gauging.Correlators
 
 /-!
 # Gauging by relative BRST cohomology
@@ -54,4 +55,9 @@ symplectic bosons of a symplectic representation. See `Notes/GaugedBetaGamma.md`
 * `SymplecticBosons`: the algebra of symplectic bosons of every symplectic vector space.
 * `GaugedBetaGamma`: **gauged beta-gamma systems**.
 * `GaugedExamples`, `AbelianExamples`: worked examples.
+
+**Correlation functions**
+
+* `Correlators`: correlation functions of BRST classes on the sphere are free-field correlation
+  functions of representatives. The general theory is in `VOA.SphereCorrelators`.
 -/

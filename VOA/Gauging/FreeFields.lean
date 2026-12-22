@@ -55,7 +55,8 @@ variable {E E' : Type*} [AddCommGroup E] [Module ℂ E] [AddCommGroup E'] [Modul
   {M N : Type*} [AddCommGroup M] [Module ℂ M] [AddCommGroup N] [Module ℂ N]
 
 /-- Free fields of weight one half and parity `p`, with contraction `ω`. The symmetry of `ω` is
-forced by the axioms when the vacuum is nonzero. -/
+forced by the axioms when the vacuum is nonzero. The hypotheses of Wick's theorem, for fields of any
+weights and parities, are `SphereCorrelators.FreeFields`. -/
 structure FreeFields (p : ZMod 2) (W : SuperVertexAlgebra M) (ω : LinearMap.BilinForm ℂ E) where
   translation : TranslationCovariant W
   /-- The state of a vector. -/

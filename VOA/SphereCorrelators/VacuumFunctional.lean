@@ -24,9 +24,10 @@ follows that `ω(u₍₋₁₎ x) = ω(u) ω(x)`, that `ω` vanishes on derivati
 
 If the states of weight zero are the multiples of the vacuum and all other weights have positive
 real part, the coefficient of the vacuum is a vacuum functional; it is Möbius invariant if
-`L₁ 𝒱₁ = 0`.  This covers ordinary and super vertex operator algebras.  The definition does not ask
-for either condition, so it also applies to algebras with weights that are unbounded below, or with
-states of weight zero other than the vacuum, once a functional is given.
+`L₁ 𝒱₁ = 0`.  This covers ordinary and super vertex operator algebras.  With other states of weight
+zero, every character of the algebra that they form gives a vacuum functional.  The definition does
+not ask for any of these conditions, so it also applies to algebras with weights that are unbounded
+below, once a functional is given.
 
 ## Main declarations
 
@@ -34,11 +35,18 @@ states of weight zero other than the vacuum, once a functional is given.
 * `VacuumFunctional.map_smul_neg_one`, `map_smul_le_neg_two`, `map_Lneg1`, `map_smul_symm` — the
   consequences listed above; `map_smul_symm'` is the last one for arbitrary states.
 * `MobiusVacuumFunctional.map_L_of_le_one` — `ω ∘ L_n = 0` for all `n ≤ 1`.
+* `VacuumFunctional.ofCharacter` — **vacuum functionals from characters of the algebra of states of
+  weight zero.**
 * `VacuumFunctional.ofWeightZero` — **the coefficient of the vacuum as a vacuum functional**, with
   the special cases `VacuumFunctional.ofVOA`, `ofSuperVOA` and
   `MobiusVacuumFunctional.ofVOA`, `ofSuperVOA`.
 * `VacuumFunctional.ofVOA_of_mem_ne`, `ofSuperVOA_of_mem_ne` and
   `MobiusVacuumFunctional.map_of_mem_ne` — these functionals vanish on states of nonzero weight.
+* `UniqueVacuum`, `UniqueVacuum.vacuumFunctional` — the same for a super near-VOA in which the
+  vacuum spans the weight zero; by `UniqueVacuum.eq_vacuumFunctional` this is the only vacuum
+  functional that vanishes on states of nonzero weight.
+* `UniqueVacuum.mobius`, `UniqueVacuum.L_one_eq_zero` — it is Möbius invariant if and only if `L₁`
+  vanishes on the states of weight one.
 * `VacuumFunctional.map_L0`, `VacuumFunctional.map_of_weight_preserving` — a functional with this
   property vanishes on the image of `L₀` and, if the vacuum spans the weight zero, on the image of
   every operator that preserves the weight and annihilates the vacuum.
@@ -268,23 +276,39 @@ theorem map_L0 (ω : VacuumFunctional V) (hne : ∀ h ≠ 0, ∀ x ∈ V.grading
   · rw [zero_smul]
   · rw [hne h hh _ (V.wtProj_mem h x), smul_zero]
 
-/-- **The coefficient of the vacuum as a vacuum functional.**  Let `ω` be a functional that vanishes
-on all weights other than zero, and suppose that every state `x` of weight zero is the multiple
-`ω(x) 𝟙` of the vacuum.  If all weights other than zero have positive real part, `ω` is a vacuum
-functional. -/
-noncomputable def ofWeightZero (V : SuperNearVOA 𝒱) (ω : 𝒱 →ₗ[ℂ] ℂ) (h1 : ω V.vacuum = 1)
-    (h0 : ∀ x ∈ V.grading 0, x = ω x • V.vacuum) (hne : ∀ h ≠ 0, ∀ x ∈ V.grading h, ω x = 0)
+/-- **Vacuum functionals from the states of weight zero.**  If all weights other than zero have
+positive real part, the states of weight zero form an algebra under `u₍₋₁₎ x`.  A functional that
+vanishes on all other weights is a vacuum functional as soon as it is a character of this algebra.
+This condition is also necessary, by `VacuumFunctional.map_smul_neg_one`. -/
+noncomputable def ofCharacter (V : SuperNearVOA 𝒱) (ω : 𝒱 →ₗ[ℂ] ℂ) (h1 : ω V.vacuum = 1)
+    (hmul : ∀ u ∈ V.grading 0, ∀ x ∈ V.grading 0, ω (V.smul u (-1) x) = ω u * ω x)
+    (hne : ∀ h ≠ 0, ∀ x ∈ V.grading h, ω x = 0)
     (hpos : ∀ h : ℂ, h ≠ 0 → V.grading h ≠ ⊥ → 0 < h.re) : VacuumFunctional V where
   toLinearMap := ω
   map_vacuum := h1
   map_odd u hu := by
-    -- The component of weight zero is an odd multiple of the vacuum, which is even.
-    have hvac := h0 _ (V.wtProj_mem 0 u)
-    have heven : V.wtProj 0 u ∈ V.parity 0 := by
-      rw [hvac]
-      exact Submodule.smul_mem _ _ V.vacuum_parity
-    rw [← map_wtProj_zero V hne, Submodule.disjoint_def.mp
-      V.toParityGrading.isCompl01.disjoint _ heven (V.wtProj_mem_parity 0 hu), map_zero]
+    -- Let `a` be the component of weight zero of `u`.  The products `a₍ₘ₎ a` with `m ≥ 0` have
+    -- negative weight, so skew-symmetry gives `a₍₋₁₎ a = -a₍₋₁₎ a`.
+    have ha := V.wtProj_mem 0 u
+    have hodd := V.wtProj_mem_parity 0 hu
+    have hskew := V.superSkew_mode hodd hodd (-1)
+    rw [finsum_eq_single _ 0 fun j hj => ?_, koszul_one_one, Nat.cast_zero, add_zero,
+      neg_add_cancel, show negOnePow 0 = 1 from ite_eq_left Even.zero, Nat.factorial_zero,
+      Nat.cast_one, inv_one, mul_one, one_smul, pow_zero, Module.End.one_apply,
+      neg_one_smul] at hskew
+    · have h := congrArg ω hskew
+      rw [map_neg, self_eq_neg, hmul _ ha _ ha] at h
+      rw [← map_wtProj_zero V hne]
+      exact mul_self_eq_zero.mp h
+    · have hmem := V.smul_mem_grading ha ha (-1 + j)
+      rw [show (0 : ℂ) + 0 - ((-1 + (j : ℤ) : ℤ) : ℂ) - 1 = -j by push_cast; ring] at hmem
+      have hbot : V.grading (-j) = ⊥ := by
+        by_contra hb
+        have := hpos _ (neg_ne_zero.mpr (Nat.cast_ne_zero.mpr hj)) hb
+        rw [Complex.neg_re, Complex.natCast_re] at this
+        linarith [(Nat.cast_nonneg j : (0 : ℝ) ≤ j)]
+      rw [hbot, Submodule.mem_bot] at hmem
+      rw [hmem, map_zero, smul_zero]
   map_smul_neg u hu k hk x := by
     -- It is enough to treat homogeneous components `a` of `u` and `b` of `x`.
     have key : ∀ g h : ℂ, ω (V.smul (V.wtProj g u) k (V.wtProj h x)) = 0 := by
@@ -297,21 +321,27 @@ noncomputable def ofWeightZero (V : SuperNearVOA 𝒱) (ω : 𝒱 →ₗ[ℂ] �
       · have := V.wtProj_mem h x
         rw [hh, Submodule.mem_bot] at this
         rw [this, V.smul_zero_rightε, map_zero]
-      by_cases hg0 : g = 0
-      · subst hg0
-        rw [h0 _ (V.wtProj_mem 0 u), map_wtProj_zero V hne, hu, zero_smul, V.smul_zero_leftε,
-          map_zero]
-      · refine hne _ (fun h0 => ?_) _ (V.smul_mem_grading (V.wtProj_mem g u) (V.wtProj_mem h x) k)
-        have hre := congrArg Complex.re h0
-        have hgre := hpos g hg0 hg
-        have hhre : 0 ≤ h.re := by
-          by_cases hh0 : h = 0
-          · rw [hh0, Complex.zero_re]
-          · exact (hpos h hh0 hh).le
+      by_cases hz : g + h - k - 1 = 0
+      · -- The product has weight zero only if both factors do, and then `k = -1`.
         have hk' : (k : ℝ) ≤ -1 := by exact_mod_cast Int.le_sub_one_of_lt hk
+        have hre := congrArg Complex.re hz
         simp only [Complex.add_re, Complex.sub_re, Complex.intCast_re, Complex.one_re,
           Complex.zero_re] at hre
-        linarith
+        have nonneg (a : ℂ) (ha : V.grading a ≠ ⊥) : 0 ≤ a.re := by
+          by_cases h0 : a = 0
+          · rw [h0, Complex.zero_re]
+          · exact (hpos a h0 ha).le
+        obtain rfl : g = 0 := by
+          by_contra h0
+          linarith [hpos g h0 hg, nonneg h hh]
+        obtain rfl : h = 0 := by
+          by_contra h0
+          linarith [hpos h h0 hh, nonneg 0 hg]
+        obtain rfl : k = -1 := by
+          have : (k : ℂ) = -1 := by linear_combination -hz
+          exact_mod_cast this
+        rw [hmul _ (V.wtProj_mem 0 u) _ (V.wtProj_mem 0 x), map_wtProj_zero V hne, hu, zero_mul]
+      · exact hne _ hz _ (V.smul_mem_grading (V.wtProj_mem g u) (V.wtProj_mem h x) k)
     obtain ⟨s, hs, -⟩ := V.exists_sum_wtProj u
     obtain ⟨t, ht, -⟩ := V.exists_sum_wtProj x
     have hsum : V.smul u k x = ∑ g ∈ s, ∑ h ∈ t, V.smul (V.wtProj g u) k (V.wtProj h x) := by
@@ -326,6 +356,23 @@ noncomputable def ofWeightZero (V : SuperNearVOA 𝒱) (ω : 𝒱 →ₗ[ℂ] �
     refine Finset.sum_eq_zero fun g _ => ?_
     rw [map_sum]
     exact Finset.sum_eq_zero fun h _ => key g h
+
+@[simp] theorem ofCharacter_apply (V : SuperNearVOA 𝒱) (ω : 𝒱 →ₗ[ℂ] ℂ) (h1 : ω V.vacuum = 1)
+    (hmul : ∀ u ∈ V.grading 0, ∀ x ∈ V.grading 0, ω (V.smul u (-1) x) = ω u * ω x)
+    (hne : ∀ h ≠ 0, ∀ x ∈ V.grading h, ω x = 0)
+    (hpos : ∀ h : ℂ, h ≠ 0 → V.grading h ≠ ⊥ → 0 < h.re) (x : 𝒱) :
+    ofCharacter V ω h1 hmul hne hpos x = ω x := rfl
+
+/-- **The coefficient of the vacuum as a vacuum functional.**  Let `ω` be a functional that vanishes
+on all weights other than zero, and suppose that every state `x` of weight zero is the multiple
+`ω(x) 𝟙` of the vacuum.  If all weights other than zero have positive real part, `ω` is a vacuum
+functional. -/
+noncomputable def ofWeightZero (V : SuperNearVOA 𝒱) (ω : 𝒱 →ₗ[ℂ] ℂ) (h1 : ω V.vacuum = 1)
+    (h0 : ∀ x ∈ V.grading 0, x = ω x • V.vacuum) (hne : ∀ h ≠ 0, ∀ x ∈ V.grading h, ω x = 0)
+    (hpos : ∀ h : ℂ, h ≠ 0 → V.grading h ≠ ⊥ → 0 < h.re) : VacuumFunctional V :=
+  ofCharacter V ω h1 (fun u hu x _ => by
+    conv_lhs => rw [h0 u hu]
+    rw [V.smul_smul_left, map_smul, smul_vacuum_left V, ite_eq_left rfl, smul_eq_mul]) hne hpos
 
 /-- If the states of weight zero are the multiples of the vacuum, a vacuum functional that vanishes
 on the states of nonzero weight also vanishes on the image of every operator that preserves the
@@ -479,6 +526,49 @@ theorem ofSuperVOA_of_weight_preserving (W : SuperVertexOperatorAlgebra 𝒱) (h
 
 end VacuumFunctional
 
+/-! ## The canonical vacuum functional -/
+
+/-- A super near-VOA has a **unique vacuum** if the vacuum is nonzero and spans the states of weight
+zero, and all other weights have positive real part. -/
+structure UniqueVacuum {𝒱 : Type u} [AddCommGroup 𝒱] [Module ℂ 𝒱] (V : SuperNearVOA 𝒱) :
+    Prop where
+  vacuum_ne_zero : V.vacuum ≠ 0
+  weight_zero : V.grading 0 ≤ Submodule.span ℂ {V.vacuum}
+  pos : ∀ h : ℂ, h ≠ 0 → V.grading h ≠ ⊥ → 0 < h.re
+
+namespace UniqueVacuum
+
+variable {𝒱 : Type u} [AddCommGroup 𝒱] [Module ℂ 𝒱] {V : SuperNearVOA 𝒱} (H : UniqueVacuum V)
+include H
+
+/-- A super near-VOA with a unique vacuum is a super vertex operator algebra. -/
+def superVOA : SuperVertexOperatorAlgebra 𝒱 :=
+  V.toSVOA (le_antisymm H.weight_zero ((Submodule.span_singleton_le_iff_mem _ _).mpr V.vacuum_mem))
+    fun h hh => by
+      by_contra hb
+      exact lt_asymm hh (H.pos h (fun h0 => hh.ne (by rw [h0, Complex.zero_re])) hb)
+
+/-- **The canonical vacuum functional**: the coefficient of the vacuum. -/
+noncomputable def vacuumFunctional : VacuumFunctional V :=
+  .ofSuperVOA H.superVOA H.vacuum_ne_zero H.pos
+
+theorem vacuumFunctional_of_mem_ne (h : ℂ) (hh : h ≠ 0) (x : 𝒱) (hx : x ∈ V.grading h) :
+    H.vacuumFunctional x = 0 :=
+  VacuumFunctional.ofSuperVOA_of_mem_ne H.superVOA H.vacuum_ne_zero H.pos h hh x hx
+
+/-- The canonical vacuum functional is the only one that vanishes on all states of nonzero
+weight. -/
+theorem eq_vacuumFunctional (ω : VacuumFunctional V)
+    (hω : ∀ h ≠ 0, ∀ x ∈ V.grading h, ω x = 0) : ω = H.vacuumFunctional := by
+  refine DFunLike.ext _ _ fun x => ?_
+  obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp (H.weight_zero (V.wtProj_mem 0 x))
+  refine (VacuumFunctional.map_wtProj_zero V hω x).symm.trans (Eq.trans ?_
+    (VacuumFunctional.map_wtProj_zero V H.vacuumFunctional_of_mem_ne x))
+  rw [← hc, map_smul, map_smul]
+  exact congrArg _ (ω.map_vacuum.trans H.vacuumFunctional.map_vacuum.symm)
+
+end UniqueVacuum
+
 /-! ## Möbius-invariant vacuum functionals -/
 
 namespace MobiusVacuumFunctional
@@ -586,5 +676,32 @@ noncomputable def ofSuperVOA (W : SuperVertexOperatorAlgebra 𝒱) (hne : W.vacu
       exact VacuumFunctional.superVacCoord_of_mem_ne W hne _ (sub_ne_zero.mpr hh1) _ hmem
 
 end MobiusVacuumFunctional
+
+namespace UniqueVacuum
+
+variable {𝒱 : Type u} [AddCommGroup 𝒱] [Module ℂ 𝒱] {V : SuperNearVOA 𝒱} (H : UniqueVacuum V)
+
+/-- The vacuum functional of a super near-VOA with a unique vacuum is Möbius invariant if `L₁`
+vanishes on the states of weight one. -/
+noncomputable def mobius (h1 : ∀ v ∈ V.grading 1, V.L 1 v = 0) : MobiusVacuumFunctional V :=
+  .ofSuperVOA H.superVOA H.vacuum_ne_zero H.pos h1
+
+@[simp] theorem mobius_toVacuumFunctional (h1 : ∀ v ∈ V.grading 1, V.L 1 v = 0) :
+    (H.mobius h1).toVacuumFunctional = H.vacuumFunctional := rfl
+
+include H in
+/-- The condition in `UniqueVacuum.mobius` is necessary. -/
+theorem L_one_eq_zero (ω : MobiusVacuumFunctional V) {v : 𝒱} (hv : v ∈ V.grading 1) :
+    V.L 1 v = 0 := by
+  have hm := V.smul_mem_grading V.conformal_mem hv 2
+  rw [show (2 : ℂ) + 1 - (2 : ℤ) - 1 = 0 by push_cast; ring] at hm
+  obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp (H.weight_zero hm)
+  have h := ω.apply_L1 v
+  change ω.toVacuumFunctional (V.smul V.conformalVector 2 v) = 0 at h
+  rw [← hc, map_smul, VacuumFunctional.apply_vacuum, smul_eq_mul, mul_one] at h
+  change V.smul V.conformalVector 2 v = 0
+  rw [← hc, h, zero_smul]
+
+end UniqueVacuum
 
 end VOA.SphereCorrelators

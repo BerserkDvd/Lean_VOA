@@ -21,6 +21,8 @@ One pair of ghosts of weights one and zero for each vector of a basis of the gau
 * `weight_zero_clean`: if weight zero in the matter algebra consists of multiples of a nonzero
   vacuum, so does the part of weight zero in the total algebra killed by the zero modes of the
   antighosts, the ghost fields of weight one.
+* `ComplexFermion.Family.weight_zero_of_mem_grading`: then the same holds for the states of weight
+  zero and ghost number at most zero.
 -/
 
 namespace VOA.AffineGeneral.Gauging
@@ -156,6 +158,52 @@ theorem weight_zero_clean {n : ℕ} (P : GhostPower n)
       LinearMap.rTensor_tmul, TensorProduct.lid_tmul, hε, one_smul, map_zero] using this
   obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.mp (P.clean y hy hy0)
   exact Submodule.mem_span_singleton.mpr ⟨c, (TensorProduct.tmul_smul _ _ _).symm⟩
+
+/-- If the states of weight zero annihilated by all antighost zero modes are the multiples of the
+vacuum, so are the states of weight zero and ghost number at most zero.  An antighost zero mode
+lowers the ghost number, so it maps such a state to a multiple of the vacuum of negative ghost
+number, that is, to zero. -/
+theorem _root_.VOA.ComplexFermion.Family.weight_zero_of_mem_grading {ι : Type*} [DecidableEq ι]
+    [Fintype ι] {V : Type*} [AddCommGroup V] [Module ℂ V] {W : SuperVertexAlgebra V}
+    (F : ComplexFermion.Family ι W)
+    (h0 : ∀ x ∈ W.grading 0, (∀ a, mode (W.Y (F.ψ a)) 0 x = 0) →
+      x ∈ Submodule.span ℂ {W.vacuum}) {g : ℤ} (hg : g ≤ 0) {x : V} (hx : x ∈ W.grading 0)
+    (hgx : x ∈ F.grading g) : x ∈ Submodule.span ℂ {W.vacuum} := by
+  have key (s : Finset ι) : ∀ g ≤ 0, ∀ x ∈ W.grading 0, x ∈ F.grading g →
+      (∀ a ∉ s, mode (W.Y (F.ψ a)) 0 x = 0) → x ∈ Submodule.span ℂ {W.vacuum} := by
+    induction s using Finset.induction_on with
+    | empty => exact fun _ _ x hx _ h => h0 x hx fun a => h a (Finset.notMem_empty a)
+    | insert r s hr ih =>
+      intro g hg x hx hgx h
+      have hw : mode (W.Y (F.ψ r)) 0 x ∈ W.grading 0 := by
+        have := W.grading_mode _ (F.weight r 0) _ hx 0
+        norm_num at this
+        exact this
+      have hn : F.number (mode (W.Y (F.ψ r)) 0 x) =
+          ((g - 1 : ℤ) : ℂ) • mode (W.Y (F.ψ r)) 0 x := by
+        rw [F.number_derivation (F.odd r 0), F.number_ψ, map_neg, mode_neg, LinearMap.neg_apply,
+          (F.mem_grading g x).mp hgx, map_smul, Int.cast_sub, Int.cast_one]
+        module
+      -- The state `b_r(0) x` is a multiple of the vacuum of ghost number `g - 1 < 0`.
+      have hz : mode (W.Y (F.ψ r)) 0 x = 0 := by
+        obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp <| ih (g - 1) (by omega) _ hw
+          ((F.mem_grading _ _).mpr hn) fun a ha => by
+            have hcar := LinearMap.congr_fun (F.car a r 0 0 0 0) x
+            rw [ite_eq_right (by simp), LinearMap.add_apply, Module.End.mul_apply,
+              Module.End.mul_apply] at hcar
+            by_cases har : a = r
+            · subst har
+              rw [← two_smul ℂ] at hcar
+              exact (smul_eq_zero.mp hcar).resolve_left two_ne_zero
+            · rwa [h a (by simp [har, ha]), map_zero, add_zero] at hcar
+        rw [← hc, map_smul, F.number_zero W.vacuum (fun _ => (W.creation _).2)
+          (fun _ => (W.creation _).2), smul_zero, hc] at hn
+        exact (smul_eq_zero.mp hn.symm).resolve_left (by exact_mod_cast (by omega : g - 1 ≠ 0))
+      refine ih g hg x hx hgx fun a ha => ?_
+      by_cases har : a = r
+      · rw [har, hz]
+      · exact h a (by simp [har, ha])
+  exact key Finset.univ g hg x hx hgx fun a ha => absurd (Finset.mem_univ a) ha
 
 end
 end VOA.AffineGeneral.Gauging

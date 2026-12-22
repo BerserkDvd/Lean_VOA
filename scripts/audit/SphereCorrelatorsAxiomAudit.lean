@@ -12,6 +12,7 @@ import VOA.SphereCorrelators
 /-! Audit the public results on correlation functions on the sphere, and check every declaration in
 the new modules. -/
 
+#print axioms VOA.SphereCorrelators.VacuumFunctional.ofCharacter
 #print axioms VOA.SphereCorrelators.VacuumFunctional.ofWeightZero
 #print axioms VOA.SphereCorrelators.VacuumFunctional.ofVOA
 #print axioms VOA.SphereCorrelators.VacuumFunctional.ofSuperVOA
@@ -20,6 +21,10 @@ the new modules. -/
 #print axioms VOA.SphereCorrelators.MobiusVacuumFunctional.map_of_mem_ne
 #print axioms VOA.SphereCorrelators.MobiusVacuumFunctional.ofVOA
 #print axioms VOA.SphereCorrelators.MobiusVacuumFunctional.ofSuperVOA
+#print axioms VOA.SphereCorrelators.UniqueVacuum.vacuumFunctional
+#print axioms VOA.SphereCorrelators.UniqueVacuum.eq_vacuumFunctional
+#print axioms VOA.SphereCorrelators.UniqueVacuum.mobius
+#print axioms VOA.SphereCorrelators.UniqueVacuum.L_one_eq_zero
 #print axioms VOA.SphereCorrelators.laurentSlot_injective
 #print axioms VOA.SphereCorrelators.laurentInf_injective
 #print axioms VOA.SphereCorrelators.eq_zero_of_regular_everywhere
@@ -74,6 +79,11 @@ the new modules. -/
 #print axioms VOA.SphereCorrelators.VacuumFunctional.toCohomology
 #print axioms VOA.SphereCorrelators.sphereCorr_cohomology
 #print axioms VOA.SphereCorrelators.sphereCorr_cohomology_ghost
+#print axioms VOA.SphereCorrelators.VacuumFunctional.toRelative
+#print axioms VOA.SphereCorrelators.sphereCorr_relative
+#print axioms VOA.SphereCorrelators.IsolatesVacuum.vacuumFunctional
+#print axioms VOA.SphereCorrelators.IsolatesVacuum.vacuumFunctional_map
+#print axioms VOA.SphereCorrelators.IsolatesVacuum.brstInvariant
 #print axioms VOA.SphereCorrelators.correlatorRadical
 #print axioms VOA.SphereCorrelators.le_correlatorRadical
 #print axioms VOA.SphereCorrelators.mem_correlatorRadical_iff_sphereCorr_two
@@ -137,6 +147,7 @@ run_cmd do
     `VOA.Foundations.OperatorInsertion,
     `VOA.Foundations.PartialFractions,
     `VOA.SphereCorrelators.BRST,
+    `VOA.SphereCorrelators.ChargeGrading,
     `VOA.SphereCorrelators.ConfigurationRing,
     `VOA.SphereCorrelators.ConformalReconstruction,
     `VOA.SphereCorrelators.ConformalWard,

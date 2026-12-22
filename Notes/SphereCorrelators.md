@@ -25,7 +25,8 @@ $$
 $$
 So the creation modes of a state without expectation value annihilate the out-vacuum. A `MobiusVacuumFunctional` satisfies $\omega(L_1x)=0$ in addition. Then $\omega\circ L_n=0$ for all $n\le1$, and $\omega$ vanishes on the states of nonzero weight.
 
-* **The coefficient of the vacuum.** Suppose that the states of weight zero are the multiples of the vacuum, and that all other weights have positive real part. Then the coefficient of the vacuum is a vacuum functional, by `VacuumFunctional.ofWeightZero`. For a vertex operator algebra this is `VacuumFunctional.ofVOA`. It is Möbius invariant if $L_1V_1=0$, by `MobiusVacuumFunctional.ofVOA`.
+* **The coefficient of the vacuum.** Suppose that the states of weight zero are the multiples of the vacuum, and that all other weights have positive real part. Then the coefficient of the vacuum is a vacuum functional, by `VacuumFunctional.ofWeightZero`. It is the only one that vanishes on the states of nonzero weight, by `UniqueVacuum.eq_vacuumFunctional`. For a vertex operator algebra this is `VacuumFunctional.ofVOA`. It is Möbius invariant if and only if $L_1V_1=0$, by `UniqueVacuum.mobius` and `UniqueVacuum.L_one_eq_zero`.
+* **Further states of weight zero.** Suppose only that all weights other than zero have positive real part. Then a linear functional that vanishes on the states of nonzero weight is a vacuum functional if it is a character of the algebra of states of weight zero with the product $u_{(-1)}x$. This is `VacuumFunctional.ofCharacter`, and the condition is necessary by `VacuumFunctional.map_smul_neg_one`. A grading by an integer charge provides such a character if the states of weight zero with charge at most zero are the multiples of the vacuum, by `IsolatesVacuum.vacuumFunctional`. The example is the ghost number of ghosts $b_a,c^a$ of weights $1,0$, where the states of weight zero are the polynomials in the zero modes of the $c^a$.
 * **Other algebras.** These conditions are not part of the definition. The weights can be complex and unbounded below, the parity need not be related to the weights, and there can be further states of weight zero. The functional then has to be given.
 
 ## Properties of correlation functions
@@ -44,7 +45,7 @@ by `sphereCorr_mobius`.
 * **The conformal vector.** Its insertion among Virasoro primary states is `sphereCorr_conformalVector_primary`, for every $\omega$ that vanishes on the conformal vector.
 * **Two and three points.** Quasi-primary states of different weights are orthogonal, by `sphereCorr_two_quasiPrimary_of_ne`. The two- and three-point functions of quasi-primary states have the usual form, by `sphereCorr_two_homog` and `sphereCorr_three_quasiPrimary`, with constants given as vacuum expectation values of products. For a vertex operator algebra the constant of the two-point function is $(-1)^h$ times the invariant bilinear form, by `sphereCorr_two_ofVOA`.
 * **Free fields.** Wick's theorem is `sphereCorr_wick`. It holds for all states whose nonnegative products are multiples of the vacuum, whatever their weights and parities.
-* **BRST cohomology.** Let $Q$ be a BRST differential with $\omega\circ Q=0$. Then the correlation functions of cohomology classes are those of their representatives, by `sphereCorr_cohomology`. If the conformal vector is $Q$-exact, they do not depend on the positions, by `exists_sphereCorr_eq_algebraMap_of_conformalVector_mem_imQ`.
+* **BRST cohomology.** Let $Q$ be a BRST differential with $\omega\circ Q=0$. Then the correlation functions of cohomology classes are those of their representatives, by `sphereCorr_cohomology`. The same holds for relative cohomology, by `sphereCorr_relative`. For gauged systems this gives free-field formulas, see [GaugedBetaGamma](GaugedBetaGamma.md#correlation-functions). If the conformal vector is $Q$-exact, they do not depend on the positions, by `exists_sphereCorr_eq_algebraMap_of_conformalVector_mem_imQ`.
 
 ## From correlation functions to the algebra
 
@@ -68,7 +69,7 @@ In the first three rows the two-point function of the conformal vector is $\tfra
 
 * **Conformal vector.** The algebras are super near-VOAs, `SuperNearVOA`. They have a conformal vector and finite-dimensional weight spaces, but no condition on the weights.
 * **Normalization.** The condition $\omega(\mathbf 1)=1$ excludes the invariant functional of a system with a background charge, for which the expectation value of the vacuum vanishes. The coefficient of the vacuum is still a vacuum functional for such a system, but it is not Möbius invariant, since $L_1V_1\ne0$.
-* **BRST invariance.** The condition $\omega\circ Q=0$ holds if the states of weight zero are the multiples of the vacuum and $\omega$ vanishes on all other weights, by `BRSTInvariant.of_weightZero`. In general it has to be checked.
+* **BRST invariance.** The condition $\omega\circ Q=0$ holds if the states of weight zero are the multiples of the vacuum and $\omega$ vanishes on all other weights, by `BRSTInvariant.of_weightZero`. It also holds for the vacuum functional of the ghost number, by `IsolatesVacuum.brstInvariant`. In general it has to be checked.
 * **Integral exponents.** In `sphereCorr_three_quasiPrimary` the exponents are integers. If one of them is not an integer, the function vanishes, by `exists_int_of_sphereCorr_three_ne_zero`.
 * **Operator products.** The states $u_{(m)}x$ are part of the data of a `CorrelatorSystem`.
 
