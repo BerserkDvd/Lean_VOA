@@ -3,6 +3,11 @@ Copyright (c) 2026 Leonardo Rastelli and Fedor K. Popov. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: Leonardo Rastelli, Fedor K. Popov
 -/
+/-
+Modified to use the core form of skew-symmetry.
+Modifications copyright (c) 2026 Davide Gaiotto. Licensed under Apache 2.0 (see LICENSE).
+-/
+import VOA.Core.SuperSkewSymmetry
 import VOA.Modularity.SuperBlockRelations
 import VOA.Modularity.SuperSymmetricFunctionals
 import VOA.Modules.ZhuVermaAnArchResSkew
@@ -14,10 +19,11 @@ For an integral-weight super VOA, the square-bracket zero mode is the supercommu
 super Zhu algebra.  The sign is the single Koszul scalar attached to the two parity-homogeneous
 inputs.
 
-The proof does not use the conditional super-skew API.  Instead it first derives the exact
-mode-form super skew identity from the audited super Jacobi identity by specializing its
-`m = -1`, `n = 0` slice to the vacuum.  The resulting translation tower is then collapsed modulo
-`superO`; the remaining coefficient calculation is Zhu's alternating Vandermonde convolution.
+The proof does not use the conditional super-skew API.  Instead it uses the exact mode-form super
+skew identity `superSkew_mode` of `Core.SuperSkewSymmetry`, which is derived from the super Jacobi
+identity by specializing its `m = -1`, `n = 0` slice to the vacuum.  The resulting translation tower
+is then collapsed modulo `superO`; the remaining coefficient calculation is Zhu's alternating
+Vandermonde convolution.
 -/
 
 namespace VOA
@@ -34,107 +40,21 @@ namespace SuperNearVOA
 
 variable (V : SuperNearVOA 𝒱)
 
-/-! ## Unconditional super skew from the audited super Jacobi identity -/
+/-! ## Unconditional super skew -/
 
-/-- The exact super skew identity in the project's mode and translation calculus.  This is
-derived from `superJacobi`, not from the conditional `Core.SuperSkew` gate. -/
+/-- The exact super skew identity `superSkew_mode`, with the sign `sgn` and the divided powers
+written separately.  It does not use the conditional `Core.SuperSkew` gate. -/
 theorem superSmul_eq_skew_Lpow {p q : ZMod 2} {a b : 𝒱}
     (ha : a ∈ V.parity p) (hb : b ∈ V.parity q) (t : ℤ) :
     V.smul b t a
       = koszul p q • ∑ᶠ j : ℕ, ((j.factorial : ℂ)⁻¹) •
           (sgn (-t - 1 - (j : ℤ))) •
             ((V.L (-1) ^ j) (V.smul a (t + (j : ℤ)) b)) := by
-  have hJ := V.superJacobi ha hb V.vacuum t (-1) 0
-  have hleft :
-      (∑ᶠ i : ℤ, (negOnePow i * cbz t i) •
-          (V.smul a (t - 1 - i) (V.smul b i V.vacuum)
-            - (koszul p q * negOnePow t) •
-                V.smul b (t - i) (V.smul a (-1 + i) V.vacuum)))
-        = -(koszul p q * negOnePow t) • V.smul b t a := by
-    rw [finsum_eq_single _ 0]
-    · simp only [negOnePow, cbz_zero, one_mul, one_smul, if_pos (by norm_num : Even (0 : ℤ))]
-      rw [V.smul_vacuum_eq_zero b (by norm_num : (0 : ℤ) ≤ 0),
-        SuperVertexAlgebra.smul_zero_right,
-        show (-1 : ℤ) + 0 = -1 from by norm_num, V.smul_neg_one_vacuum]
-      simp
-    · intro i hi
-      rcases lt_or_gt_of_ne hi with hi | hi
-      · rw [cbz_apply_neg t hi, mul_zero, zero_smul]
-      · have hbi : V.smul b i V.vacuum = 0 := V.smul_vacuum_eq_zero b (by omega)
-        have hai : V.smul a (-1 + i) V.vacuum = 0 := V.smul_vacuum_eq_zero a (by omega)
-        rw [hbi, hai, SuperVertexAlgebra.smul_zero_right, SuperVertexAlgebra.smul_zero_right,
-          smul_zero, sub_zero, smul_zero]
-  have hright :
-      (∑ᶠ i : ℤ, cbz (-1) i • V.smul (V.smul a (t + i) b) (-1 - i) V.vacuum)
-        = ∑ᶠ j : ℕ, ((-1 : ℂ) ^ j) •
-            (((j.factorial : ℂ)⁻¹) • ((V.L (-1) ^ j) (V.smul a (t + (j : ℤ)) b))) := by
-    symm
-    apply VertexOperatorAlgebra.finsum_nat_to_int
-    · intro i hi
-      rw [cbz_apply_neg (-1) hi, zero_smul]
-    · intro j
-      rw [ZhuRes.cbz_neg_one j,
-        show (-1 : ℤ) - (j : ℤ) = -(j : ℤ) - 1 from by ring,
-        V.creation_powε, smul_smul]
-  simp only [add_zero, zero_add, sub_eq_add_neg] at hJ hleft hright
-  rw [hleft, hright] at hJ
-  have hε : koszul p q ≠ 0 := by
-    intro h
-    have := koszul_mul_self p q
-    rw [h, zero_mul] at this
-    exact zero_ne_one this
-  have ht : negOnePow t ≠ 0 := by
-    intro ht
-    have ht2 := negOnePow_mul_self t
-    rw [ht, zero_mul] at ht2
-    exact zero_ne_one ht2
-  have hsolve : V.smul b t a
-      = -(koszul p q * negOnePow t) •
-          ∑ᶠ j : ℕ, ((-1 : ℂ) ^ j) •
-            (((j.factorial : ℂ)⁻¹) • ((V.L (-1) ^ j) (V.smul a (t + (j : ℤ)) b))) := by
-    have hs : -(koszul p q * negOnePow t) * -(koszul p q * negOnePow t) = 1 := by
-      rw [mul_neg, neg_mul, neg_neg, mul_assoc, mul_left_comm (negOnePow t),
-        ← mul_assoc (koszul p q), koszul_mul_self, one_mul, negOnePow_mul_self]
-    rw [← hJ, smul_smul, hs, one_smul]
-  rw [hsolve]
-  have hfin : (Function.support fun j : ℕ =>
-      ((-1 : ℂ) ^ j) • (((j.factorial : ℂ)⁻¹) •
-        ((V.L (-1) ^ j) (V.smul a (t + (j : ℤ)) b)))).Finite := by
-    obtain ⟨N, hN⟩ := V.regularity a b
-    refine Set.Finite.subset (Set.finite_Iio (N - t).toNat) ?_
-    intro j hj
-    simp only [Function.mem_support, ne_eq] at hj
-    simp only [Set.mem_Iio]
-    by_contra hc
-    rw [not_lt] at hc
-    exact hj (by
-      have hz := hN (t + (j : ℤ)) (by omega)
-      change V.smul a (t + (j : ℤ)) b = 0 at hz
-      rw [hz, map_zero, smul_zero, smul_zero])
-  have hfin' : (Function.support fun j : ℕ =>
-      ((j.factorial : ℂ)⁻¹) • (sgn (-t - 1 - (j : ℤ))) •
-        ((V.L (-1) ^ j) (V.smul a (t + (j : ℤ)) b))).Finite := by
-    obtain ⟨N, hN⟩ := V.regularity a b
-    refine Set.Finite.subset (Set.finite_Iio (N - t).toNat) ?_
-    intro j hj
-    simp only [Function.mem_support, ne_eq] at hj
-    simp only [Set.mem_Iio]
-    by_contra hc
-    rw [not_lt] at hc
-    exact hj (by
-      have hz := hN (t + (j : ℤ)) (by omega)
-      change V.smul a (t + (j : ℤ)) b = 0 at hz
-      rw [hz, map_zero, smul_zero, smul_zero])
-  rw [smul_finsum' _ hfin, smul_finsum' _ hfin']
-  refine finsum_congr fun j => ?_
-  simp only [smul_smul]
-  congr 1
-  rw [show -t - 1 - (j : ℤ) = -(t + (j : ℤ) + 1) from by ring,
-    sgn_neg', show t + (j : ℤ) + 1 = (t + 1) + (j : ℤ) from by ring,
-    sgn_add_natCast, sgn_succ]
-  have hsgn : sgn t = negOnePow t := rfl
-  rw [hsgn]
-  ring
+  rw [V.superSkew_mode hb ha t, koszul_comm q p]
+  refine congrArg _ (finsum_congr fun j => ?_)
+  rw [smul_smul, mul_comm (j.factorial : ℂ)⁻¹, show -t - 1 - (j : ℤ) = -(t + j + 1) by ring,
+    sgn_neg']
+  rfl
 
 /-! ## The translation tower modulo the super Zhu ideal -/
 

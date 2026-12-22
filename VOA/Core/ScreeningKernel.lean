@@ -3,6 +3,10 @@ Copyright (c) 2026 Fedor K. Popov. All rights reserved.
 Released under the Apache 2.0 license; see the LICENSE file.
 Authors: Fedor K. Popov
 -/
+/-
+Modified to refer to `VOA/Core/SuperZeroModes.lean`.
+Modifications copyright (c) 2026 Davide Gaiotto. Licensed under Apache 2.0 (see LICENSE).
+-/
 import VOA.Core.VOASubalgebraGenerated
 import VOA.Core.LieAlgebraV1
 import VOA.Core.SuperVOASubalgebra
@@ -97,10 +101,10 @@ projection clauses of `SuperVOASubalgebra`; `superScreening_vacuum` is VA3.  Wha
 used *in this file* is the super Borcherds machinery.  The library has `superBorcherds`/`superJacobi` (`Core/SuperBorcherds.lean`), `mode_iterateε`
 (`Core/SuperBorcherdsIdentity.lean`) and unconditional super skew-symmetry `superSmul_eq_skew_Lpow`
 (`Modularity/SuperZhuCommutator.lean`), which make the conditional `Core.SuperSkew.skew_modeε`
-unnecessary.  The two fields below have not been re-derived from them.  The two facts that need that
-machinery — the Leibniz rule and `Q_a ω = 0` — are carried as *hypotheses*, packaged as
-`IsSuperScreening`.  `superScreeningKernel` is then a genuine theorem: given them, the
-kernel is a `SuperVOASubalgebra`.  Discharging the two fields is the precise remaining work.
+unnecessary.  The two facts that need that machinery — the Leibniz rule and `Q_a ω = 0` — are
+carried as *hypotheses*, packaged as `IsSuperScreening`.  `superScreeningKernel` is then a genuine
+theorem: given them, the kernel is a `SuperVOASubalgebra`.  For an even primary state `a` of weight
+one both facts hold, by `isSuperScreening_of_primary` in `Core/SuperZeroModes.lean`.
 
 ## Relation to the concrete `Qscr` of `Examples.TripletScreening`
 
@@ -548,8 +552,8 @@ one, and VA3 kills the vacuum — so the two projection clauses and `vacuum_mem`
 The two facts that need the super Borcherds machinery are carried as the two remaining fields
 of `IsSuperScreening`.  The machinery itself exists (`superJacobi`, `mode_iterateε`,
 unconditional super skew `superSmul_eq_skew_Lpow`, which makes the conditional
-`Core.SuperSkew.skew_modeε` unnecessary), and `leibniz` is noted dischargeable in
-`Modules/SuperAdjointModule.lean`; neither field is discharged from it here. -/
+`Core.SuperSkew.skew_modeε` unnecessary), and `Core/SuperZeroModes.lean` derives both fields from
+it for even primary states of weight one. -/
 
 /-- The **super screening operator** `Q_a := a₍₀₎` of a super near-VOA. -/
 def superScreening (W : SuperNearVOA 𝒱) (a : 𝒱) : End ℂ 𝒱 := mode (W.Y a) 0
@@ -611,16 +615,14 @@ theorem parProj_comm_of_parityPreserving (W : SuperNearVOA 𝒱) (D : End ℂ �
 /-- **What it takes for `a₍₀₎` to be a screening operator on a super near-VOA.**
 
 The first two fields are proved facts about `a` in the examples (weight one, even).  The last
-two are the *inputs the repository does not yet have*, stated exactly:
+two hold for every even primary state of weight one, by `isSuperScreening_of_primary` in
+`Core/SuperZeroModes.lean`:
 
 * `leibniz` — the super `ℓ = 0` Borcherds/Jacobi commutator formula.  For an **even** `a` there
-  are no Koszul signs, so the identity has literally the bosonic shape; what is missing is a
-  super analogue of `Core.Reconstruction.nth_product` (equivalently of `mode_iterate` at
-  `ℓ = 0`).
+  are no Koszul signs, so the identity has literally the bosonic shape.
 * `conformal` — `a₍₀₎ω = 0`, which in the bosonic case (`screening_conformalVector`) came from
-  skew-symmetry plus CFT type.  Super skew-symmetry `Core.SuperSkew.skew_modeε` is currently
-  gated on `WeakAssocLocε`, and a `SuperNearVOA` is not assumed CFT type at all, so both halves
-  of that argument are unavailable here.
+  skew-symmetry plus CFT type.  A `SuperNearVOA` is not assumed CFT type; it is sufficient that
+  `a` is primary.
 
 Given the four, `superScreeningKernel` is a genuine theorem. -/
 structure IsSuperScreening (W : SuperNearVOA 𝒱) (a : 𝒱) : Prop where
