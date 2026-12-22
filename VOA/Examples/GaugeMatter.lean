@@ -19,15 +19,15 @@ open Module (End)
 noncomputable section
 
 variable {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra ℂ 𝔤]
-  {κ : LinearMap.BilinForm ℂ 𝔤} {ι : Type*} [Fintype ι] [DecidableEq ι]
+  {ι : Type*} [Fintype ι] [DecidableEq ι]
   {V : Type*} [AddCommGroup V] [Module ℂ V] {W : SuperVertexAlgebra V}
-  {D : LieData κ ι} {F : Family ι W}
+  {e : Module.Basis ι ℂ 𝔤} {F : Family ι W}
 namespace Gauge
-variable (A : Gauge D F)
+variable (A : Gauge e F)
 local notation "b" => F.ψ
 local notation "c" => F.χ
-local notation "J" => D.adjointGhost F
-local notation "f" => D.structureConstant
+local notation "J" => adjointGhost e F
+local notation "f" => structureConstant e
 local notation "Y" => W.Y
 
 
@@ -62,18 +62,18 @@ private theorem bilinear_bare (hx : Bare F x) (i j : ι) (m : ℤ) (hm : -1 ≤ 
       rw [mode_apply, show -(-n-1)-1 = n by omega] at h
       rw [LinearMap.smul_apply, Module.End.mul_apply, h, map_zero, smul_zero]
 
-theorem Bare.adjoint (hx : Bare F x) (D : LieData κ ι) (a : ι) (m : ℤ) (hm : -1 ≤ m) :
-    mode (Y (D.adjointGhost F a)) m x = if m = -1 then
-      ∑ i, ∑ j, D.structureConstant a j i • mode (Y (b i)) (-1) (mode (Y (c j)) (-1) x)
+theorem Bare.adjoint (hx : Bare F x) (e : Module.Basis ι ℂ 𝔤) (a : ι) (m : ℤ) (hm : -1 ≤ m) :
+    mode (Y (adjointGhost e F a)) m x = if m = -1 then
+      ∑ i, ∑ j, structureConstant e a j i • mode (Y (b i)) (-1) (mode (Y (c j)) (-1) x)
       else 0 := by
-  change mode (Y (∑ i, ∑ j, D.structureConstant a j i • mode (Y (b i)) (-1) (c j))) m x = _
+  change mode (Y (∑ i, ∑ j, structureConstant e a j i • mode (Y (b i)) (-1) (c j))) m x = _
   simp only [Family.mode_sum, map_smul, mode_smul, LinearMap.smul_apply,
     bilinear_bare hx _ _ m hm]
   split <;> simp_all only [smul_zero, Finset.sum_const_zero]
 
 theorem total_bare (hx : Bare F x) (a : ι) (m : ℤ) (hm : 0 ≤ m) :
     mode (Y (A.total a)) m x = mode (Y (A.K a)) m x := by
-  rw [total, map_add, mode_add, LinearMap.add_apply, hx.adjoint D a m (by omega),
+  rw [total, map_add, mode_add, LinearMap.add_apply, hx.adjoint e a m (by omega),
     ite_eq_right (by omega), add_zero]
 
 theorem relative_bare (hx : Bare F x) (h : ∀ a, mode (Y (A.K a)) 0 x = 0) :
@@ -132,7 +132,7 @@ theorem Q_current (hx : Bare F x) (hw : x ∈ W.grading 1) :
     apply hm
     dsimp only
     split
-    · rw [high A.nat (A.wt a) hw m (by omega), map_zero, smul_zero]
+    · rw [high A.nonneg (A.wt a) hw m (by omega), map_zero, smul_zero]
     · rfl
 
 end Gauge

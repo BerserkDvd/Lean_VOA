@@ -22,15 +22,15 @@ open Module (End)
 noncomputable section
 
 variable {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra ℂ 𝔤]
-  {κ : LinearMap.BilinForm ℂ 𝔤} {ι : Type*} [Fintype ι] [DecidableEq ι]
+  {ι : Type*} [Fintype ι] [DecidableEq ι]
   {V : Type*} [AddCommGroup V] [Module ℂ V] {W : SuperVertexAlgebra V}
-  {D : LieData κ ι} {F : Family ι W}
+  {e : Module.Basis ι ℂ 𝔤} {F : Family ι W}
 namespace Gauge
-variable (A : Gauge D F)
+variable (A : Gauge e F)
 local notation "b" => F.ψ
 local notation "c" => F.χ
-local notation "J" => D.adjointGhost F
-local notation "f" => D.structureConstant
+local notation "J" => adjointGhost e F
+local notation "f" => structureConstant e
 local notation "Y" => W.Y
 
 /-- Half of `:c^a (K_a + Jtot_a):`, with `K` the matter current. -/
@@ -79,7 +79,7 @@ private theorem contraction (i a : ι) (m : ℤ) (hm : 0 ≤ m) :
     congr 1
     · split <;> rfl
     · refine Finset.sum_congr rfl fun j _ => ?_
-      rw [cb, D.structureConstant_antisymm i a j, neg_smul, smul_neg]
+      rw [cb, structureConstant_antisymm _ i a j, neg_smul, smul_neg]
   · simp [h]
 
 /-- All nonnegative antighost products with the BRST state. -/

@@ -15,13 +15,14 @@ The main theorem identifies the current commutant in $V$ with relative cohomolog
 | Is this the existing rank-one map? | [RelativeComparison](RelativeComparison.md) | `VOA.RelativeEnergy.universal_comparison` uses the existing $\mathfrak{sl}_2$ complex. |
 | Which hypotheses suffice for finite Lie data? | [AffineGauging](AffineGauging.md) | `Gauging.universal_comparison` and `Gauging.simple_comparison` take explicit spectral hypotheses. |
 | How does simplicity discharge them? | [SimpleBRST](SimpleBRST.md) | `Gauging.Simple.comparison` and `comparison_simple` package the cohomology and product laws. |
+| What if the matter has other currents? | [GaugedBetaGamma](GaugedBetaGamma.md) | `Gauging.Currents.gauge` takes any matter algebra with currents of level minus the Killing form. `Gauging.GaugedBetaGamma.cohomology` is the vertex superalgebra of a gauged beta-gamma system. |
 | How can I test an exceptional type? | [G₂ example](../scripts/audit/SimpleBRSTAxiomAudit.lean) | Both auxiliary choices give a nonzero vacuum class for $L_{-5/3}(\mathfrak g_2)$. |
 
-The last two namespaces are relative to `VOA.AffineGeneral`. The rank-one and finite-basis constructions have separate carriers. The comparison in rank one preserves the existing map.
+The namespaces that begin with `Gauging` are relative to `VOA.AffineGeneral`. The rank-one and finite-basis constructions have separate carriers. The comparison in rank one preserves the existing map.
 
 ## Reading the code
 
-1. [GaugeTensor](../VOA/Examples/GaugeTensor.lean) defines `Space` and `Action`. Supply a naturally supported translated super vertex algebra, parity compatibility and a realized system of even weight-one currents.
+1. [Space](../VOA/Gauging/Space.lean) and [GaugeTensor](../VOA/Examples/GaugeTensor.lean) define `Space` and `Action`. Supply a translated super vertex algebra with weights of nonnegative real part, finitely many below any bound, parity compatibility and a realized system of even weight-one currents.
 2. [SimpleSpectrum](../VOA/AffineGeneral/SimpleSpectrum.lean) expresses the arithmetic test as `Nonresonant`. Use `nonresonant_iff` for the rational statement or `nonresonant_of_pos` for a sufficient half-plane test.
 3. [SimpleComparison](../VOA/AffineGeneral/SimpleComparison.lean) constructs one ghost pair per basis vector. The field `computes` contains the two bijections, higher vanishing and the uniqueness statement. Use `map_mode`, `map_vacuum` and `map_translation` on the same insertion.
 4. For the homotopy, start with [SpectralRetract](../VOA/RelativeCochain/SpectralRetract.lean) and [VacuumComparison](../VOA/RelativeCochain/VacuumComparison.lean). The local inverse on finite stable subspaces agrees on overlaps by uniqueness. No analytic completion enters.

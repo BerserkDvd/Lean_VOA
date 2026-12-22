@@ -97,6 +97,7 @@ def dual (hl : k + l = -(2 * D.h)) (hk : k + D.h ≠ 0) :
     congr 1
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [map_smul, smul_comm, ← TensorProduct.smul_tmul']
+    rfl
   double a i := by
     have e : k-l = 2*(k+D.h) := by linear_combination -hl
     rw [K_tmul F D (X.tensor Z) hl, map_smul, difference_one, D.pair, e]

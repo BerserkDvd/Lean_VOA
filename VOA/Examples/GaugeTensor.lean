@@ -8,6 +8,7 @@ import VOA.Examples.DiagonalSugawara
 import VOA.Examples.CosetStressTensor
 import VOA.Examples.HorizontalProjection
 import VOA.Examples.Sl2GhostGround
+import VOA.Gauging.Space
 
 /-! # The charge on an actual tensor product with a ghost system -/
 
@@ -20,20 +21,6 @@ variable {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra ℂ 𝔤]
     {κ : LinearMap.BilinForm ℂ 𝔤} {ι : Type*} [Fintype ι] [DecidableEq ι]
     {M N R : Type*} [AddCommGroup M] [Module ℂ M] [AddCommGroup N] [Module ℂ N]
     [AddCommGroup R] [Module ℂ R] {k l : ℂ}
-
-/-- The superalgebras used to form the tensor product. -/
-structure Space (M : Type*) [AddCommGroup M] [Module ℂ M] where
-  va : SuperVertexAlgebra M
-  cov : TranslationCovariant va
-  par : TensorVA.ParityCompatible va
-  nat : DSMor.NatSupported va.grading
-
-def Space.tensor (U : Space M) (W : Space N) : Space (M ⊗[ℂ] N) where
-  va := TensorVA.tensorSVA U.va W.va U.par W.par
-    (DSMor.tensorGradingHyp_of_natSupported _ _ U.nat W.nat)
-  cov := translationCovariant_tensorSVA U.cov W.cov _ _ _
-  par := parityCompatible_tensorSVA _ _ _ _ _
-  nat := natSupported_tensorSVA _ _ _ _ _ U.nat W.nat
 
 /-- A realized current action. Its image need not be a freely generated
 affine vacuum algebra. -/
@@ -119,8 +106,8 @@ theorem stress_tensor :
 variable {U W} (D : LieData κ ι) (X : Action U κ k) (hl : k = -(2 * D.h))
 
 def gauge (W : Space N) (F : Family ι W.va) (hl : k = -(2 * D.h)) :
-    Gauge D (ghosts U W F) where
-  nat := (U.tensor W).nat
+    Gauge D.basis (ghosts U W F) where
+  nonneg := (U.tensor W).pos.int
   K a := X.state (D.basis a) ⊗ₜ[ℂ] W.va.vacuum
   even a := TensorVA.tmul_mem_tenParity U.va W.va (X.even _) W.va.vacuum_parity
   wt a := by simpa only [add_zero] using!
@@ -131,7 +118,7 @@ def gauge (W : Space N) (F : Family ι W.va) (hl : k = -(2 * D.h)) :
     rw [tenY_left_unit]
     have e := X.real 0 (D.basis a)
     rw [mode_apply] at e
-    rw [e, X.zero, D.generator_bracket]
+    rw [e, X.zero, basis_bracket D.basis]
     simp only [Action.state, map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply,
       TensorProduct.sum_tmul, TensorProduct.smul_tmul']
   double a j := by
@@ -139,7 +126,7 @@ def gauge (W : Space N) (F : Family ι W.va) (hl : k = -(2 * D.h)) :
     rw [tenY_left_unit]
     have e := X.real 1 (D.basis a)
     rw [mode_apply] at e
-    rw [e, X.one, ← TensorProduct.smul_tmul', hl, neg_mul]
+    rw [e, X.one, ← TensorProduct.smul_tmul', hl, D.killing, neg_mul]
     rfl
 
 theorem K_tmul (hl : k = -(2 * D.h)) (a : ι) (m : ℤ) (x : M) (y : N) :
