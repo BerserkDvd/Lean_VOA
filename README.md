@@ -1,4 +1,5 @@
 # LeanVOA: Vertex Operator Algebras in Lean
+<!-- Modified to list correlation functions on the sphere. Modifications copyright (c) 2026 Davide Gaiotto. Licensed under Apache 2.0 (see LICENSE). -->
 
 **Fedor K. Popov** and **Leonardo Rastelli** (Simons Center for Geometry and Physics and C. N. Yang Institute for
 Theoretical Physics, Stony Brook University)
@@ -53,6 +54,8 @@ also checks that theorem's axiom footprint.
 | Result | Lean name(s) |
 |---|---|
 | **Foundations.** VOAs of CFT type, with the Borcherds identity derived from locality. Constructed examples: the Heisenberg VOA, the universal Virasoro VOA at every central charge, the universal affine VOA V<sup>k</sup>(sl₂), and the lattice VOA of every positive-definite even lattice. | `VOA.VertexOperatorAlgebra.borcherds`, `VOA.heisenbergVOA`, `VOA.VirModule.virasoroVOA`, `VOA.AffineVOA.affineSl2VOA_closed`, `VOA.LatGen.latticeVOAGen` |
+| **Correlation functions on the sphere.** For a conformal vertex superalgebra with a vacuum functional (for VOAs of CFT type, the coefficient of the vacuum), the genus-zero n-point functions as rational functions of the positions. They are characterized by their poles. Their expansion for \|z₀\| > \|z₁\| > ⋯ converges absolutely, and its coefficients are the vacuum expectation values of products of modes. Symmetry under permutations, the operator product expansion to all orders, the conformal Ward identities, Möbius covariance, and the two- and three-point functions of quasi-primary states. See [the note](Notes/SphereCorrelators.md). | `VOA.SphereCorrelators.radialCoeff_sphereCorr`, `VOA.SphereCorrelators.hasSum_sphereCorr`, `VOA.SphereCorrelators.sphereCorr_perm`, `VOA.SphereCorrelators.sphereCorr_laurentSlot`, `VOA.SphereCorrelators.sphereCorr_mobius`, `VOA.SphereCorrelators.sphereCorr_three_quasiPrimary` |
+| **Reconstruction from correlation functions.** Every system of rational functions with the properties of genus-zero correlation functions and with a stress tensor is the system of correlation functions of a conformal vertex superalgebra, whose vacuum and products are unique up to isomorphism if no nonzero state has vanishing correlation functions. A VOA of CFT type is simple if and only if its two-point functions are nondegenerate, and a simple VOA is determined by the correlation functions of its generators. | `VOA.SphereCorrelators.ConformalCorrelatorSystem.sphereCorr_toVacuumFunctional`, `VOA.SphereCorrelators.CorrelatorSystem.exists_linearEquiv`, `VOA.SphereCorrelators.isSimple_iff_sphereCorr_two`, `VOA.SphereCorrelators.existsUnique_linearEquiv_of_sphereCorr_eq` |
 | **Moonshine module.** The Frenkel–Lepowsky–Meurman module V♮, with no hypotheses: a simple VOA with c = 24, V♮₁ = 0 and dim V♮₂ = 196884, whose graded dimensions are the coefficients of j(τ) − 744. | `VOA.Moonshine.moonshine`, `VOA.Moonshine.hasSum_JShift` |
 | **Monstrous moonshine (Conway–Norton, Borcherds).** For every automorphism g of V♮, the McKay–Thompson series T<sub>g</sub>(τ) = q<sup>−1</sup> + Σ tr(g \| V♮<sub>n+1</sub>) q<sup>n</sup> is the normalised Hauptmodul of a genus-zero group that contains some Γ₀(N) and is commensurable with SL₂(ℤ). No hypotheses. The proof follows Borcherds: the vertex algebra of the hyperbolic plane II<sub>1,1</sub>, the no-ghost theorem, the Monster Lie algebra as a Borcherds–Kac–Moody algebra, the twisted denominator identities, complete replicability, and a case-free proof that completely replicable series are Hauptmoduln. Aut V♮ is finite and every automorphism has rational traces. | `VOA.Moonshine.ConwayNorton.conwayNorton`, `VOA.Moonshine.ConwayNorton.M8.finite_autVnat`, `VOA.Moonshine.ConwayNorton.rationalTraces` |
 | **The Monster acts on V♮.** AxiomMath's Monster is `AutO`, the automorphism group of their rational Griess algebra. Its definition is ported from their CFSG library. The Griess algebra of V♮ is that algebra tensored with ℂ. Every element of AxiomMath's generated group G<sub>mat</sub> = ⟨2<sup>1+24</sup>.Co₁, τ<sub>B</sub>⟩ acts on V♮, and moonshine holds for it, with no hypotheses. Aut V♮ is isomorphic to the subgroup of `AutO` acting on V♮, with no hypotheses and without Tits' theorem. Aut V♮ ≅ `AutO`, compatibly with the Griess algebras, and moonshine holds for every element of the Monster: with no hypotheses in the package `MoonshineCFSG/`, which imports AxiomMath's generation theorem G<sub>mat</sub> = `AutO`; in the library, given that theorem as the named hypothesis `GmatEqAutO`. | `VOA.Moonshine.ConwayNorton.conwayNorton_gmat`, `VOA.Moonshine.ConwayNorton.nonempty_autVnat_mulEquiv_liftable`, `VOA.Moonshine.ConwayNorton.monstrousMoonshine`; in the package `VOA.Moonshine.ConwayNorton.monstrousMoonshine_unconditional` |
@@ -173,11 +176,11 @@ the Brief 258; the 1,579 Lean excerpts quoted in the Brief are checked verbatim 
 ## Method
 
 The formalization was human-directed and carried out with the assistance of AI coding agents (Anthropic's Claude
-Opus and Claude Fable, and OpenAI's Codex), while Python scripts generated the certificate data that the Lean kernel
-re-checks and Python and Mathematica supplied independent numerical cross-checks. The authors chose the targets, the
-definitions and conventions, and the release scope; agents wrote the Lean code and the first drafts of the book
-chapters. Every chapter and every headline result was reviewed independently by several AI models, and a result
-counts only when the aggregate build is green.
+Opus and Claude Fable, OpenAI's Codex, and Google's Gemini), while Python scripts generated the certificate data that
+the Lean kernel re-checks and Python and Mathematica supplied independent numerical cross-checks. The authors chose
+the targets, the definitions and conventions, and the release scope; agents wrote the Lean code and the first drafts
+of the book chapters. Every chapter and every headline result was reviewed independently by several AI models, and a
+result counts only when the aggregate build is green.
 
 ## In preparation
 

@@ -3,6 +3,10 @@ Copyright (c) 2026 Leonardo Rastelli and Fedor K. Popov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Leonardo Rastelli, Fedor K. Popov
 -/
+/-
+Modified to refer to `VOA/Core/SuperZeroModes.lean`.
+Modifications copyright (c) 2026 Davide Gaiotto. Licensed under Apache 2.0 (see LICENSE).
+-/
 import VOA.Core.SuperBorcherds
 import VOA.Modules.SuperWeakModule
 
@@ -26,17 +30,13 @@ definition typechecks is a machine-checked statement that `superJacobi` is **exa
 `SuperWeakModule.jacobi` identity, with the exchanged-term coefficient the single scalar
 `koszul p q * negOnePow ℓ`, and not a weaker relative of it.
 
-## Downstream (recorded, not built)
+## Downstream
 
-`Core.ScreeningKernel.IsSuperScreening` carries two hypotheses that the missing super-Borcherds
-machinery forced (`ScreeningKernel.lean`, Status block).  One of them, `leibniz`
-(`a₍₀₎(u₍ₙ₎v) = (a₍₀₎u)₍ₙ₎v + u₍ₙ₎(a₍₀₎v)` for even `a`), is dischargeable: it is
-`SuperNearVOA.commBoundε` at `a`-mode `0`, where `C(0,j) = δ_{j0}` collapses the sum and
-`koszul 0 q = 1` makes the twisted bracket the ordinary commutator.  The other, `conformal`
-(`a₍₀₎ω = 0`), runs bosonically through skew-symmetry.  Super skew-symmetry is available
-unconditionally (`superSmul_eq_skew_Lpow`, `Modularity/SuperZhuCommutator.lean`), so the gate
-`SuperWeakAssoc.SkewVacLocal₀` is not an obstruction; `conformal` is nevertheless not
-discharged, and this file does *not* touch it.
+`Core.ScreeningKernel.IsSuperScreening` carries two hypotheses that need the super Borcherds
+machinery.  `Core/SuperZeroModes.lean` derives them for every even primary state `a` of weight one.
+The first one, `leibniz` (`a₍₀₎(u₍ₙ₎v) = (a₍₀₎u)₍ₙ₎v + u₍ₙ₎(a₍₀₎v)`), is the commutator formula at
+`a`-mode `0`, where `C(0,j) = δ_{j0}` collapses the sum and `koszul 0 q = 1` makes the twisted
+bracket the ordinary commutator.  The other, `conformal` (`a₍₀₎ω = 0`), follows from skew-symmetry.
 -/
 
 namespace VOA

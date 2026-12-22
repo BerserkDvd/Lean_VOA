@@ -171,6 +171,10 @@ Copyright (c) 2026 Fedor K. Popov. All rights reserved.
 Released under the Apache 2.0 license; see the LICENSE file.
 Authors: Fedor K. Popov
 -/
+/-
+Modified to import the sphere correlation functions.
+Modifications copyright (c) 2026 Davide Gaiotto. Licensed under Apache 2.0 (see LICENSE).
+-/
 import VOA.Foundations
 import VOA.Core
 import VOA.Examples
@@ -182,6 +186,10 @@ import VOA.Moonshine
 import VOA.Classification
 import VOA.Huang
 import VOA.Deligne
+import VOA.SphereCorrelators
+import VOA.Core.BRSTCurrent
+import VOA.Examples.ConstantFields
+import VOA.Examples.FreeFieldCorrelators
 
 import VOA.Examples.AffineSl2GeneralDeformationEvaluation
 import VOA.Examples.AffineSl2GeneralDeformationPole
@@ -225,6 +233,9 @@ project axiom: the two-field PBW principle `VOA.pbw` is a theorem; see `README.m
   `VertexOperatorAlgebra` (axioms VOA1–VOA4), the Borcherds/Jacobi identity and its
   consequences, commutativity (Thm 5.1.4), the invariant bilinear form, the Lie
   algebra `𝒱₁`, and automorphisms.
+* `VOA.SphereCorrelators` — genus-zero correlation functions as rational functions of the
+  positions, their Ward identities, and the reconstruction of a conformal vertex superalgebra
+  from them.
 * `VOA.Examples` — Heisenberg/free-boson, lattice, affine (WZW), and
   Virasoro VOAs.  The Moonshine module `V♮` itself is constructed in `VOA.Moonshine`
   (`VOA.Moonshine.moonshine`, with no hypotheses).
