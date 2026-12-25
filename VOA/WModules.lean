@@ -8,6 +8,11 @@ import VOA.Examples.WNTwoLabelIrreducible
 import VOA.Examples.DSSlnInducedInjective
 import VOA.Examples.DSSlnWeylCharacter
 import VOA.Examples.WNTwoLabelProducts
+import VOA.Examples.DSSlnDegenerate
+import VOA.Examples.DSSlnWeylDuality
+import VOA.Examples.TypeACosetTwoLabelReduction
+import VOA.Examples.TypeACosetWNModules
+import VOA.Examples.WNDualCharacter
 
 /-!
 # Modules of `W_N`
@@ -60,4 +65,37 @@ library treats its degenerate modules, which are labelled by one or two dominant
   reductions.
 * `Examples.WNFundamental`, `Examples.WNTwoLabelProducts`: **irreducibility at every irrational
   parameter**, and products of the two families.
+
+**The coset construction** (`Notes/CosetModules.md`)
+
+* `Examples.TypeACosetIrrational`: the coset of `V^k(𝔰𝔩_N) ⊗ L₁(𝔰𝔩_N)` at irrational level.
+* `Examples.DSSlnTensorNatural`, `Examples.TypeACosetCoefficients`, `Examples.TypeACosetModules`,
+  `Examples.TypeACosetEnergy`: the complex with a level-one module in the second factor, and the
+  conformal vector of the coset.
+* `Examples.DSSlnInducedCoefficients`, `Examples.DSSlnInducedCoefficientsMiura`,
+  `Examples.GhostAugmentation`, `Examples.LevelOneModuleAction`, `Examples.LevelOneFockAction`,
+  `Examples.GradedTensorModules`, `Examples.EmbeddedModule` and the files
+  `Examples.TypeACosetWeyl*`: `V^k(F) ⊗ M`, for a Weyl module `V^k(F)`, as a module of the coset,
+  and the multiplicity spaces.
+* `Representation.MatrixTensor`, `Examples.MatrixSingularVectors`, `Examples.WNTwoLabelHighest`,
+  `Core.GradedComparison`, `Examples.TypeACosetTwoLabelPieces`: their dimensions.
+* `Modules.ContravariantPairing`, `Modules.ContravariantTensor`, `Modules.PairingDuality`,
+  `AffineGeneral.CurrentTwist`, `AffineGeneral.WeylPairing`, `Examples.ChevalleyInvolution`,
+  `Examples.ChevalleyDual`, `Examples.LevelOneFlowPairing`, `Examples.TensorCurrentPairing`,
+  `Examples.MatrixHighestForm`: contravariant pairings.
+* `Examples.TypeACosetTwoLabelDimension`, `Examples.TypeACosetTwoLabelImage`: **the characters of
+  the modules with two labels**.
+* `Examples.WNJointKernel`, `Examples.WNDualCharacter`: **irreducibility and characters of the
+  joint kernels of the shifted screening operators at every irrational parameter**.
+* `Examples.TypeACosetTwoLabels`: **the coset construction of the modules, and the decomposition of
+  `V^k(F) ⊗ M`**; `Examples.TypeACosetWNModules`: the same for `V^k(𝔰𝔩_N) ⊗ M`.
+
+**Comparison and duality** (`Notes/CosetModules.md`)
+
+* `Examples.DSSlnTwoLabels`, `Examples.DSSlnDegenerate`: **the reductions of the Weyl modules at
+  irrational level**.
+* `Examples.TypeACosetTwoLabelReduction`: the coset construction and the reduction give the same
+  modules.
+* `Examples.DSSlnDuality`, `Examples.DSSlnWeylDuality`: **Feigin–Frenkel duality for the
+  reductions, which exchanges the two labels**.
 -/

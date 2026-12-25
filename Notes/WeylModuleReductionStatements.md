@@ -586,8 +586,10 @@ theorem weylReductionModule_of {P : Fin (n + 2) → ℂ}
   is not a choice.
 
 **Status.** Part 1 is known (Arakawa–E. Frenkel, section 2.1); the witness
-`module_level_zero` is the case $\ell=0$. Part 2 is conditional: the bound
-for the dimensions of $T_{\nu,\mu^*}$ is not proved in this note.
+`module_level_zero` is the case $\ell=0$. The bound for the
+dimensions of $T_{\nu,\mu^*}$ that part 2 assumes is proved at irrational
+levels in the [statements on the coset construction](CosetModulesStatements.md),
+section 3.
 
 ## 5. Irreducibility at every irrational level
 

@@ -346,8 +346,9 @@ section 5.
 
 * The countable set of exceptional parameters in section 3 is not made
   explicit.
-* Irreducibility and characters are not claimed here at a given rational
-  parameter $\alpha\ne0$.
+* Irreducibility and characters are not claimed at a given rational
+  parameter $\alpha\ne0$. At every irrational parameter they are proved in
+  [CosetModules](CosetModules.md), section 4.
 * No joint kernel of screening operators is given for the modules with
   two nonzero labels. This would need the integrals over the cycles of
   Tsuchiya and Kanie.

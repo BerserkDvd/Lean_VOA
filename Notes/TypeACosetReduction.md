@@ -314,14 +314,16 @@ finite sets of levels that are not made explicit.
 
 ## What is not proved
 
-* The two finite sets of excluded levels are not made explicit. No
-  given level is shown to lie outside them: the non-vacuity witnesses
-  are by cardinality.
+* The two finite sets of excluded levels are not made explicit. The
+  theorem holds at every irrational level
+  ([CosetModules](CosetModules.md), section 1), but no given rational
+  level is shown to lie outside them.
 * The levels with $k+N+1$ a rational number $\le0$, the levels
   $k+N=N/d$, and the critical levels.
 * The simple quotient of the coset and its identification with the
   simple $W$-algebra (ACL, Main Theorem 1), the dual pair statement,
-  modules, and simply laced Lie algebras other than $\mathfrak{sl}_N$.
+  and simply laced Lie algebras other than $\mathfrak{sl}_N$. (Modules
+  are treated in [CosetModules](CosetModules.md).)
 * A vertex algebra structure on the Drinfeld–Sokolov cohomology itself,
   as in [DrinfeldSokolovReduction](DrinfeldSokolovReduction.md).
 * The screening characterization of $W_N$ at a given rational parameter

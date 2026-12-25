@@ -1,0 +1,303 @@
+/-
+Copyright (c) 2026 Davide Gaiotto. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Claude
+-/
+import VOA.AffineGeneral.CurrentTwist
+import VOA.Examples.ChevalleyInvolution
+import VOA.Examples.SpectralFlowSln
+
+/-!
+# The contravariant pairing on the level-one modules of `𝔰𝔩_N`
+
+The Chevalley involution `x ↦ −xᵀ` of `𝔰𝔩_N` gives an involution of `L₁(𝔰𝔩_N)`
+(`DSSln.l1Twist`).  The invariant form of `L₁(𝔰𝔩_N)`, twisted by this involution, is a
+nondegenerate pairing of `L₁(𝔰𝔩_N)` with itself for which the currents satisfy
+`B(x₍ₘ₎u, v) = B(u, (xᵀ)₍₋ₘ₎v)` (`DSSln.l1Pairing`, `DSSln.l1Pairing_op`,
+`DSSln.l1Pairing_injective`).
+
+The spectral flows `M_w` of `L₁(𝔰𝔩_N)` are modules on the same space.
+
+**Theorem** (`DSSln.l1Flow_contravariant`).  For every weight `w` the pairing is contravariant on
+`M_w`, for all states of `L₁(𝔰𝔩_N)`.
+
+The currents of `M_w` are those of `L₁(𝔰𝔩_N)` with shifted modes, `E_ij^w₍ₖ₎ = E_ij₍ₖ₊w_i−w_j₎`, and
+the shifts of `E_ij` and `E_ji` are opposite, so they are adjoint as well
+(`MatrixCurrent.flow_pairing_op`).  This is enough, because the currents generate `L₁(𝔰𝔩_N)`
+(`Modules.ContravariantPairing`).
+
+## Main declarations
+
+* `MatrixCurrent.flow_pairing_op`, `MatrixCurrent.flowOrd`, `MatrixCurrent.flow_contravariant`,
+  `MatrixCurrent.flow_pairing_degree`.
+* `MatrixCurrent.FlowPairing` — a contravariant pairing of a level-one algebra and its spectral
+  flows.
+* `DSSln.l1Twist`, **`DSSln.l1Pairing`**, `DSSln.l1Pairing_op`, `DSSln.l1Pairing_injective`.
+* **`DSSln.l1Flow_contravariant`**, `DSSln.l1Pairing_energy`, `DSSln.l1_flowPairing`.
+-/
+
+namespace VOA.AffineGeneral.MatrixCurrent
+
+open LieAlgebra.SpecialLinear VacuumCurrents
+open Module (End)
+
+noncomputable section
+
+/-! ## §1  Pairings on the spectral flows -/
+
+/-- **Pairings on a spectral flow**: let `P` be a pairing of a level-one algebra with itself for
+which the currents are adjoint up to the Chevalley involution.  Then the same holds for the currents
+of the spectral flows `M_w`. -/
+theorem flow_pairing_op {n : ℕ} [NeZero n] {V : Type*} [AddCommGroup V] [Module ℂ V]
+    {W : VertexOperatorAlgebra V} {B : VacuumCurrents (form (Fin n)) 1 W.vacuum}
+    (C : CartanModel W B) (hi : (matrixAction B).Integral) (w : Fin n → ℤ) {P : V →ₗ[ℂ] V →ₗ[ℂ] ℂ}
+    (hP : ∀ (m : ℤ) x u v, P (B.op m x u) v = -P u (B.op (-m) (chevalley _ x) v)) (m : ℤ)
+    (x : sl (Fin n) ℂ) (u v : V) : P ((flowCur C hi w).op m x u) v =
+      -P u ((flowCur C hi w).op (-m) (chevalley _ x) v) := by
+  let f : sl (Fin n) ℂ →ₗ[ℂ] ℂ := P.flip v ∘ₗ LinearMap.applyₗ u ∘ₗ (flowCur C hi w).op m
+  let g : sl (Fin n) ℂ →ₗ[ℂ] ℂ := -(P u ∘ₗ LinearMap.applyₗ v ∘ₗ
+    (flowCur C hi w).op (-m) ∘ₗ (chevalley (Fin n)).toLinearMap)
+  refine LinearMap.congr_fun (sl_ext (f := f) (g := g) fun p => ?_) x
+  obtain ⟨i, j⟩ := p
+  change P ((flowCur C hi w).op m (matrixRoot i j) u) v =
+    -P u ((flowCur C hi w).op (-m) (chevalley _ (matrixRoot i j)) v)
+  have h1 : chevalley _ (matrixRoot i j) = -(matrixRoot j i : sl (Fin n) ℂ) :=
+    chevalley_proj (i, j)
+  by_cases hij : i = j
+  · subst hij
+    have h2 := hP m (matrixRoot i i) u v
+    rw [h1, map_neg, LinearMap.neg_apply, map_neg, neg_neg] at h2 ⊢
+    change P ((flowCur C hi w).op m (axis i) u) v = P u ((flowCur C hi w).op (-m) (axis i) v)
+    rw [flowCur_axis, flowCur_axis, map_add, map_add, LinearMap.add_apply]
+    refine congrArg₂ (· + ·) h2 ?_
+    by_cases hm : m = 0
+    · subst hm
+      rw [ite_eq_left rfl, ite_eq_left neg_zero, map_smul, map_smul, LinearMap.smul_apply]
+    · rw [ite_eq_right hm, ite_eq_right (by omega), map_zero, map_zero, LinearMap.zero_apply]
+  · have h2 := hP (m + (w i - w j)) (matrixRoot i j) u v
+    rw [h1, map_neg, LinearMap.neg_apply, map_neg, neg_neg] at h2 ⊢
+    rw [flowCur_root _ _ _ hij, flowCur_root _ _ _ (Ne.symm hij), h2,
+      show -(m + (w i - w j)) = -m + (w j - w i) by ring]
+
+/-- **The spectral flows `M_w` are ordinary modules.** -/
+def flowOrd {n : ℕ} [NeZero n] {V : Type*} [AddCommGroup V] [Module ℂ V]
+    {W : VertexOperatorAlgebra V} {B : VacuumCurrents (form (Fin n)) 1 W.vacuum}
+    (C : CartanModel W B) (hi : (matrixAction B).Integral) (w : Fin n → ℤ) : OrdVModule W V :=
+  OrdVModule.ofEnergy (flowModule C hi w) (tracelessNorm w / 2 - ((∑ i, w i * w i : ℤ) : ℂ))
+    (fun d : ℕ => (flowGraded C hi w).piece d)
+    (fun d x hx => by
+      have h1 : flowDegree W B w x = ((d : ℤ) : ℂ) • x := Module.End.mem_eigenspace_iff.mp hx
+      rw [flow_L0, h1, Int.cast_natCast]
+      module)
+    (by
+      rw [eq_top_iff, ← (flowGraded C hi w).isInternal.submodule_iSup_eq_top]
+      refine iSup_le fun d => ?_
+      rcases lt_or_ge d 0 with hd | hd
+      · rw [flowGraded_eq_bot C hi w hd]
+        exact bot_le
+      · obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le hd
+        exact le_iSup (fun d : ℕ => (flowGraded C hi w).piece d) m)
+    fun d => (flowGraded C hi w).finite d
+
+/-- **The pairing of a spectral flow with itself is contravariant**, if the algebra is generated by
+the currents, and the twist is the Chevalley involution on the currents. -/
+theorem flow_contravariant {n : ℕ} [NeZero n] {V : Type*} [AddCommGroup V] [Module ℂ V]
+    {W : VertexOperatorAlgebra V} {B : VacuumCurrents (form (Fin n)) 1 W.vacuum}
+    (C : CartanModel W B) (hi : (matrixAction B).Integral) (w : Fin n → ℤ) {P : V →ₗ[ℂ] V →ₗ[ℂ] ℂ}
+    (hP : ∀ (m : ℤ) x u v, P (B.op m x u) v = -P u (B.op (-m) (chevalley _ x) v)) {θ : V →ₗ[ℂ] V}
+    (hG : W.GeneratedBy (Set.range fun x => B.op (-1) x W.vacuum))
+    (hθ : IsTwist W (Set.range fun x => B.op (-1) x W.vacuum) θ)
+    (hθ' : ∀ x, θ (B.op (-1) x W.vacuum) = B.op (-1) (chevalley _ x) W.vacuum)
+    (hw : ∀ x, B.op (-1) x W.vacuum ∈ W.grading 1) (h1 : ∀ v ∈ W.grading 1, W.L 1 v = 0) :
+    Contravariant (flowModule C hi w) (flowModule C hi w) θ P := by
+  refine contravariant_of_generators (N := flowOrd C hi w) hG hθ ?_
+  rintro _ ⟨x, rfl⟩
+  refine ⟨1, hw x, isContra_of_current ?_ ?_ fun k u v => ?_⟩
+  · rw [hθ']
+    exact hw _
+  · rw [hθ']
+    exact h1 _ (hw _)
+  · rw [hθ']
+    exact flow_pairing_op C hi w hP k x u v
+
+/-- A linear map that preserves the weights commutes with `L₀`. -/
+theorem comm_L_zero {V : Type*} [AddCommGroup V] [Module ℂ V] {W : VertexOperatorAlgebra V}
+    {θ : V →ₗ[ℂ] V} (hθ : ∀ {d : ℤ} {a : V}, a ∈ W.grading d → θ a ∈ W.grading d) (v : V) :
+    θ (W.L 0 v) = W.L 0 (θ v) := by
+  have hv : v ∈ ⨆ d, W.grading d := W.isInternal.submodule_iSup_eq_top ▸ Submodule.mem_top
+  induction hv using Submodule.iSup_induction' with
+  | mem d v hv => rw [W.L_zero_grading v hv, map_smul, W.L_zero_grading _ (hθ hv)]
+  | zero => simp only [map_zero]
+  | add u v _ _ hu hv => simp only [map_add, hu, hv]
+
+/-- **The degree of a spectral flow is self-adjoint** for a pairing for which the currents are
+adjoint up to the Chevalley involution and `L₀` is self-adjoint. -/
+theorem flow_pairing_degree {n : ℕ} [NeZero n] {V : Type*} [AddCommGroup V] [Module ℂ V]
+    {W : VertexOperatorAlgebra V} {B : VacuumCurrents (form (Fin n)) 1 W.vacuum}
+    (C : CartanModel W B) (w : Fin n → ℤ) {P : V →ₗ[ℂ] V →ₗ[ℂ] ℂ}
+    (hP : ∀ (m : ℤ) x u v, P (B.op m x u) v = -P u (B.op (-m) (chevalley _ x) v))
+    (hP0 : ∀ u v, P (W.L 0 u) v = P u (W.L 0 v)) (u v : V) :
+    P (flowDegree W B w u) v = P u (flowDegree W B w v) := by
+  have h : ∀ u, flowDegree W B w u =
+      W.L 0 u + B.op 0 (cartanEl w) u + ((∑ i, w i * w i : ℤ) : ℂ) • u := fun u =>
+    congrArg (fun T : End ℂ V => W.L 0 u + T u + ((∑ i, w i * w i : ℤ) : ℂ) • u)
+      (current_mode C (cartanEl w) 0)
+  have hθ : chevalley _ (cartanEl w) = -cartanEl w := by
+    rw [cartanEl, map_sum, ← Finset.sum_neg_distrib]
+    exact Finset.sum_congr rfl fun i _ => by rw [map_smul, axis, chevalley_proj, smul_neg]
+  rw [h, h, map_add, map_add, LinearMap.add_apply, LinearMap.add_apply, map_add, map_add, hP0, hP,
+    hθ, neg_zero, map_neg, LinearMap.neg_apply, map_neg, neg_neg, map_smul, map_smul,
+    LinearMap.smul_apply]
+
+/-- **A contravariant pairing of a level-one algebra** `W` with itself, twisted by a lift `θ` of the
+Chevalley involution: the currents are adjoint up to the involution, `L₀` is self-adjoint, no
+nonzero vector pairs to zero with all others, and the pairing is contravariant on all the spectral
+flows. -/
+structure FlowPairing {n : ℕ} [NeZero n] {V : Type*} [AddCommGroup V] [Module ℂ V]
+    {W : VertexOperatorAlgebra V} {B : VacuumCurrents (form (Fin n)) 1 W.vacuum}
+    (C : CartanModel W B) (hi : (matrixAction B).Integral) (θ : V →ₗ[ℂ] V)
+    (P : V →ₗ[ℂ] V →ₗ[ℂ] ℂ) : Prop where
+  op : ∀ (m : ℤ) x u v, P (B.op m x u) v = -P u (B.op (-m) (chevalley _ x) v)
+  energy : ∀ u v, P (W.L 0 u) v = P u (W.L 0 v)
+  injective : Function.Injective P
+  contra : ∀ w, Contravariant (flowModule C hi w) (flowModule C hi w) θ P
+  grading : ∀ (d : ℤ), ∀ a ∈ W.grading d, θ a ∈ W.grading d
+  twist_op : ∀ (m : ℤ) x a, θ (B.op m x a) = B.op m (chevalley _ x) (θ a)
+  primary : ∀ a ∈ W.grading 1, W.L 1 a = 0
+
+end
+
+end VOA.AffineGeneral.MatrixCurrent
+
+namespace VOA.DSSln
+
+open AffineGeneral AffineGeneral.VacuumCurrents AffineGeneral.MatrixCurrent WeakModule
+open LieAlgebra.SpecialLinear TypeAWeyl
+open Module (End)
+
+noncomputable section
+
+variable (n : ℕ)
+
+/-! ## §2  The pairing of `L₁(𝔰𝔩_N)` with itself -/
+
+/-- The Chevalley involution of `L₁(𝔰𝔩_N)`. -/
+def l1Twist : L1Space n →ₗ[ℂ] L1Space n :=
+  simpleTwist (slD n) (chevalley (Fin (n + 2))) form_chevalley (levelOne_shift (Fin (n + 2)))
+    chevalley_chevalley
+
+/-- The Chevalley involution is a twist for contravariant pairings. -/
+theorem l1Twist_isTwist : IsTwist (l1VOA n)
+    (Set.range (simpleCurrentState (slD n) 1 (levelOne_shift (Fin (n + 2))))) (l1Twist n) :=
+  simpleTwist_isTwist _ _ _ _ _
+
+theorem l1Twist_op (m : ℤ) (x : sl (Fin (n + 2)) ℂ) (u : L1Space n) :
+    l1Twist n ((l1Cur n).op m x u) = (l1Cur n).op m (chevalley _ x) (l1Twist n u) :=
+  simpleTwist_op _ _ _ _ _ m x u
+
+theorem l1VOA_vacuum_ne : (l1VOA n).vacuum ≠ 0 :=
+  (simpleVOA_isSimple (slD n) 1 (levelOne_shift (Fin (n + 2)))).vacuum_ne_zero
+
+theorem l1VOA_isSimple : (l1VOA n).IsSimple :=
+  simpleVOA_isSimple (slD n) 1 (levelOne_shift (Fin (n + 2)))
+
+/-- The states of weight one of `L₁(𝔰𝔩_N)` are primary. -/
+theorem l1_qp (v : L1Space n) (hv : v ∈ (l1VOA n).grading 1) : (l1VOA n).L 1 v = 0 :=
+  simple_qp (slD n) (levelOne_shift (Fin (n + 2))) v hv
+
+/-- The states of the currents of `L₁(𝔰𝔩_N)`. -/
+def l1State (x : sl (Fin (n + 2)) ℂ) : L1Space n :=
+  simpleCurrentState (slD n) 1 (levelOne_shift (Fin (n + 2))) x
+
+theorem l1State_mem (x : sl (Fin (n + 2)) ℂ) : l1State n x ∈ (l1VOA n).grading 1 :=
+  simpleCurrentState_mem_grading (slD n) (levelOne_shift (Fin (n + 2))) x
+
+/-- The invariant form of `L₁(𝔰𝔩_N)`. -/
+def l1Form : VertexOperatorAlgebra.InvariantForm (l1VOA n) :=
+  canonicalInvariantForm (l1VOA_vacuum_ne n) (l1_qp n)
+
+/-- **The contravariant pairing of `L₁(𝔰𝔩_N)` with itself**: the invariant form, twisted by the
+Chevalley involution. -/
+def l1Pairing : L1Space n →ₗ[ℂ] L1Space n →ₗ[ℂ] ℂ := (l1Form n).form.compl₂ (l1Twist n)
+
+theorem l1Pairing_apply (u v : L1Space n) : l1Pairing n u v = (l1Form n).form u (l1Twist n v) := rfl
+
+/-- The currents of `L₁(𝔰𝔩_N)` for the invariant form. -/
+theorem l1Form_op (m : ℤ) (x : sl (Fin (n + 2)) ℂ) (u v : L1Space n) :
+    (l1Form n).form ((l1Cur n).op m x u) v = -(l1Form n).form u ((l1Cur n).op (-m) x v) :=
+  (canonicalInvariantForm_isFullyInvariant (l1VOA_vacuum_ne n) (l1_qp n)).current
+    (l1State_mem n x) (l1_qp n _ (l1State_mem n x)) m u v
+
+/-- **The currents of `L₁(𝔰𝔩_N)` are adjoint up to the Chevalley involution.** -/
+theorem l1Pairing_op (m : ℤ) (x : sl (Fin (n + 2)) ℂ) (u v : L1Space n) :
+    l1Pairing n ((l1Cur n).op m x u) v =
+      -l1Pairing n u ((l1Cur n).op (-m) (chevalley _ x) v) := by
+  have h : l1Twist n ((l1Cur n).op (-m) (chevalley _ x) v) =
+      (l1Cur n).op (-m) x (l1Twist n v) :=
+    (l1Twist_op n (-m) (chevalley _ x) v).trans
+      (congrArg (fun y => (l1Cur n).op (-m) y (l1Twist n v)) (chevalley_chevalley x))
+  exact (l1Form_op n m x u (l1Twist n v)).trans
+    (congrArg (fun y => -(l1Form n).form u y) h.symm)
+
+/-- **The pairing of `L₁(𝔰𝔩_N)` with itself is nondegenerate.** -/
+theorem l1Pairing_injective : Function.Injective (l1Pairing n) := by
+  refine (injective_iff_map_eq_zero _).mpr fun u hu => ?_
+  have h1 : VertexOperatorAlgebra.InvariantForm.leftRadical (l1Form n) = ⊥ :=
+    invariantForm_nondegenerate_FHL (l1VOA_vacuum_ne n) (l1_qp n) (l1VOA_isSimple n)
+  have h2 : u ∈ VertexOperatorAlgebra.InvariantForm.leftRadical (l1Form n) := by
+    refine VertexOperatorAlgebra.InvariantForm.mem_leftRadical.mpr (LinearMap.ext fun v => ?_)
+    have h3 := LinearMap.congr_fun hu (l1Twist n v)
+    rw [l1Pairing_apply] at h3
+    have h4 : l1Twist n (l1Twist n v) = v := simpleTwist_simpleTwist _ _ _ _ _ v
+    rwa [h4] at h3
+  rw [h1, Submodule.mem_bot] at h2
+  exact h2
+
+/-! ## §3  The spectral flows -/
+
+variable (w : Fin (n + 2) → ℤ)
+
+theorem l1Cur_vacuum (x : sl (Fin (n + 2)) ℂ) :
+    (l1Cur n).op (-1) x (l1VOA n).vacuum = l1State n x := ((l1VOA n).creation _).1
+
+theorem l1State_eq : l1State n = fun x => (l1Cur n).op (-1) x (l1VOA n).vacuum :=
+  funext fun x => (l1Cur_vacuum n x).symm
+
+theorem l1Twist_state (x : sl (Fin (n + 2)) ℂ) :
+    l1Twist n (l1State n x) = l1State n (chevalley _ x) :=
+  simpleTwist_current _ _ _ _ _ x
+
+theorem l1VOA_generatedBy : (l1VOA n).GeneratedBy (Set.range (l1State n)) :=
+  simpleVOA_generatedBy (slD n) (levelOne_shift (Fin (n + 2)))
+
+/-- **The pairing of the spectral flow `M_w` with itself is contravariant** for all states of
+`L₁(𝔰𝔩_N)`. -/
+theorem l1Flow_contravariant :
+    Contravariant (flowModule (l1_cartanModel n) (l1_integral n) w)
+      (flowModule (l1_cartanModel n) (l1_integral n) w) (l1Twist n) (l1Pairing n) :=
+  flow_contravariant (l1_cartanModel n) (l1_integral n) w (l1Pairing_op n)
+    (l1State_eq n ▸ l1VOA_generatedBy n) (l1State_eq n ▸ l1Twist_isTwist n)
+    (fun x => (congrArg (l1Twist n) (l1Cur_vacuum n x)).trans
+      ((l1Twist_state n x).trans (l1Cur_vacuum n _).symm))
+    (fun x => Set.mem_of_eq_of_mem (l1Cur_vacuum n x) (l1State_mem n x)) (l1_qp n)
+
+/-- **The operator `L₀` of `L₁(𝔰𝔩_N)` is self-adjoint** for the pairing with itself. -/
+theorem l1Pairing_energy (u v : L1Space n) :
+    l1Pairing n ((l1VOA n).L 0 u) v = l1Pairing n u ((l1VOA n).L 0 v) :=
+  ((l1Form n).virasoro_adj 0 u (l1Twist n v)).trans
+    (congrArg ((l1Form n).form u) (comm_L_zero (l1Twist_isTwist n).grading v).symm)
+
+/-- **The contravariant pairing of `L₁(𝔰𝔩_N)`** and its spectral flows. -/
+theorem l1_flowPairing :
+    FlowPairing (l1_cartanModel n) (l1_integral n) (l1Twist n) (l1Pairing n) where
+  op := l1Pairing_op n
+  energy := l1Pairing_energy n
+  injective := l1Pairing_injective n
+  contra := l1Flow_contravariant n
+  grading _ _ ha := (l1Twist_isTwist n).grading ha
+  twist_op := l1Twist_op n
+  primary := l1_qp n
+
+end
+
+end VOA.DSSln

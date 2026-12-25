@@ -800,9 +800,12 @@ directions: the Lean theorems apply at all but finitely many of the
 levels with $k+N$ a rational number in $(-1,0)$, which their theorem
 excludes, while they exclude the levels $k+N=N/d$, $d\ge1$, of
 `TraceLevel` and two finite sets of levels that are **not** made explicit.
+The theorems hold at every irrational level
+([CosetModulesStatements](CosetModulesStatements.md), section 1).
 None of the theorems assumes that $C^k$ is simple. Nothing is claimed
-about the simple quotient, about modules, or about other Lie algebras,
-and the isomorphism is not claimed to be unique. Witnesses:
+about the simple quotient or about other Lie algebras, and the
+isomorphism is not claimed to be unique. Modules are treated in the
+[statements on modules](CosetModulesStatements.md). Witnesses:
 `coset_generic`, which is `exists_cosetEquivW_of_nonrational` at a
 level that is not rational and lies outside the finite set of part 3,
 for every $N\ge2$; and `coset_reduction_generic`, which is

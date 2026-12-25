@@ -256,8 +256,8 @@ project axiom: the two-field PBW principle `VOA.pbw` is a theorem; see `README.m
   on the level, conformal and flavour structure, and gauged beta-gamma systems.
 * `VOA.AffineModules` — modules of affine vertex algebras: smooth modules, Weyl modules, the
   spectral flow, and complete reducibility at irrational level for `𝔰𝔩_n`.
-* `VOA.WModules` — the degenerate modules of the algebras `W_N`, by free fields and by the
-  Drinfeld–Sokolov reduction of Weyl modules.
+* `VOA.WModules` — the degenerate modules of the algebras `W_N`, by free fields, by the
+  Drinfeld–Sokolov reduction of Weyl modules and by the coset construction.
 * `VOA.Geometric` — out-of-scope sketches of geometric VOAs
   (spheres-with-tubes) and the chiral de Rham complex.
 

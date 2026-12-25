@@ -273,11 +273,13 @@ $\mu$ and every irrational parameter
   lie in $T_{\nu,\mu}$ (`Miura.tInt_families_mem` in
   [WNTwoLabelProducts](../VOA/Examples/WNTwoLabelProducts.lean)).
 
+The hypothesis on the dimensions in section 4 is proved in
+[CosetModules](CosetModules.md), section 3. So at every irrational level
+the reductions of the Weyl modules are the modules $T_{\nu,\mu^*}$
+([CosetModules](CosetModules.md), section 6).
+
 ## What is not proved
 
-* That the reductions of the Weyl modules at irrational levels are the
-  modules $T_{\nu,\mu^*}$, without the hypothesis on the dimensions in
-  section 4.
 * The structure of the reductions at rational levels. Only the vanishing
   theorem, the characters, the action of $W_N$ and the generation by
   products are proved there.
