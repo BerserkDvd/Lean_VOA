@@ -227,5 +227,8 @@ the products (`DSSln.dsCohEquivW`, `DSSln.exists_dsCohEquivW`).
 * The critical level $\ell=-N$. The characterization of $W_N$ by
   screening operators is in
   [TypeACosetReduction](TypeACosetReduction.md), section 2, outside a
-  countable set of parameters.
-* Other nilpotents, other Lie algebras, and modules.
+  countable set of parameters, and in
+  [WeylModuleReduction](WeylModuleReduction.md), section 2, at every
+  irrational one.
+* Other nilpotents and other Lie algebras. (The reductions of Weyl
+  modules are in [WeylModuleReduction](WeylModuleReduction.md).)

@@ -891,7 +891,8 @@ theorem fusion_right (hm : m ≤ n + 2)
   shift; they come from the `variable` lines. `hc` says that $L_0$ acts at
   infinity by $c$, and `ind S` is $e_S$.
 
-**Status.** Part 2 is conditional: its hypothesis `hB` is not proved in
-this note. Part 3 is a form of the argument of Nahm for the bound by the
+**Status.** The hypothesis `hB` of part 2 is proved in the
+[statements on reductions](WeylModuleReductionStatements.md), section 5.
+Part 3 is a form of the argument of Nahm for the bound by the
 dimension modulo the products $u_{(-k)}b$; with zero and infinity
 exchanged it is `Miura.fusion_left`.

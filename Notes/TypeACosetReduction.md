@@ -324,6 +324,8 @@ finite sets of levels that are not made explicit.
   modules, and simply laced Lie algebras other than $\mathfrak{sl}_N$.
 * A vertex algebra structure on the Drinfeld–Sokolov cohomology itself,
   as in [DrinfeldSokolovReduction](DrinfeldSokolovReduction.md).
-* The screening characterization of $W_N$ at any given parameter: it is
-  proved outside a countable set of parameters that is not made
-  explicit.
+* The screening characterization of $W_N$ at a given rational parameter
+  $\alpha\ne0$: it is proved outside a countable set of parameters that is
+  not made explicit. Neither $\alpha=0$ (section 2) nor any irrational
+  parameter ([WeylModuleReduction](WeylModuleReduction.md), section 2)
+  lies in this set.

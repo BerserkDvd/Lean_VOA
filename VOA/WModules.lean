@@ -5,6 +5,9 @@ Authors: Claude
 -/
 import VOA.Examples.WNTwoLabelCount
 import VOA.Examples.WNTwoLabelIrreducible
+import VOA.Examples.DSSlnInducedInjective
+import VOA.Examples.DSSlnWeylCharacter
+import VOA.Examples.WNTwoLabelProducts
 
 /-!
 # Modules of `W_N`
@@ -32,4 +35,29 @@ library treats its degenerate modules, which are labelled by one or two dominant
 * `Modules.ThreePoint`, `Examples.WNFusion`: three-point functions with a fundamental module.
 * `Examples.WNTwoLabelGeneration`, `Examples.WNTwoLabelIrreducible`: submodules of the Fock modules
   at an irrational parameter.
+
+**Drinfeld–Sokolov reductions of Weyl modules** (`Notes/WeylModuleReduction.md`)
+
+* `Examples.DSSlnTwisted`, `Examples.DSSlnGhostNumber`, `Examples.DSSlnHom`,
+  `Examples.DSSlnTwistedAction`, `Examples.DSSlnTwistedMiura`: the complex with a shifted
+  character, and the action of the reduction on it by twisted modes.
+* `Examples.DSSlnStress`, `Examples.DSSlnReductionModule`: the reduction of `V^ℓ(𝔰𝔩_N)` as `W_N`,
+  and the cohomology with a shifted character as a module of `W_N`.
+* `Examples.DSSlnEnergy`, `Examples.DSSlnGhostOne`, `Examples.DSSlnScreeningLift`,
+  `Examples.DSSlnShiftedCount`: **the joint kernels of the shifted screening operators at
+  irrational level**, and `W_N` as the joint kernel of the screening operators.
+* `Core.KoszulSlotsShift`, `Core.KoszulSlotsFiltered`, `Core.GradedFamilies`,
+  `Core.LetterMonomials`, `Core.DepthFiltration`, `Examples.DSSlnShiftedLetters`,
+  `Examples.DSSlnShiftedMonomials`, `Examples.DSSlnShiftedKernel`: the cohomology of the part of
+  the differential that comes from the character.
+* `Core.TensorHom`, `Examples.ModeActions`, `Examples.DSSlnInduced` and the files
+  `Examples.DSSlnInduced*`: the complex of an induced module, its Miura map and its character.
+* `Representation.MatrixWeightBasis`, `Examples.DSSlnWeylComplex`, `Examples.DSSlnWeylReduction`,
+  `Examples.DSSlnWeylCharacter`: **the reductions of the Weyl modules as modules of `W_N`, their
+  concentration and characters at every noncritical level**.
+* `Examples.DSSlnReductionProducts`, `Examples.DSSlnReductionSpan`,
+  `Examples.DSSlnReductionGeneration`, `Examples.DSSlnReductionImage`: generators of the
+  reductions.
+* `Examples.WNFundamental`, `Examples.WNTwoLabelProducts`: **irreducibility at every irrational
+  parameter**, and products of the two families.
 -/

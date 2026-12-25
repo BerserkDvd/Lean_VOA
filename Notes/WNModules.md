@@ -339,7 +339,8 @@ the lowest degree, for all $\mu$ at once. The products with
 $T_{0,\omega_r}$ give a counterexample for $\mu+\omega_r$, and the highest
 mode of the vertex operator of charge $-\omega_r$ lowers the degree,
 unless the vector does not depend on the bosons in this direction. The
-bound itself is not proved in this note.
+bound itself is proved in [WeylModuleReduction](WeylModuleReduction.md),
+section 5.
 
 ## What is not proved
 

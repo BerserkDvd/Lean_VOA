@@ -379,9 +379,10 @@ screening operators at a generic level is due to Feigin and Frenkel;
 Arakawa, Creutzig and Linshaw prove it for levels that are not rational
 ([note, section 2](TypeACosetReduction.md)). Here part 1 holds for every
 $\alpha\ne-1$. Part 3 holds outside the countable set $E_N$, which is
-**not** made explicit: apart from $1$, no parameter is shown to lie
-outside it. The hypothesis of part 3 holds at $\alpha=0$; witness
-`screening_level_one`.
+**not** made explicit. No irrational parameter lies in it
+([WeylModuleReduction](WeylModuleReduction.md), section 2); of the
+rational ones only $1$ is shown to lie outside it. The hypothesis of
+part 3 holds at $\alpha=0$; witness `screening_level_one`.
 
 ## 5. The map from the coset to the bosons
 
