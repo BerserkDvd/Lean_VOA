@@ -172,7 +172,8 @@ Released under the Apache 2.0 license; see the LICENSE file.
 Authors: Fedor K. Popov
 -/
 /-
-Modified to import the sphere correlation functions and the relative BRST and gauging modules.
+Modified to import the sphere correlation functions, the relative BRST and gauging modules, and
+the modules of affine vertex algebras.
 Modifications copyright (c) 2026 Davide Gaiotto. Licensed under Apache 2.0 (see LICENSE).
 -/
 import VOA.Foundations
@@ -212,6 +213,7 @@ import VOA.Examples.GaugeProducts
 import VOA.Examples.GaugeVacuum
 import VOA.AffineGeneral.SimpleComparison
 import VOA.Gauging
+import VOA.AffineModules
 
 /-!
 # VOA — vertex operator algebras in Lean
@@ -251,6 +253,8 @@ project axiom: the two-field PBW principle `VOA.pbw` is a theorem; see `README.m
   modularity theorem**, Jacobi characters, twisted modules and orbifolds.
 * `VOA.Gauging` — gauging of weight-one currents by relative BRST cohomology: the condition
   on the level, conformal and flavour structure, and gauged beta-gamma systems.
+* `VOA.AffineModules` — modules of affine vertex algebras: smooth modules, Weyl modules, the
+  spectral flow, and complete reducibility at irrational level for `𝔰𝔩_n`.
 * `VOA.Geometric` — out-of-scope sketches of geometric VOAs
   (spheres-with-tubes) and the chiral de Rham complex.
 
